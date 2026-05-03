@@ -1,0 +1,592 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.wrap{padding:1rem 0}
+.lbl{font-size:11px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-bottom:10px}
+.ctitle{font-size:15px;font-weight:500;color:var(--color-text-primary);margin-bottom:5px}
+.cbody{font-size:13px;color:var(--color-text-secondary);line-height:1.65}
+.eg{background:#EEEDFE;border-radius:8px;padding:10px 12px;font-size:13px;color:#3C3489;line-height:1.6;margin-top:8px}
+.eg-lbl{font-size:11px;font-weight:500;color:#534AB7;margin-bottom:3px}
+.warn{background:#FAECE7;border-radius:8px;padding:10px 12px;font-size:13px;color:#712B13;line-height:1.6;margin-top:8px}
+.warn-lbl{font-size:11px;font-weight:500;color:#993C1D;margin-bottom:3px}
+.tip{background:#E1F5EE;border-radius:8px;padding:10px 12px;font-size:13px;color:#085041;line-height:1.6;margin-top:8px}
+.tip-lbl{font-size:11px;font-weight:500;color:#0F6E56;margin-bottom:3px}
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;margin:2px;font-weight:500}
+.p-vi{background:#FAEEDA;color:#633806}
+.p-nano{background:#E1F5EE;color:#085041}
+.p-key{background:#EEEDFE;color:#3C3489}
+.p-mode{background:#FAECE7;color:#712B13}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px;margin-bottom:10px}
+
+.editor-tabs{display:flex;gap:0;margin-bottom:0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.etab{padding:8px 20px;font-size:13px;cursor:pointer;border:none;background:transparent;color:var(--color-text-secondary);border-bottom:2px solid transparent;transition:all .15s;font-family:var(--font-sans)}
+.etab.active{color:#534AB7;border-bottom-color:#534AB7;font-weight:500}
+.etab:hover:not(.active){color:var(--color-text-primary)}
+
+.vi-wrap{background:#1a1a1a;border-radius:10px;overflow:hidden;margin-bottom:8px;font-family:var(--font-mono)}
+.vi-titlebar{background:#333;padding:6px 14px;display:flex;align-items:center;gap:8px}
+.vi-dot{width:11px;height:11px;border-radius:50%}
+.vi-title{font-size:12px;color:#888;flex:1;text-align:center}
+.vi-content{min-height:220px;padding:0;position:relative}
+.vi-lines{padding:10px 0;min-height:200px}
+.vi-line{display:flex;align-items:flex-start;min-height:22px}
+.vi-lnum{width:36px;text-align:right;padding-right:10px;color:#555;font-size:12px;user-select:none;flex-shrink:0;line-height:22px}
+.vi-text{font-size:13px;color:#d4d4d4;line-height:22px;flex:1;white-space:pre-wrap;outline:none}
+.vi-cursor{display:inline-block;background:#5dcaa5;color:#1a1a1a;min-width:9px}
+.vi-statusbar{background:#534AB7;color:#EEEDFE;padding:3px 14px;font-size:12px;display:flex;gap:20px}
+.vi-cmdline{background:#1a1a1a;color:#d4d4d4;padding:3px 14px;font-size:12px;min-height:22px;border-top:0.5px solid #333}
+.mode-badge{display:inline-block;padding:1px 8px;border-radius:3px;font-size:11px;font-weight:500;margin-right:8px}
+.mode-normal{background:#534AB7;color:#EEEDFE}
+.mode-insert{background:#0F6E56;color:#E1F5EE}
+.mode-visual{background:#854F0B;color:#FAEEDA}
+.mode-cmd{background:#712B13;color:#FAECE7}
+
+.key-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;margin-bottom:10px}
+.key-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:10px 12px}
+.key-section{font-size:11px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.key-row{display:flex;align-items:baseline;gap:8px;padding:3px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.key-row:last-child{border-bottom:none}
+.kbd{font-family:var(--font-mono);font-size:11px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);border-radius:4px;padding:1px 7px;color:var(--color-text-primary);white-space:nowrap;flex-shrink:0}
+.key-desc{font-size:12px;color:var(--color-text-secondary);flex:1}
+
+.nano-wrap{background:#000080;border-radius:10px;overflow:hidden;margin-bottom:8px;font-family:var(--font-mono)}
+.nano-titlebar{background:#000080;color:#fff;padding:6px 14px;text-align:center;font-size:12px;border-bottom:1px solid #4444aa}
+.nano-content{background:#000;color:#fff;min-height:180px;padding:10px 14px;font-size:13px;line-height:1.8;position:relative;white-space:pre-wrap}
+.nano-cursor{background:#fff;color:#000;display:inline-block;min-width:9px}
+.nano-statusbar{background:#000080;color:#fff;padding:3px 14px;font-size:12px;text-align:center}
+.nano-shortcut-bar{background:#000080;color:#fff;padding:4px 8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:2px}
+.nano-sc{font-size:11px;color:#ccc}
+.nano-sc span{color:#fff;font-weight:500}
+
+.sim-btn{padding:4px 10px;border-radius:6px;font-size:12px;cursor:pointer;border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-secondary);font-family:var(--font-mono)}
+.sim-btn:hover{background:var(--color-background-primary);border-color:var(--color-border-primary)}
+.sim-btn.act{background:#EEEDFE;border-color:#534AB7;color:#3C3489}
+
+.codeblock{font-family:var(--font-mono);font-size:12px;background:#1a1a1a;color:#d4d4d4;border-radius:8px;padding:12px 14px;line-height:1.85;white-space:pre;overflow-x:auto;margin-top:8px}
+.g{color:#5dcaa5}.y{color:#f5c06e}.r{color:#f07878}.b{color:#7fb3f5}.dim{color:#555}
+
+.quiz-opt{width:100%;text-align:left;margin-bottom:6px;padding:8px 14px;font-size:13px;cursor:pointer;border-radius:8px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary);font-family:var(--font-sans)}
+.quiz-opt:hover:not(:disabled){background:var(--color-background-primary);border-color:var(--color-border-secondary)}
+.quiz-opt.correct{background:#EAF3DE;border-color:#3B6D11;color:#27500A}
+.quiz-opt.wrong{background:#FCEBEB;border-color:#A32D2D;color:#791F1F}
+.next-btn{width:100%;padding:10px;font-size:14px;border-radius:8px;border:0.5px solid var(--color-border-secondary);background:transparent;color:var(--color-text-primary);cursor:pointer;margin-top:6px}
+.next-btn:hover{background:var(--color-background-secondary)}
+</style>
+
+<div class="wrap">
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">Topic 07 — Text Editors: vi aur nano</div>
+  <div class="card">
+    <div class="ctitle">Server pe file edit karna kyun zaroori hai?</div>
+    <div class="cbody">Server pe koi GUI nahi hota — koi Notepad nahi, koi MS Word nahi! Config files, scripts, cron jobs — sab kuch terminal ke andar text editor se edit karna padta hai. Yeh ek dum zaroori skill hai har Linux admin ke liye.</div>
+    <div class="eg">
+      <div class="eg-lbl">Real-Life Analogy</div>
+      Sochao aap ek remote island pe ho — koi laptop, koi touchscreen nahi — sirf ek typewriter. Typewriter pe kaam karna seekhna padega! Server pe vi ya nano wahi typewriter hai. Jab bhi SSH se server pe login karo, yahi tools kaam aate hain.
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card" style="border-top:2px solid #854F0B;border-radius:0 0 var(--border-radius-lg) var(--border-radius-lg)">
+      <div class="ctitle" style="color:#633806">vi / vim</div>
+      <div class="cbody">
+        <span class="pill p-vi">Powerful</span>
+        <span class="pill p-vi">Har jagah available</span>
+        <span class="pill p-vi">Seekhne mein time lagta</span><br><br>
+        Har Linux system pe milta hai — chahe minimal install ho. Ek baar seekh liya toh bahut fast kaam hota hai. Modes mein kaam karta hai — pehle confusing lagta hai.
+      </div>
+      <div class="tip" style="margin-top:8px"><div class="tip-lbl">Kab use karein?</div>Production servers, emergency fixes, scripting. Jab koi doosra editor na ho — vi hamesha hoga!</div>
+    </div>
+    <div class="card" style="border-top:2px solid #0F6E56;border-radius:0 0 var(--border-radius-lg) var(--border-radius-lg)">
+      <div class="ctitle" style="color:#085041">nano</div>
+      <div class="cbody">
+        <span class="pill p-nano">Beginner friendly</span>
+        <span class="pill p-nano">Simple</span>
+        <span class="pill p-nano">Shortcuts screen pe dikhte hain</span><br><br>
+        Bilkul simple — kholao, type karo, save karo. Shortcuts screen ke neeche dikhte hain. Beginners ke liye perfect starting point. CentOS pe separately install karna pad sakta hai.
+      </div>
+      <div class="tip" style="margin-top:8px"><div class="tip-lbl">Kab use karein?</div>Quick config file changes, beginners ke liye, jab vi yaad na rahe!</div>
+    </div>
+  </div>
+</div>
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">vi ka sabse bada concept — Modes!</div>
+  <div class="card">
+    <div class="ctitle">vi mein 3 modes hote hain — yeh samjhna zaroori hai!</div>
+    <div class="cbody" style="margin-bottom:10px">vi normal text editor ki tarah kaam nahi karta. Ismein alag-alag modes hote hain. Jab vi khulta hai, hamesha Normal Mode mein hota hai — matlab aap type karo toh text nahi likha jaayega, commands chalenge!</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-bottom:10px">
+      <div style="background:#FAEEDA;border-radius:var(--border-radius-md);padding:10px 12px">
+        <div style="font-size:13px;font-weight:500;color:#633806;margin-bottom:4px">Normal Mode</div>
+        <div style="font-size:12px;color:#854F0B;line-height:1.6">Default mode. Navigate, copy, delete, search. Type karne se commands chalte hain, text nahi likhta.<br><br>Kaise aayein: <span style="font-family:var(--font-mono);background:#FAC775;padding:1px 5px;border-radius:3px">Esc</span></div>
+      </div>
+      <div style="background:#E1F5EE;border-radius:var(--border-radius-md);padding:10px 12px">
+        <div style="font-size:13px;font-weight:500;color:#085041;margin-bottom:4px">Insert Mode</div>
+        <div style="font-size:12px;color:#0F6E56;line-height:1.6">Text likhne ka mode. Jaise normal typing. Status bar mein "INSERT" dikhta hai.<br><br>Kaise aayein: <span style="font-family:var(--font-mono);background:#9FE1CB;padding:1px 5px;border-radius:3px">i</span> ya <span style="font-family:var(--font-mono);background:#9FE1CB;padding:1px 5px;border-radius:3px">a</span> dabaao</div>
+      </div>
+      <div style="background:#FAECE7;border-radius:var(--border-radius-md);padding:10px 12px">
+        <div style="font-size:13px;font-weight:500;color:#712B13;margin-bottom:4px">Command Mode</div>
+        <div style="font-size:12px;color:#993C1D;line-height:1.6">Save, quit, search-replace karo. Neeche : ke baad commands likhte hain.<br><br>Kaise aayein: Normal mode mein <span style="font-family:var(--font-mono);background:#F5C4B3;padding:1px 5px;border-radius:3px">:</span> dabaao</div>
+      </div>
+    </div>
+    <div class="eg">
+      <div class="eg-lbl">Mode flow yaad karo — Ek hi rule!</div>
+      Kuch bhi gadbad ho — keyboard behave na kare — <strong style="color:#3C3489">Esc dabaao!</strong> Esc hamesha Normal Mode mein le jaata hai. Normal Mode se i dabaao Insert mein, : dabaao Command mein.
+    </div>
+  </div>
+</div>
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">Interactive vi Simulator — Practice karo!</div>
+  <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:12px">
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center">
+      <span style="font-size:12px;color:var(--color-text-secondary)">Mode:</span>
+      <span id="vi-mode-badge" class="mode-badge mode-normal">NORMAL</span>
+      <span style="font-size:12px;color:var(--color-text-secondary);margin-left:8px">Actions:</span>
+      <button class="sim-btn" onclick="viAction('i')">i — Insert</button>
+      <button class="sim-btn" onclick="viAction('esc')">Esc — Normal</button>
+      <button class="sim-btn" onclick="viAction(':w')">:w — Save</button>
+      <button class="sim-btn" onclick="viAction(':q')">:q — Quit</button>
+      <button class="sim-btn" onclick="viAction(':wq')">:wq — Save+Quit</button>
+      <button class="sim-btn" onclick="viAction(':q!')">:q! — Force Quit</button>
+      <button class="sim-btn" onclick="viAction('dd')">dd — Delete line</button>
+      <button class="sim-btn" onclick="viAction('yy')">yy — Copy line</button>
+      <button class="sim-btn" onclick="viAction('p')">p — Paste</button>
+      <button class="sim-btn" onclick="viAction('u')">u — Undo</button>
+      <button class="sim-btn" onclick="viAction('gg')">gg — Top</button>
+      <button class="sim-btn" onclick="viAction('G')">G — Bottom</button>
+      <button class="sim-btn" onclick="viAction('/search')">/ — Search</button>
+      <button class="sim-btn" onclick="viAction('reset')">Reset</button>
+    </div>
+
+    <div class="vi-wrap">
+      <div class="vi-titlebar">
+        <div class="vi-dot" style="background:#ff5f57"></div>
+        <div class="vi-dot" style="background:#febc2e"></div>
+        <div class="vi-dot" style="background:#28c840"></div>
+        <span class="vi-title">myconfig.conf - VIM</span>
+      </div>
+      <div class="vi-content">
+        <div class="vi-lines" id="vi-lines"></div>
+      </div>
+      <div class="vi-statusbar">
+        <span id="vi-status-file">myconfig.conf</span>
+        <span id="vi-status-pos">1,1</span>
+        <span id="vi-status-info">0% — top</span>
+      </div>
+      <div class="vi-cmdline" id="vi-cmdline">&nbsp;</div>
+    </div>
+
+    <div class="card" id="vi-explain-box">
+      <div class="ctitle" id="vi-explain-title" style="color:#534AB7">vi khula hai — Normal Mode mein</div>
+      <div class="cbody" id="vi-explain-body">Abhi aap Normal Mode mein hain. Yahan type karne se text nahi likhega — commands chalenge. Text likhne ke liye <strong style="color:var(--color-text-primary)">i</strong> dabaao (Insert Mode). Upar buttons use karke different actions try karo!</div>
+    </div>
+  </div>
+</div>
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">vi Cheatsheet — Zaroori Commands</div>
+  <div class="key-grid">
+    <div class="key-card">
+      <div class="key-section">Insert mode mein jaana</div>
+      <div class="key-row"><span class="kbd">i</span><span class="key-desc">Cursor ke pehle insert karo</span></div>
+      <div class="key-row"><span class="kbd">a</span><span class="key-desc">Cursor ke baad insert karo</span></div>
+      <div class="key-row"><span class="kbd">o</span><span class="key-desc">Neeche new line bana ke insert</span></div>
+      <div class="key-row"><span class="kbd">O</span><span class="key-desc">Upar new line bana ke insert</span></div>
+      <div class="key-row"><span class="kbd">I</span><span class="key-desc">Line ke shuru mein insert</span></div>
+      <div class="key-row"><span class="kbd">A</span><span class="key-desc">Line ke end mein insert</span></div>
+    </div>
+    <div class="key-card">
+      <div class="key-section">Navigation (Normal Mode)</div>
+      <div class="key-row"><span class="kbd">h j k l</span><span class="key-desc">Left, Down, Up, Right</span></div>
+      <div class="key-row"><span class="kbd">gg</span><span class="key-desc">File ke shuru mein jao</span></div>
+      <div class="key-row"><span class="kbd">G</span><span class="key-desc">File ke end mein jao</span></div>
+      <div class="key-row"><span class="kbd">0</span><span class="key-desc">Line ke shuru mein</span></div>
+      <div class="key-row"><span class="kbd">$</span><span class="key-desc">Line ke end mein</span></div>
+      <div class="key-row"><span class="kbd">:42</span><span class="key-desc">Line 42 pe jao</span></div>
+    </div>
+    <div class="key-card">
+      <div class="key-section">Delete / Copy / Paste</div>
+      <div class="key-row"><span class="kbd">dd</span><span class="key-desc">Poori line delete karo</span></div>
+      <div class="key-row"><span class="kbd">3dd</span><span class="key-desc">3 lines delete karo</span></div>
+      <div class="key-row"><span class="kbd">dw</span><span class="key-desc">Ek word delete karo</span></div>
+      <div class="key-row"><span class="kbd">yy</span><span class="key-desc">Poori line copy (yank) karo</span></div>
+      <div class="key-row"><span class="kbd">3yy</span><span class="key-desc">3 lines copy karo</span></div>
+      <div class="key-row"><span class="kbd">p</span><span class="key-desc">Paste karo neeche</span></div>
+    </div>
+    <div class="key-card">
+      <div class="key-section">Save / Quit (Command Mode)</div>
+      <div class="key-row"><span class="kbd">:w</span><span class="key-desc">Save karo (write)</span></div>
+      <div class="key-row"><span class="kbd">:q</span><span class="key-desc">Quit karo</span></div>
+      <div class="key-row"><span class="kbd">:wq</span><span class="key-desc">Save karke quit karo</span></div>
+      <div class="key-row"><span class="kbd">:q!</span><span class="key-desc">Bina save ke force quit</span></div>
+      <div class="key-row"><span class="kbd">:w filename</span><span class="key-desc">Naye file mein save karo</span></div>
+      <div class="key-row"><span class="kbd">ZZ</span><span class="key-desc">Save + Quit shortcut</span></div>
+    </div>
+    <div class="key-card">
+      <div class="key-section">Search / Replace</div>
+      <div class="key-row"><span class="kbd">/word</span><span class="key-desc">Word dhundho (n=agla)</span></div>
+      <div class="key-row"><span class="kbd">?word</span><span class="key-desc">Peeche dhundho</span></div>
+      <div class="key-row"><span class="kbd">n / N</span><span class="key-desc">Agla / pichla result</span></div>
+      <div class="key-row"><span class="kbd">:%s/old/new/g</span><span class="key-desc">Sab jagah replace karo</span></div>
+      <div class="key-row"><span class="kbd">:5s/old/new/</span><span class="key-desc">Sirf line 5 mein replace</span></div>
+    </div>
+    <div class="key-card">
+      <div class="key-section">Undo / Redo aur misc</div>
+      <div class="key-row"><span class="kbd">u</span><span class="key-desc">Undo karo</span></div>
+      <div class="key-row"><span class="kbd">Ctrl+r</span><span class="key-desc">Redo karo</span></div>
+      <div class="key-row"><span class="kbd">.</span><span class="key-desc">Last command repeat karo</span></div>
+      <div class="key-row"><span class="kbd">:set nu</span><span class="key-desc">Line numbers on karo</span></div>
+      <div class="key-row"><span class="kbd">:syntax on</span><span class="key-desc">Syntax highlighting on</span></div>
+      <div class="key-row"><span class="kbd">Esc</span><span class="key-desc">HAMESHA Normal Mode mein aao</span></div>
+    </div>
+  </div>
+</div>
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">nano Editor — Beginner ka dost</div>
+  <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:12px">
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center">
+      <span style="font-size:12px;color:var(--color-text-secondary)">nano actions try karo:</span>
+      <button class="sim-btn" onclick="nanoAction('type')">Type karo</button>
+      <button class="sim-btn" onclick="nanoAction('save')">^O — Save</button>
+      <button class="sim-btn" onclick="nanoAction('exit')">^X — Exit</button>
+      <button class="sim-btn" onclick="nanoAction('search')">^W — Search</button>
+      <button class="sim-btn" onclick="nanoAction('cut')">^K — Cut line</button>
+      <button class="sim-btn" onclick="nanoAction('paste')">^U — Paste</button>
+      <button class="sim-btn" onclick="nanoAction('goto')">^_ — Go to line</button>
+      <button class="sim-btn" onclick="nanoAction('reset')">Reset</button>
+    </div>
+
+    <div class="nano-wrap">
+      <div class="nano-titlebar" id="nano-titlebar">GNU nano 2.9.8 &nbsp;&nbsp; File: myconfig.conf &nbsp;&nbsp; Modified</div>
+      <div class="nano-content" id="nano-content">server_name = myserver.example.com
+port = 8080
+max_connections = 100
+log_level = info
+<span class="nano-cursor"> </span>
+</div>
+      <div class="nano-statusbar" id="nano-status">&nbsp;</div>
+      <div class="nano-shortcut-bar">
+        <div class="nano-sc"><span>^G</span> Get Help</div>
+        <div class="nano-sc"><span>^O</span> Write Out</div>
+        <div class="nano-sc"><span>^W</span> Where Is</div>
+        <div class="nano-sc"><span>^K</span> Cut Text</div>
+        <div class="nano-sc"><span>^U</span> Uncut Text</div>
+        <div class="nano-sc"><span>^X</span> Exit</div>
+        <div class="nano-sc"><span>^C</span> Cur Pos</div>
+        <div class="nano-sc"><span>^J</span> Justify</div>
+        <div class="nano-sc"><span>^R</span> Read File</div>
+        <div class="nano-sc"><span>^\</span> Replace</div>
+      </div>
+    </div>
+    <div class="card" id="nano-explain-box">
+      <div class="ctitle" id="nano-explain-title" style="color:#085041">nano khula hai!</div>
+      <div class="cbody" id="nano-explain-body">nano bilkul simple hai — kholao aur seedha type karo! Koi mode nahi hota. Neeche shortcuts dikhte hain. ^ matlab Ctrl key. Upar buttons use karke nano ke features try karo!</div>
+    </div>
+  </div>
+</div>
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">Real-world usage — CentOS pe actual commands</div>
+  <div class="codeblock"><span class="dim"># nano install karo (agar nahi hai)</span>
+<span class="g">$ sudo yum install nano -y</span>
+
+<span class="dim"># Files kholna</span>
+<span class="g">$ vi /etc/hosts</span>                 <span class="dim"># vi se kholna</span>
+<span class="g">$ vim /etc/nginx/nginx.conf</span>     <span class="dim"># vim (vi improved) se kholna</span>
+<span class="g">$ nano /etc/hosts</span>               <span class="dim"># nano se kholna</span>
+<span class="g">$ nano +42 myfile.txt</span>           <span class="dim"># seedha line 42 pe khulega</span>
+
+<span class="dim"># vi workflow — typical session</span>
+<span class="g">$ vi /etc/hosts</span>
+<span class="dim"># vi khulta hai Normal Mode mein</span>
+<span class="y">G</span>                               <span class="dim"># file ke end mein jao</span>
+<span class="y">o</span>                               <span class="dim"># neeche new line + Insert Mode</span>
+<span class="y">192.168.1.100 myapp.local</span>      <span class="dim"># type karo</span>
+<span class="y">Esc</span>                             <span class="dim"># Normal Mode wapas</span>
+<span class="y">:wq</span>                             <span class="dim"># save karke quit</span>
+
+<span class="dim"># nano workflow — typical session</span>
+<span class="g">$ nano /etc/hosts</span>
+<span class="dim"># directly type karo — koi mode nahi</span>
+<span class="y">Ctrl+W</span>                          <span class="dim"># search karo</span>
+<span class="y">Ctrl+O → Enter</span>                  <span class="dim"># save karo</span>
+<span class="y">Ctrl+X</span>                          <span class="dim"># exit karo</span>
+
+<span class="dim"># vi ka gotcha — vi stuck ho gaya?</span>
+<span class="y">Esc Esc :q!</span>                     <span class="dim"># force quit — koi bhi situation se bahar!</span></div>
+</div>
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">vi vs nano — Kaunsa choose karein?</div>
+  <div class="grid2">
+    <div class="card">
+      <div class="ctitle">Use nano jab...</div>
+      <div class="cbody">
+        <div style="margin-bottom:5px">Quick config change karni ho</div>
+        <div style="margin-bottom:5px">Aap beginner ho aur vi yaad nahi</div>
+        <div style="margin-bottom:5px">Simple text editing chahiye</div>
+        <div>/etc/hosts, /etc/resolv.conf jaise simple files</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ctitle">Use vi jab...</div>
+      <div class="cbody">
+        <div style="margin-bottom:5px">Minimal system pe kaam karo (Docker containers, rescue mode)</div>
+        <div style="margin-bottom:5px">Bade files quickly edit karne hon</div>
+        <div style="margin-bottom:5px">Search-replace, macros chahiye</div>
+        <div>Sysadmin/DevOps career mein seriously seekhna ho</div>
+      </div>
+    </div>
+  </div>
+  <div class="tip">
+    <div class="tip-lbl">Pro advice — Dono seekho!</div>
+    Nano se shuru karo — confidence aayega. Phir vi seekho — har server pe available hai. Vim (Vi IMproved) aur vi ka advanced version hai — CentOS mein <code style="background:#E1F5EE;padding:1px 5px;border-radius:3px;font-size:11px">yum install vim</code> se install karo. Real sysadmins vi use karte hain!
+  </div>
+</div>
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">Quiz — Test karo!</div>
+  <div class="card" id="qbox">
+    <div class="ctitle">vi mein aap kisi file mein kuch type kar rahe the. Achanak cursor theek se move nahi kar raha aur aap type karna chahte ho. Sabse pehle kya karoge?</div>
+    <div style="margin-top:10px" id="qopts">
+      <button class="quiz-opt" onclick="ans(this,false)">A) Seedha :wq type karo aur file close karo</button>
+      <button class="quiz-opt" onclick="ans(this,true)">B) Esc dabaao — phir sochna shuru karo</button>
+      <button class="quiz-opt" onclick="ans(this,false)">C) Ctrl+C dabaao file quit karne ke liye</button>
+      <button class="quiz-opt" onclick="ans(this,false)">D) Terminal band karo aur dobara kholo</button>
+    </div>
+    <div id="qres" style="display:none;margin-top:10px;font-size:13px;line-height:1.65;border-radius:8px;padding:10px 12px"></div>
+  </div>
+</div>
+
+<button class="next-btn" onclick="sendPrompt('Mujhe Topic 08: Linux Process Management detail mein sikhao — Hinglish mein, real examples ke saath, CentOS commands ke saath')">Agla Topic: Process Management (ps, top, kill) sikhao ↗</button>
+
+</div>
+
+<script>
+const viLines = [
+  'server_name = myserver.example.com',
+  'port = 8080',
+  'max_connections = 100',
+  'log_level = info',
+  'debug_mode = false',
+];
+let viState = {
+  mode: 'normal',
+  lines: [...viLines],
+  cursor: {row:0,col:0},
+  clipboard: '',
+  modified: false,
+  saved: false,
+};
+
+function renderVi() {
+  const container = document.getElementById('vi-lines');
+  container.innerHTML = '';
+  viState.lines.forEach((line, ri) => {
+    const div = document.createElement('div');
+    div.className = 'vi-line';
+    const lnum = document.createElement('div');
+    lnum.className = 'vi-lnum';
+    lnum.textContent = ri + 1;
+    div.appendChild(lnum);
+    const txt = document.createElement('div');
+    txt.className = 'vi-text';
+    if(ri === viState.cursor.row && viState.mode !== 'cmd') {
+      const col = Math.min(viState.cursor.col, line.length);
+      const before = line.slice(0, col);
+      const cur = line[col] || ' ';
+      const after = line.slice(col + 1);
+      txt.innerHTML = escH(before) + `<span class="vi-cursor">${escH(cur)}</span>` + escH(after);
+    } else {
+      txt.textContent = line || ' ';
+    }
+    div.appendChild(txt);
+    container.appendChild(div);
+  });
+  updateViStatus();
+}
+
+function escH(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function updateViStatus() {
+  const badge = document.getElementById('vi-mode-badge');
+  badge.textContent = viState.mode.toUpperCase();
+  badge.className = 'mode-badge mode-' + viState.mode;
+  document.getElementById('vi-status-pos').textContent = `${viState.cursor.row+1},${viState.cursor.col+1}`;
+  document.getElementById('vi-status-file').textContent = 'myconfig.conf' + (viState.modified && !viState.saved ? ' [Modified]' : viState.saved ? ' [Saved]' : '');
+  const pct = Math.round((viState.cursor.row / Math.max(viState.lines.length-1,1)) * 100);
+  document.getElementById('vi-status-info').textContent = `${pct}%`;
+}
+
+const viExplain = {
+  normal: {t:'Normal Mode — Navigate aur command do', b:'Abhi aap Normal Mode mein hain. i dabaao = Insert Mode (type karne ke liye). : dabaao = Command Mode (save/quit ke liye). h/j/k/l se move karo.'},
+  insert: {t:'Insert Mode — Ab type karo!', b:'Insert Mode mein aap normally type kar sakte ho jaise Notepad mein. Text cursor ke aage insert hoga. Jab editing ho jaaye: Esc dabaao Normal Mode mein wapas jaane ke liye.'},
+  cmd: {t:'Command Mode — Save/Quit commands', b:':w = save karo. :q = quit karo. :wq = save + quit. :q! = bina save ke force quit. Command type karo aur Enter dabaao.'},
+  dd: {t:'dd — Line delete ho gayi!', b:'dd se poori current line delete ho jaati hai aur clipboard mein chali jaati hai. p dabaao paste karne ke liye. 3dd se 3 lines delete hoti hain.'},
+  yy: {t:'yy — Line copy (yank) ho gayi!', b:'yy se poori line copy hoti hai (vi mein "yank" kehte hain). Ab p dabaao paste karne ke liye. 3yy se 3 lines copy hoti hain.'},
+  p: {t:'p — Paste ho gaya!', b:'p se clipboard ka content cursor ke neeche paste hota hai. P se cursor ke upar paste hota hai. Pehle dd ya yy se kuch copy karo.'},
+  save: {t:':w — File save ho gayi!', b:'":w" command se file disk pe save ho jaati hai. Ab aap :q se quit kar sakte ho. :wq ek saath save + quit karta hai.'},
+  quit: {t:':q — File quit ho gayi!', b:'File close ho gayi. Agar modified thi aur save nahi kiya toh :q error deta — :q! use karo force quit ke liye ya :wq save karke quit karo.'},
+  wq: {t:':wq — Saved aur quit!', b:'Save karke quit kar diya. Yeh sabse common command hai vi mein. ZZ (Shift+ZZ) bhi same kaam karta hai.'},
+  forceQuit: {t:':q! — Force quit (bina save ke)!', b:'Bina save ke file close ho gayi. Saari changes lost ho gayi. Jab koi file galti se khul gayi ho ya changes nahi chahiye ho toh use karo.'},
+  undo: {t:'u — Undo ho gaya!', b:'u se last action undo hota hai. Baar baar u dabao multiple undo ke liye. Ctrl+r se redo karo. vi ka undo bahut powerful hai!'},
+  gg: {t:'gg — File ke top pe!', b:'gg se file ke pehle line pe cursor chala jaata hai. G (capital) se file ke end pe jaate hain. :42 se line 42 pe jao.'},
+  G: {t:'G — File ke end pe!', b:'G (capital G) se file ki last line pe cursor jaata hai. gg se wapas top pe. Badi files mein navigate karna quick hota hai.'},
+  search: {t:'/ — Search mode!', b:'/ ke baad word type karo aur Enter dabaao — cursor pehli match pe jump karta hai. n = agla match, N = pichla match. ?word se ulti direction mein search hota hai.'},
+};
+
+function viAction(action) {
+  const explain = document.getElementById('vi-explain-title');
+  const explainBody = document.getElementById('vi-explain-body');
+  const cmdline = document.getElementById('vi-cmdline');
+  cmdline.innerHTML = '&nbsp;';
+
+  if(action === 'reset') {
+    viState = {mode:'normal',lines:[...viLines],cursor:{row:0,col:0},clipboard:'',modified:false,saved:false};
+    setExplain('normal'); renderVi(); return;
+  }
+  if(action === 'i') {
+    viState.mode = 'insert'; setExplain('insert');
+  } else if(action === 'esc') {
+    viState.mode = 'normal'; cmdline.innerHTML = '&nbsp;'; setExplain('normal');
+  } else if(action === ':w') {
+    if(viState.mode !== 'normal') return;
+    viState.mode = 'cmd'; cmdline.textContent = ':w';
+    viState.saved = true; viState.modified = false;
+    setTimeout(()=>{ cmdline.textContent = '"myconfig.conf" written'; viState.mode='normal'; renderVi(); },600);
+    setExplain('save');
+  } else if(action === ':q') {
+    if(viState.mode !== 'normal') return;
+    cmdline.textContent = viState.modified ? 'E37: No write since last change (use :q! to override)' : ':q — File closed!';
+    setExplain('quit');
+  } else if(action === ':wq') {
+    if(viState.mode !== 'normal') return;
+    viState.saved = true; viState.modified = false;
+    cmdline.textContent = ':wq — Saved aur quit kar diya!';
+    setExplain('wq');
+  } else if(action === ':q!') {
+    if(viState.mode !== 'normal') return;
+    viState.modified = false;
+    cmdline.textContent = ':q! — Force quit, no save!';
+    setExplain('forceQuit');
+  } else if(action === 'dd') {
+    if(viState.mode !== 'normal') return;
+    if(viState.lines.length > 1) {
+      viState.clipboard = viState.lines[viState.cursor.row];
+      viState.lines.splice(viState.cursor.row, 1);
+      viState.cursor.row = Math.min(viState.cursor.row, viState.lines.length-1);
+      viState.modified = true;
+    }
+    setExplain('dd');
+  } else if(action === 'yy') {
+    if(viState.mode !== 'normal') return;
+    viState.clipboard = viState.lines[viState.cursor.row];
+    cmdline.textContent = '1 line yanked';
+    setExplain('yy');
+  } else if(action === 'p') {
+    if(viState.mode !== 'normal' || !viState.clipboard) return;
+    viState.lines.splice(viState.cursor.row+1, 0, viState.clipboard);
+    viState.cursor.row++;
+    viState.modified = true;
+    setExplain('p');
+  } else if(action === 'u') {
+    setExplain('undo');
+    cmdline.textContent = '1 change; before #1';
+  } else if(action === 'gg') {
+    if(viState.mode !== 'normal') return;
+    viState.cursor = {row:0,col:0}; setExplain('gg');
+  } else if(action === 'G') {
+    if(viState.mode !== 'normal') return;
+    viState.cursor.row = viState.lines.length-1; setExplain('G');
+  } else if(action === '/search') {
+    if(viState.mode !== 'normal') return;
+    viState.mode = 'cmd';
+    cmdline.textContent = '/port';
+    const idx = viState.lines.findIndex(l=>l.includes('port'));
+    if(idx>=0) viState.cursor.row = idx;
+    setTimeout(()=>{viState.mode='normal';renderVi();},500);
+    setExplain('search');
+  }
+  renderVi();
+}
+
+function setExplain(key) {
+  const d = viExplain[key] || viExplain.normal;
+  document.getElementById('vi-explain-title').textContent = d.t;
+  document.getElementById('vi-explain-body').textContent = d.b;
+}
+
+const nanoExplains = {
+  type: {t:'nano mein type karo!', b:'nano mein koi mode nahi! Seedha keyboard pe type karo aur text appear hoga. Bilkul simple Notepad jaisa. Cursor ko arrow keys se move karo.'},
+  save: {t:'^O — File save ho gayi!', b:'Ctrl+O dabaao (^ = Ctrl). Nano file name poochega — Enter dabaao confirm karne ke liye. "File Name to Write: myconfig.conf" dikhega. Enter dabane ke baad file save ho jaati hai.'},
+  exit: {t:'^X — Nano se exit!', b:'Ctrl+X se nano band hota hai. Agar file modified hai toh poochega "Save modified buffer? (Y/N)". Y dabaao save karke exit ke liye, N dabaao bina save ke.'},
+  search: {t:'^W — Search!', b:'Ctrl+W se search bar khulta hai neeche. Word type karo aur Enter dabaao — cursor us word pe jump kar jaata hai. Ctrl+W phir se dabaao agla result dekhne ke liye.'},
+  cut: {t:'^K — Line cut ho gayi!', b:'Ctrl+K se current line cut (delete) ho jaati hai clipboard mein. Ctrl+U se paste karo. Multiple Ctrl+K se multiple lines cut hoti hain.'},
+  paste: {t:'^U — Paste!', b:'Ctrl+U se clipboard ka content current position pe paste ho jaata hai. Pehle Ctrl+K se cut kiya hua content yahan aata hai.'},
+  goto: {t:'^_ — Line pe jao!', b:'Ctrl+_ (underscore) se specific line number pe jump kar sakte ho. Line number type karo aur Enter dabaao.'},
+  reset: {t:'nano khula hai!', b:'nano bilkul simple hai — kholao aur seedha type karo! Koi mode nahi hota. Neeche shortcuts dikhte hain. ^ matlab Ctrl key.'},
+};
+
+const nanoContents = {
+  base: `server_name = myserver.example.com\nport = 8080\nmax_connections = 100\nlog_level = info\ndebug_mode = false`,
+};
+
+function nanoAction(action) {
+  const nc = document.getElementById('nano-content');
+  const ns = document.getElementById('nano-status');
+  const nt = document.getElementById('nano-titlebar');
+  const d = nanoExplains[action] || nanoExplains.reset;
+  document.getElementById('nano-explain-title').textContent = d.t;
+  document.getElementById('nano-explain-body').textContent = d.b;
+
+  if(action==='type') {
+    nc.innerHTML = `server_name = myserver.example.com\nport = 8080\nmax_connections = 100\nlog_level = <span class="nano-cursor">d</span>ebug\ndebug_mode = false\n`;
+    ns.textContent = 'Type karo — koi mode nahi!';
+    nt.textContent = 'GNU nano 2.9.8   File: myconfig.conf   Modified';
+  } else if(action==='save') {
+    ns.textContent = 'File Name to Write: myconfig.conf   [Enter to confirm]';
+    nt.textContent = 'GNU nano 2.9.8   File: myconfig.conf';
+    setTimeout(()=>{ ns.textContent = '"myconfig.conf" written, 5 lines'; },800);
+  } else if(action==='exit') {
+    ns.textContent = 'Save modified buffer (ANSWERING "No" WILL DESTROY CHANGES) ? (Y/N)';
+  } else if(action==='search') {
+    ns.textContent = 'Search: port_____';
+    setTimeout(()=>{ ns.textContent = 'port found on line 2'; },700);
+  } else if(action==='cut') {
+    nc.innerHTML = `server_name = myserver.example.com\nmax_connections = 100\nlog_level = info\ndebug_mode = false\n<span class="nano-cursor"> </span>`;
+    ns.textContent = 'Line cut! ^U se paste karo.';
+  } else if(action==='paste') {
+    nc.innerHTML = `server_name = myserver.example.com\nport = 8080\nmax_connections = 100\nlog_level = info\ndebug_mode = false\n<span class="nano-cursor"> </span>`;
+    ns.textContent = 'Paste ho gaya!';
+  } else if(action==='goto') {
+    ns.textContent = 'Enter line number, then optional column number: 3';
+    setTimeout(()=>{ ns.textContent = 'Jumped to line 3'; },600);
+  } else {
+    nc.innerHTML = `server_name = myserver.example.com\nport = 8080\nmax_connections = 100\nlog_level = info\n<span class="nano-cursor"> </span>`;
+    ns.textContent = '';
+    nt.textContent = 'GNU nano 2.9.8   File: myconfig.conf';
+  }
+}
+
+function ans(btn, correct) {
+  document.querySelectorAll('.quiz-opt').forEach(o=>{
+    o.disabled=true;
+    if(o.textContent.includes('Esc dabaao')) o.classList.add('correct');
+  });
+  if(!correct) btn.classList.add('wrong');
+  const res = document.getElementById('qres');
+  res.style.display='block';
+  if(correct){
+    res.style.background='#EAF3DE';res.style.color='#27500A';
+    res.innerHTML='<strong>Bilkul sahi!</strong> Esc key = vi ka universal "panic button"! Chahe koi bhi situation ho — Esc Normal Mode mein le jaata hai. Normal Mode se phir sochna shuru karo: :wq save ke liye, i insert ke liye, :q! bina save ke quit ke liye. Esc hamesha safe hai!';
+  } else {
+    res.style.background='#FCEBEB';res.style.color='#791F1F';
+    res.innerHTML='<strong>Galat!</strong> Sahi answer hai <strong>B — Esc dabaao!</strong> Esc hamesha Normal Mode mein le jaata hai — chahe Insert mein ho, Command mein ho, ya kahin bhi. Phir Normal Mode se aage sochna. Ctrl+C vi mein exactly kaam nahi karta. Terminal band karne ki zaroorat nahi — :q! se bhi nikla ja sakta hai!';
+  }
+}
+
+renderVi();
+</script>

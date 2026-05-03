@@ -1,0 +1,534 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.wrap{padding:1rem 0}
+.lbl{font-size:11px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-bottom:10px}
+.ctitle{font-size:15px;font-weight:500;color:var(--color-text-primary);margin-bottom:5px}
+.cbody{font-size:13px;color:var(--color-text-secondary);line-height:1.65}
+.eg{background:#EEEDFE;border-radius:8px;padding:10px 12px;font-size:13px;color:#3C3489;line-height:1.6;margin-top:8px}
+.eg-lbl{font-size:11px;font-weight:500;color:#534AB7;margin-bottom:3px}
+.warn{background:#FAECE7;border-radius:8px;padding:10px 12px;font-size:13px;color:#712B13;line-height:1.6;margin-top:8px}
+.warn-lbl{font-size:11px;font-weight:500;color:#993C1D;margin-bottom:3px}
+.tip{background:#E1F5EE;border-radius:8px;padding:10px 12px;font-size:13px;color:#085041;line-height:1.6;margin-top:8px}
+.tip-lbl{font-size:11px;font-weight:500;color:#0F6E56;margin-bottom:3px}
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;margin:2px;font-weight:500}
+.p-root{background:#FAECE7;color:#712B13}
+.p-user{background:#EEEDFE;color:#3C3489}
+.p-grp{background:#E1F5EE;color:#085041}
+.p-sys{background:#FAEEDA;color:#633806}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px;margin-bottom:10px}
+.codeblock{font-family:var(--font-mono);font-size:12px;background:#1a1a1a;color:#d4d4d4;border-radius:8px;padding:12px 14px;line-height:1.85;white-space:pre;overflow-x:auto;margin-top:8px}
+.g{color:#5dcaa5}.y{color:#f5c06e}.r{color:#f07878}.b{color:#7fb3f5}.dim{color:#666}.w{color:#fff}
+
+.user-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 16px;cursor:pointer;transition:border-color .15s}
+.user-card:hover{border-color:var(--color-border-secondary)}
+.user-card.sel{border-color:#534AB7;background:#EEEDFE}
+.user-card.sel .uc-name{color:#3C3489}
+.uc-avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;flex-shrink:0}
+.uc-name{font-size:14px;font-weight:500;color:var(--color-text-primary)}
+.uc-sub{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.uc-detail{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px;font-size:12px;color:var(--color-text-secondary);line-height:1.7;margin-top:8px;font-family:var(--font-mono)}
+
+.sim-wrap{background:#1a1a1a;border-radius:10px;overflow:hidden;margin-bottom:8px}
+.sim-bar{background:#2d2d2d;padding:8px 14px;display:flex;align-items:center;gap:7px}
+.sim-dot{width:11px;height:11px;border-radius:50%;flex-shrink:0}
+.sim-title{font-size:12px;color:#777;margin-left:6px;flex:1;text-align:center}
+.sim-body{padding:12px 14px;font-size:12px;line-height:1.9;color:#ccc;min-height:100px;font-family:var(--font-mono)}
+.sg{color:#5dcaa5}.sy{color:#f5c06e}.sr{color:#f07878}.sb{color:#7fb3f5}.sdim{color:#555}
+.sim-inp-row{display:flex;align-items:center;gap:0;border-top:0.5px solid #333;padding:8px 14px;background:#1e1e1e}
+.sim-prompt-span{color:#5dcaa5;font-family:var(--font-mono);font-size:12px;white-space:nowrap}
+.sim-input{background:transparent;border:none;outline:none;color:#fff;font-family:var(--font-mono);font-size:12px;flex:1;padding:0 6px;caret-color:#5dcaa5}
+.sim-run{background:#2d5a3d;color:#5dcaa5;border:none;padding:4px 10px;border-radius:5px;font-size:11px;cursor:pointer;font-family:var(--font-mono)}
+.sim-run:hover{background:#3a7050}
+.qc-row{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px}
+.qc{padding:3px 9px;border-radius:12px;font-size:11px;cursor:pointer;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);color:var(--color-text-secondary);font-family:var(--font-mono)}
+.qc:hover{background:var(--color-background-primary);border-color:var(--color-border-secondary)}
+
+.passwd-row{display:flex;gap:8px;align-items:center;padding:5px 0;border-bottom:0.5px solid var(--color-border-tertiary);flex-wrap:wrap}
+.passwd-row:last-child{border-bottom:none}
+.pf{font-family:var(--font-mono);font-size:11px;padding:2px 6px;border-radius:4px;min-width:80px}
+.pf-name{background:#EEEDFE;color:#3C3489}
+.pf-uid{background:#E1F5EE;color:#085041}
+.pf-gid{background:#FAEEDA;color:#633806}
+.pf-home{background:#E6F1FB;color:#0C447C}
+.pf-shell{background:#FAECE7;color:#712B13}
+.pf-lbl{font-size:10px;color:var(--color-text-tertiary);text-align:center;margin-top:1px}
+
+.quiz-opt{width:100%;text-align:left;margin-bottom:6px;padding:8px 14px;font-size:13px;cursor:pointer;border-radius:8px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary);font-family:var(--font-sans)}
+.quiz-opt:hover:not(:disabled){background:var(--color-background-primary);border-color:var(--color-border-secondary)}
+.quiz-opt.correct{background:#EAF3DE;border-color:#3B6D11;color:#27500A}
+.quiz-opt.wrong{background:#FCEBEB;border-color:#A32D2D;color:#791F1F}
+.next-btn{width:100%;padding:10px;font-size:14px;border-radius:8px;border:0.5px solid var(--color-border-secondary);background:transparent;color:var(--color-text-primary);cursor:pointer;margin-top:6px}
+.next-btn:hover{background:var(--color-background-secondary)}
+</style>
+
+<div class="wrap">
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">Topic 06 — Linux Users aur Groups</div>
+  <div class="card">
+    <div class="ctitle">Linux ek multi-user system hai — Office ki tarah!</div>
+    <div class="cbody">Linux pe ek saath kai log kaam kar sakte hain — apne apne accounts ke saath. Har user ka apna home folder, apni files, apni permissions hoti hain. Koi doosre ki files nahi chhoo sakta bina permission ke.</div>
+    <div class="eg">
+      <div class="eg-lbl">Real-Life Analogy — Company Office</div>
+      <strong style="color:#3C3489">root</strong> = MD / CEO — sab kuch kar sakta hai, poora system ka control<br>
+      <strong style="color:#3C3489">Regular users</strong> = Employees — apna kaam karo, doosre ki files mat chhuo<br>
+      <strong style="color:#3C3489">Groups</strong> = Departments — HR group, Dev group, Finance group — same group ke log shared resources use karte hain<br>
+      <strong style="color:#3C3489">sudo</strong> = Temporary MD ki chair — employee ko kuch time ke liye special powers milti hain
+    </div>
+  </div>
+</div>
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">Teen types ke users — Click karke janno</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:10px">
+    <div class="user-card sel" id="uc-root" onclick="selectUser('root')">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+        <div class="uc-avatar" style="background:#FAECE7;color:#712B13">ro</div>
+        <div><div class="uc-name">root</div><div class="uc-sub">UID: 0 — Superuser</div></div>
+      </div>
+      <div class="uc-detail" id="ud-root">UID=0 — Sabse powerful user.<br>Koi bhi restriction nahi.<br>Hamesha exist karta hai.<br>Home: /root<br>Shell: /bin/bash</div>
+    </div>
+    <div class="user-card" id="uc-rahul" onclick="selectUser('rahul')">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+        <div class="uc-avatar" style="background:#EEEDFE;color:#3C3489">ra</div>
+        <div><div class="uc-name">rahul</div><div class="uc-sub">UID: 1001 — Regular user</div></div>
+      </div>
+      <div class="uc-detail" id="ud-rahul" style="display:none">UID=1001 — Normal user.<br>Sirf apni files access.<br>sudo se limited admin.<br>Home: /home/rahul<br>Shell: /bin/bash</div>
+    </div>
+    <div class="user-card" id="uc-nginx" onclick="selectUser('nginx')">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+        <div class="uc-avatar" style="background:#FAEEDA;color:#633806">ng</div>
+        <div><div class="uc-name">nginx</div><div class="uc-sub">UID: 498 — System user</div></div>
+      </div>
+      <div class="uc-detail" id="ud-nginx" style="display:none">UID&lt;1000 — Service account.<br>Software ke liye banta hai.<br>Login nahi kar sakta.<br>Home: /var/cache/nginx<br>Shell: /sbin/nologin</div>
+    </div>
+  </div>
+</div>
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">/etc/passwd — User database file ko samjho</div>
+  <div class="card">
+    <div class="ctitle">Har user ki entry /etc/passwd mein hoti hai — 7 fields colon se alag</div>
+    <div class="cbody" style="margin-bottom:12px">Neeche har field pe hover karo — uska matlab samjho!</div>
+    <div id="passwd-rows">
+      <div class="passwd-row">
+        <div style="display:flex;flex-direction:column;align-items:center"><div class="pf pf-name">root</div><div class="pf-lbl">username</div></div>
+        <div style="color:var(--color-text-tertiary);font-size:13px">:</div>
+        <div style="display:flex;flex-direction:column;align-items:center"><div class="pf pf-uid">x</div><div class="pf-lbl">password</div></div>
+        <div style="color:var(--color-text-tertiary);font-size:13px">:</div>
+        <div style="display:flex;flex-direction:column;align-items:center"><div class="pf pf-uid">0</div><div class="pf-lbl">UID</div></div>
+        <div style="color:var(--color-text-tertiary);font-size:13px">:</div>
+        <div style="display:flex;flex-direction:column;align-items:center"><div class="pf pf-gid">0</div><div class="pf-lbl">GID</div></div>
+        <div style="color:var(--color-text-tertiary);font-size:13px">:</div>
+        <div style="display:flex;flex-direction:column;align-items:center"><div class="pf pf-home">/root</div><div class="pf-lbl">home dir</div></div>
+        <div style="color:var(--color-text-tertiary);font-size:13px">:</div>
+        <div style="display:flex;flex-direction:column;align-items:center"><div class="pf pf-shell">/bin/bash</div><div class="pf-lbl">shell</div></div>
+      </div>
+      <div class="passwd-row">
+        <div style="display:flex;flex-direction:column;align-items:center"><div class="pf pf-name">rahul</div><div class="pf-lbl">username</div></div>
+        <div style="color:var(--color-text-tertiary);font-size:13px">:</div>
+        <div style="display:flex;flex-direction:column;align-items:center"><div class="pf pf-uid">x</div><div class="pf-lbl">password</div></div>
+        <div style="color:var(--color-text-tertiary);font-size:13px">:</div>
+        <div style="display:flex;flex-direction:column;align-items:center"><div class="pf pf-uid">1001</div><div class="pf-lbl">UID</div></div>
+        <div style="color:var(--color-text-tertiary);font-size:13px">:</div>
+        <div style="display:flex;flex-direction:column;align-items:center"><div class="pf pf-gid">1001</div><div class="pf-lbl">GID</div></div>
+        <div style="color:var(--color-text-tertiary);font-size:13px">:</div>
+        <div style="display:flex;flex-direction:column;align-items:center"><div class="pf pf-home">/home/rahul</div><div class="pf-lbl">home dir</div></div>
+        <div style="color:var(--color-text-tertiary);font-size:13px">:</div>
+        <div style="display:flex;flex-direction:column;align-items:center"><div class="pf pf-shell">/bin/bash</div><div class="pf-lbl">shell</div></div>
+      </div>
+      <div class="passwd-row">
+        <div style="display:flex;flex-direction:column;align-items:center"><div class="pf pf-name">nginx</div><div class="pf-lbl">username</div></div>
+        <div style="color:var(--color-text-tertiary);font-size:13px">:</div>
+        <div style="display:flex;flex-direction:column;align-items:center"><div class="pf pf-uid">x</div><div class="pf-lbl">password</div></div>
+        <div style="color:var(--color-text-tertiary);font-size:13px">:</div>
+        <div style="display:flex;flex-direction:column;align-items:center"><div class="pf pf-uid">498</div><div class="pf-lbl">UID</div></div>
+        <div style="color:var(--color-text-tertiary);font-size:13px">:</div>
+        <div style="display:flex;flex-direction:column;align-items:center"><div class="pf pf-gid">498</div><div class="pf-lbl">GID</div></div>
+        <div style="color:var(--color-text-tertiary);font-size:13px">:</div>
+        <div style="display:flex;flex-direction:column;align-items:center"><div class="pf pf-home">/var/cache/nginx</div><div class="pf-lbl">home dir</div></div>
+        <div style="color:var(--color-text-tertiary);font-size:13px">:</div>
+        <div style="display:flex;flex-direction:column;align-items:center"><div class="pf pf-shell">/sbin/nologin</div><div class="pf-lbl">shell</div></div>
+      </div>
+    </div>
+    <div class="tip" style="margin-top:10px"><div class="tip-lbl">Key points yaad rakho!</div>
+      Password field mein <strong style="color:#085041">x</strong> = actual encrypted password /etc/shadow mein hota hai (safety ke liye)<br>
+      UID 0 = root (superuser). UID 1-999 = system accounts. UID 1000+ = regular human users<br>
+      Shell <strong style="color:#085041">/sbin/nologin</strong> = yeh account login nahi kar sakta (service accounts ke liye)
+    </div>
+  </div>
+</div>
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">sudo — Temporary superpower!</div>
+  <div class="card">
+    <div class="ctitle">sudo = "Super User DO" — Ek command ke liye root power</div>
+    <div class="cbody">Root user ke taur pe hamesha kaam karna dangerous hai — galti ho sakti hai! sudo se aap ek specific command root privileges se chalate ho, baaki sab normal user ki tarah. Best practice hai hamesha sudo use karna instead of root login.</div>
+    <div class="eg">
+      <div class="eg-lbl">Real-Life Analogy</div>
+      Sochao aap ek normal employee ho. Boss ne kaha — "aaj ke liye company ka master key use kar ke server room kholo." Aap woh kaam karo, key wapas do. Yahi hai sudo — temporary, logged, controlled power.
+    </div>
+    <div class="warn" style="margin-top:8px">
+      <div class="warn-lbl">Root user se directly kaam karna risky kyun hai?</div>
+      Root ke paas koi restriction nahi. Ek typo se <code style="background:#F5C4B3;padding:1px 5px;border-radius:3px;font-size:11px">rm -rf /</code> jaise command poora system todh sakti hai! sudo se aap audit trail bhi rehti hai — kaun ne kya command chalaya, sab /var/log/secure mein record hota hai.
+    </div>
+  </div>
+  <div class="codeblock"><span class="dim"># sudo use karna</span>
+<span class="g">$ sudo yum install nginx</span>        <span class="dim"># root power se nginx install karo</span>
+<span class="g">$ sudo systemctl restart nginx</span>  <span class="dim"># service restart karo</span>
+<span class="g">$ sudo cat /etc/shadow</span>          <span class="dim"># sensitive file padho</span>
+
+<span class="dim"># sudo -i = root shell mein jao (puri session ke liye)</span>
+<span class="g">$ sudo -i</span>
+<span class="y">[root@myserver ~]#</span>              <span class="dim"># # prompt = aap root ho ab!</span>
+<span class="g"># exit</span>                           <span class="dim"># wapas normal user</span>
+
+<span class="dim"># su = Switch User</span>
+<span class="g">$ su - priya</span>                     <span class="dim"># priya user ban jao</span>
+<span class="g">$ su -</span>                           <span class="dim"># root ban jao (password chahiye)</span>
+
+<span class="dim"># Kaun sudo use kar sakta hai? — /etc/sudoers</span>
+<span class="g">$ sudo visudo</span>                    <span class="dim"># sudoers file safely edit karo</span>
+<span class="y">rahul ALL=(ALL) ALL</span>             <span class="dim"># rahul ko sudo dena</span>
+<span class="g">$ sudo usermod -aG wheel rahul</span>  <span class="dim"># CentOS mein wheel group = sudo access</span></div>
+</div>
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">User Management Commands — Practice Lab</div>
+  <div class="sim-wrap">
+    <div class="sim-bar">
+      <div class="sim-dot" style="background:#ff5f57"></div>
+      <div class="sim-dot" style="background:#febc2e"></div>
+      <div class="sim-dot" style="background:#28c840"></div>
+      <span class="sim-title">User & Group Management Lab — CentOS</span>
+    </div>
+    <div class="sim-body" id="sim-out">
+      <div><span class="sb">User management lab mein swagat hai!</span></div>
+      <div><span style="color:#555">Neeche quick buttons use karo ya command type karo.</span></div>
+      <div><span style="color:#555">Try: useradd priya, passwd priya, groups priya, id priya, userdel priya</span></div>
+      <br>
+    </div>
+    <div class="qc-row">
+      <button class="qc" onclick="setCmd('useradd priya')">useradd priya</button>
+      <button class="qc" onclick="setCmd('useradd -m -s /bin/bash -c \"Dev User\" dev1')">useradd full</button>
+      <button class="qc" onclick="setCmd('passwd priya')">passwd priya</button>
+      <button class="qc" onclick="setCmd('id priya')">id priya</button>
+      <button class="qc" onclick="setCmd('id rahul')">id rahul</button>
+      <button class="qc" onclick="setCmd('whoami')">whoami</button>
+      <button class="qc" onclick="setCmd('groups priya')">groups priya</button>
+      <button class="qc" onclick="setCmd('groupadd devteam')">groupadd devteam</button>
+      <button class="qc" onclick="setCmd('usermod -aG devteam priya')">usermod -aG</button>
+      <button class="qc" onclick="setCmd('usermod -aG wheel priya')">add sudo</button>
+      <button class="qc" onclick="setCmd('gpasswd -d priya devteam')">remove from group</button>
+      <button class="qc" onclick="setCmd('userdel priya')">userdel priya</button>
+      <button class="qc" onclick="setCmd('userdel -r priya')">userdel -r</button>
+      <button class="qc" onclick="setCmd('cat /etc/passwd')">cat /etc/passwd</button>
+      <button class="qc" onclick="setCmd('cat /etc/group')">cat /etc/group</button>
+      <button class="qc" onclick="setCmd('getent passwd rahul')">getent passwd</button>
+      <button class="qc" onclick="setCmd('last')">last</button>
+      <button class="qc" onclick="setCmd('w')">w (who is on)</button>
+      <button class="qc" onclick="setCmd('reset')">reset</button>
+    </div>
+    <div class="sim-inp-row">
+      <span class="sim-prompt-span">[root@myserver ~]#&nbsp;</span>
+      <input class="sim-input" id="sim-in" placeholder="command type karo..." onkeydown="if(event.key==='Enter')runSim()"/>
+      <button class="sim-run" onclick="runSim()">Run ↵</button>
+    </div>
+  </div>
+</div>
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">Group Management — Team banao</div>
+  <div class="codeblock"><span class="dim"># Group banao</span>
+<span class="g">$ groupadd devteam</span>              <span class="dim"># naya group</span>
+<span class="g">$ groupadd -g 1500 devteam</span>      <span class="dim"># specific GID ke saath</span>
+
+<span class="dim"># User ko group mein add karo</span>
+<span class="g">$ usermod -aG devteam rahul</span>     <span class="dim"># -a = append (purane groups mat hatao!)</span>
+<span class="g">$ usermod -aG wheel rahul</span>       <span class="dim"># sudo access do (CentOS)</span>
+
+<span class="dim"># Group se user hatao</span>
+<span class="g">$ gpasswd -d rahul devteam</span>
+
+<span class="dim"># Groups check karo</span>
+<span class="g">$ groups rahul</span>                  <span class="dim"># rahul kis kis group mein hai?</span>
+<span class="y">rahul : rahul devteam wheel</span>
+<span class="g">$ id rahul</span>                      <span class="dim"># UID, GID aur sab groups</span>
+<span class="y">uid=1001(rahul) gid=1001(rahul) groups=1001(rahul),10(wheel),1500(devteam)</span>
+
+<span class="dim"># Group delete karo</span>
+<span class="g">$ groupdel devteam</span></div>
+</div>
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">Real-life Scenario — New employee onboarding!</div>
+  <div class="card">
+    <div class="ctitle">Priya join ki company — poora setup ek saath dekho</div>
+    <div class="cbody" style="margin-bottom:8px">New developer Priya ko server access dena hai — devteam group mein add karna hai, limited sudo dena hai. Yeh complete workflow hai:</div>
+    <div class="codeblock"><span class="dim"># Step 1: User banao</span>
+<span class="g">$ useradd -m -s /bin/bash -c "Priya Sharma, Developer" priya</span>
+<span class="dim"># -m = home folder banao, -s = shell set karo, -c = description</span>
+
+<span class="dim"># Step 2: Password set karo</span>
+<span class="g">$ passwd priya</span>
+<span class="y">New password: ••••••••</span>
+<span class="y">Retype new password: ••••••••</span>
+<span class="y">passwd: all authentication tokens updated successfully.</span>
+
+<span class="dim"># Step 3: Group mein add karo</span>
+<span class="g">$ usermod -aG devteam priya</span>
+<span class="g">$ usermod -aG wheel priya</span>       <span class="dim"># sudo access</span>
+
+<span class="dim"># Step 4: Verify karo</span>
+<span class="g">$ id priya</span>
+<span class="y">uid=1002(priya) gid=1002(priya) groups=1002(priya),10(wheel),1500(devteam)</span>
+
+<span class="dim"># Step 5: Home folder check karo</span>
+<span class="g">$ ls -la /home/priya/</span>
+<span class="y">drwx------ 2 priya priya 4096 Apr 29 /home/priya/</span>
+
+<span class="dim"># --- Jab Priya resign kare ---</span>
+<span class="g">$ userdel -r priya</span>              <span class="dim"># -r = home folder bhi delete karo</span></div>
+    <div class="warn" style="margin-top:8px">
+      <div class="warn-lbl">Yaad rakhna — usermod mein -a bhoolna bahut badi galti hai!</div>
+      <code style="background:#F5C4B3;padding:1px 5px;border-radius:3px;font-size:11px">usermod -G devteam priya</code> (bina -a ke) = priya ke SAARE purane groups hata ke sirf devteam rakh dega!<br>
+      Hamesha <code style="background:#F5C4B3;padding:1px 5px;border-radius:3px;font-size:11px">usermod -aG devteam priya</code> use karo — -a matlab append (jodo), replace mat karo.
+    </div>
+  </div>
+</div>
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">Quick Reference — Important files</div>
+  <div class="grid2">
+    <div class="card">
+      <div class="ctitle">/etc/passwd</div>
+      <div class="cbody">Sab users ki list — username, UID, GID, home, shell. Sabke liye readable file hai.</div>
+      <div style="font-family:var(--font-mono);font-size:11px;background:var(--color-background-secondary);padding:6px 8px;border-radius:5px;margin-top:6px;color:var(--color-text-secondary)">cat /etc/passwd<br>getent passwd rahul</div>
+    </div>
+    <div class="card">
+      <div class="ctitle">/etc/shadow</div>
+      <div class="cbody">Encrypted passwords yahan hain. Sirf root padh sakta hai. Direct mat chhuo kabhi.</div>
+      <div style="font-family:var(--font-mono);font-size:11px;background:var(--color-background-secondary);padding:6px 8px;border-radius:5px;margin-top:6px;color:var(--color-text-secondary)">sudo cat /etc/shadow</div>
+    </div>
+    <div class="card">
+      <div class="ctitle">/etc/group</div>
+      <div class="cbody">Sab groups ki list — group name, GID, aur members. Ek user kai groups mein ho sakta hai.</div>
+      <div style="font-family:var(--font-mono);font-size:11px;background:var(--color-background-secondary);padding:6px 8px;border-radius:5px;margin-top:6px;color:var(--color-text-secondary)">cat /etc/group<br>getent group devteam</div>
+    </div>
+    <div class="card">
+      <div class="ctitle">/etc/sudoers</div>
+      <div class="cbody">Kaun sudo use kar sakta hai — yeh file hamesha visudo se edit karo. Direct edit karna dangerous!</div>
+      <div style="font-family:var(--font-mono);font-size:11px;background:var(--color-background-secondary);padding:6px 8px;border-radius:5px;margin-top:6px;color:var(--color-text-secondary)">sudo visudo<br>sudo cat /etc/sudoers</div>
+    </div>
+  </div>
+</div>
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">Quiz — Test Karo!</div>
+  <div class="card" id="qbox">
+    <div class="ctitle" id="qtxt">Aapne galti se yeh command chalaya: <code style="background:var(--color-background-secondary);padding:1px 6px;border-radius:4px">usermod -G devteam rahul</code> (bina -a ke). Kya hua?</div>
+    <div style="margin-top:10px" id="qopts">
+      <button class="quiz-opt" onclick="ans(this,false)">A) Rahul devteam mein add ho gaya, purane groups safe hain</button>
+      <button class="quiz-opt" onclick="ans(this,true)">B) Rahul ke saare purane groups hat gaye, sirf devteam raha</button>
+      <button class="quiz-opt" onclick="ans(this,false)">C) Command fail ho gayi — koi change nahi hua</button>
+      <button class="quiz-opt" onclick="ans(this,false)">D) Rahul ka account lock ho gaya</button>
+    </div>
+    <div id="qres" style="display:none;margin-top:10px;font-size:13px;line-height:1.65;border-radius:8px;padding:10px 12px"></div>
+  </div>
+</div>
+
+<button class="next-btn" onclick="sendPrompt('Mujhe Topic 07: Text Editors vi aur nano detail mein sikhao — Hinglish mein, real examples ke saath, CentOS commands ke saath')">Agla Topic: Text Editors (vi/nano) sikhao ↗</button>
+
+</div>
+
+<script>
+function selectUser(key) {
+  ['root','rahul','nginx'].forEach(u => {
+    const card = document.getElementById('uc-'+u);
+    const detail = document.getElementById('ud-'+u);
+    if(u===key){card.classList.add('sel');detail.style.display='block';}
+    else{card.classList.remove('sel');detail.style.display='none';}
+  });
+}
+
+let simState = {
+  users: {
+    root: {uid:0,gid:0,home:'/root',shell:'/bin/bash',groups:['root'],pass:'set'},
+    rahul: {uid:1001,gid:1001,home:'/home/rahul',shell:'/bin/bash',groups:['rahul','wheel'],pass:'set'},
+    nginx: {uid:498,gid:498,home:'/var/cache/nginx',shell:'/sbin/nologin',groups:['nginx'],pass:'locked'},
+  },
+  groups: {root:{gid:0,members:['root']},rahul:{gid:1001,members:['rahul']},wheel:{gid:10,members:['root','rahul']},nginx:{gid:498,members:['nginx']}},
+  nextUid: 1002, nextGid: 1500,
+};
+
+function setCmd(c){document.getElementById('sim-in').value=c;document.getElementById('sim-in').focus();}
+
+function addLine(html){
+  const d=document.createElement('div');d.innerHTML=html;
+  document.getElementById('sim-out').appendChild(d);
+  document.getElementById('sim-out').scrollTop=99999;
+}
+function addPrompt(c){addLine(`<span class="sg">[root@myserver ~]#</span> <span style="color:#fff">${c.replace(/</g,'&lt;')}</span>`);}
+
+function runSim(){
+  const inp=document.getElementById('sim-in');
+  const raw=inp.value.trim();if(!raw)return;inp.value='';
+  if(raw==='reset'){
+    simState={users:{root:{uid:0,gid:0,home:'/root',shell:'/bin/bash',groups:['root'],pass:'set'},rahul:{uid:1001,gid:1001,home:'/home/rahul',shell:'/bin/bash',groups:['rahul','wheel'],pass:'set'},nginx:{uid:498,gid:498,home:'/var/cache/nginx',shell:'/sbin/nologin',groups:['nginx'],pass:'locked'}},groups:{root:{gid:0,members:['root']},rahul:{gid:1001,members:['rahul']},wheel:{gid:10,members:['root','rahul']},nginx:{gid:498,members:['nginx']}},nextUid:1002,nextGid:1500};
+    document.getElementById('sim-out').innerHTML='<div><span class="sg">Lab reset ho gaya!</span></div><br>';return;
+  }
+  addPrompt(raw);
+  const parts=raw.trim().split(/\s+/);
+  const cmd=parts[0];
+
+  if(cmd==='whoami'){addLine(`<span class="sg">root</span>`);}
+  else if(cmd==='useradd'){
+    const flags={}; let uname='';
+    for(let i=1;i<parts.length;i++){
+      if(parts[i]==='-m')flags.m=true;
+      else if(parts[i]==='-s'&&parts[i+1]){flags.s=parts[++i];}
+      else if(parts[i]==='-c'&&parts[i+1]){flags.c=parts[++i];while(i+1<parts.length&&!parts[i+1].startsWith('-')&&i+2<parts.length)flags.c+=' '+parts[++i];}
+      else if(!parts[i].startsWith('-'))uname=parts[i];
+    }
+    if(!uname){addLine(`<span class="sr">useradd: missing username</span>`);addLine('<br>');return;}
+    if(simState.users[uname]){addLine(`<span class="sr">useradd: user '${uname}' already exists</span>`);addLine('<br>');return;}
+    const uid=simState.nextUid++;const gid=simState.nextGid++;
+    simState.users[uname]={uid,gid,home:`/home/${uname}`,shell:flags.s||'/bin/bash',groups:[uname],pass:'unset'};
+    simState.groups[uname]={gid,members:[uname]};
+    addLine(`<span class="sg">User '${uname}' bana diya! UID=${uid}, Home=/home/${uname}</span>`);
+    addLine(`<span style="color:#555">Password abhi set nahi hai — passwd ${uname} chalao!</span>`);
+  }
+  else if(cmd==='passwd'){
+    const uname=parts[1];
+    if(!uname){addLine(`<span class="sr">passwd: username chahiye</span>`);addLine('<br>');return;}
+    if(!simState.users[uname]){addLine(`<span class="sr">passwd: user '${uname}' does not exist</span>`);addLine('<br>');return;}
+    simState.users[uname].pass='set';
+    addLine(`<span class="sy">New password: ••••••••</span>`);
+    addLine(`<span class="sy">Retype new password: ••••••••</span>`);
+    addLine(`<span class="sg">passwd: all authentication tokens updated successfully.</span>`);
+    addLine(`<span style="color:#555">User '${uname}' ka password set ho gaya!</span>`);
+  }
+  else if(cmd==='id'){
+    const uname=parts[1]||'root';
+    const u=simState.users[uname];
+    if(!u){addLine(`<span class="sr">id: '${uname}': no such user</span>`);addLine('<br>');return;}
+    const groupStr=u.groups.map(g=>`${simState.groups[g]?simState.groups[g].gid:0}(${g})`).join(',');
+    addLine(`<span class="sy">uid=${u.uid}(${uname}) gid=${u.gid}(${uname}) groups=${groupStr}</span>`);
+  }
+  else if(cmd==='groups'){
+    const uname=parts[1]||'root';
+    const u=simState.users[uname];
+    if(!u){addLine(`<span class="sr">groups: '${uname}': no such user</span>`);addLine('<br>');return;}
+    addLine(`<span class="sy">${uname} : ${u.groups.join(' ')}</span>`);
+  }
+  else if(cmd==='groupadd'){
+    const gname=parts[parts.length-1];
+    if(!gname||gname.startsWith('-')){addLine(`<span class="sr">groupadd: missing group name</span>`);addLine('<br>');return;}
+    if(simState.groups[gname]){addLine(`<span class="sr">groupadd: group '${gname}' already exists</span>`);addLine('<br>');return;}
+    const gid=simState.nextGid++;
+    simState.groups[gname]={gid,members:[]};
+    addLine(`<span class="sg">Group '${gname}' bana diya! GID=${gid}</span>`);
+  }
+  else if(cmd==='usermod'){
+    let aFlag=false,gFlag='',uname='';
+    for(let i=1;i<parts.length;i++){
+      if(parts[i]==='-aG'||parts[i]==='-Ga'){aFlag=true;gFlag=parts[++i]||'';}
+      else if(parts[i]==='-a')aFlag=true;
+      else if(parts[i]==='-G'&&i+2<parts.length){gFlag=parts[i+1];i++;}
+      else if(!parts[i].startsWith('-'))uname=parts[i];
+    }
+    if(!uname||!gFlag){
+      const rawG=parts.indexOf('-aG')>-1?parts[parts.indexOf('-aG')+1]:(parts.indexOf('-G')>-1?parts[parts.indexOf('-G')+1]:'');
+      if(!uname)uname=parts[parts.length-1];
+      if(!gFlag)gFlag=rawG;
+    }
+    if(!simState.users[uname]){addLine(`<span class="sr">usermod: user '${uname}' does not exist</span>`);addLine('<br>');return;}
+    if(!simState.groups[gFlag]){addLine(`<span class="sr">usermod: group '${gFlag}' does not exist</span>`);addLine('<br>');return;}
+    if(aFlag){
+      if(!simState.users[uname].groups.includes(gFlag))simState.users[uname].groups.push(gFlag);
+      if(!simState.groups[gFlag].members.includes(uname))simState.groups[gFlag].members.push(uname);
+      addLine(`<span class="sg">'${uname}' ko group '${gFlag}' mein add kar diya! (Purane groups safe hain)</span>`);
+    } else {
+      const oldGroups=simState.users[uname].groups.filter(g=>g!==uname);
+      oldGroups.forEach(g=>{if(simState.groups[g])simState.groups[g].members=simState.groups[g].members.filter(m=>m!==uname);});
+      simState.users[uname].groups=[uname,gFlag];
+      if(!simState.groups[gFlag].members.includes(uname))simState.groups[gFlag].members.push(uname);
+      addLine(`<span class="sr">WARNING: -a flag nahi lagaya! '${uname}' ke purane groups (${oldGroups.join(', ')}) hata diye gaye!</span>`);
+      addLine(`<span class="sy">Ab sirf groups: ${uname}, ${gFlag}. Yeh galti mat karo production pe!</span>`);
+    }
+  }
+  else if(cmd==='gpasswd'){
+    if(parts[1]==='-d'&&parts[2]&&parts[3]){
+      const uname=parts[2],gname=parts[3];
+      if(!simState.users[uname]){addLine(`<span class="sr">User '${uname}' nahi mila</span>`);addLine('<br>');return;}
+      if(!simState.groups[gname]){addLine(`<span class="sr">Group '${gname}' nahi mila</span>`);addLine('<br>');return;}
+      simState.users[uname].groups=simState.users[uname].groups.filter(g=>g!==gname);
+      simState.groups[gname].members=simState.groups[gname].members.filter(m=>m!==uname);
+      addLine(`<span class="sg">'${uname}' ko group '${gname}' se remove kar diya!</span>`);
+    } else {addLine(`<span class="sr">Usage: gpasswd -d username groupname</span>`);}
+  }
+  else if(cmd==='userdel'){
+    const rFlag=parts.includes('-r');
+    const uname=parts[parts.length-1];
+    if(!simState.users[uname]){addLine(`<span class="sr">userdel: user '${uname}' does not exist</span>`);addLine('<br>');return;}
+    if(uname==='root'||uname==='rahul'){addLine(`<span class="sr">userdel: '${uname}' ko delete karna allowed nahi (system user)!</span>`);addLine('<br>');return;}
+    Object.keys(simState.groups).forEach(g=>{simState.groups[g].members=simState.groups[g].members.filter(m=>m!==uname);});
+    if(simState.groups[uname])delete simState.groups[uname];
+    delete simState.users[uname];
+    addLine(`<span class="sy">User '${uname}' delete ho gaya!${rFlag?' Home folder /home/'+uname+' bhi delete ho gaya!':' Home folder abhi bhi /home/'+uname+' mein hai (use -r to remove)'}</span>`);
+  }
+  else if(raw==='cat /etc/passwd'||raw==='cat /etc/passwd | head'){
+    Object.entries(simState.users).forEach(([u,d])=>{
+      addLine(`<span class="sy">${u}:x:${d.uid}:${d.gid}:${u}:${d.home}:${d.shell}</span>`);
+    });
+  }
+  else if(raw==='cat /etc/group'){
+    Object.entries(simState.groups).forEach(([g,d])=>{
+      addLine(`<span class="sy">${g}:x:${d.gid}:${d.members.filter(m=>m!==g).join(',')}</span>`);
+    });
+  }
+  else if(cmd==='getent'){
+    if(parts[1]==='passwd'&&parts[2]){
+      const u=simState.users[parts[2]];
+      if(!u){addLine(`<span class="sr">User '${parts[2]}' nahi mila</span>`);}
+      else addLine(`<span class="sy">${parts[2]}:x:${u.uid}:${u.gid}::${u.home}:${u.shell}</span>`);
+    } else if(parts[1]==='group'&&parts[2]){
+      const g=simState.groups[parts[2]];
+      if(!g){addLine(`<span class="sr">Group '${parts[2]}' nahi mila</span>`);}
+      else addLine(`<span class="sy">${parts[2]}:x:${g.gid}:${g.members.join(',')}</span>`);
+    }
+  }
+  else if(cmd==='last'){
+    addLine(`<span class="sy">rahul    pts/0   192.168.1.10   Thu Apr 29 09:30   still logged in</span>`);
+    addLine(`<span class="sy">root     pts/1   192.168.1.1    Thu Apr 29 08:15 - 09:00  (00:45)</span>`);
+    addLine(`<span class="sy">rahul    tty1                   Wed Apr 28 18:00 - 18:30  (00:30)</span>`);
+  }
+  else if(cmd==='w'){
+    addLine(`<span class="sy"> 10:42:01 up 15 days, 1 user,  load average: 0.00</span>`);
+    addLine(`<span class="sy">USER     TTY    FROM         LOGIN@   IDLE  WHAT</span>`);
+    addLine(`<span class="sy">root     pts/0  192.168.1.1  10:30    0.00s bash</span>`);
+  }
+  else if(cmd==='clear'){document.getElementById('sim-out').innerHTML='';return;}
+  else{addLine(`<span class="sr">bash: ${raw.replace(/</g,'&lt;')}: command not found (Lab limited commands support karta hai)</span>`);}
+  addLine('<br>');
+}
+
+function ans(btn,correct){
+  document.querySelectorAll('.quiz-opt').forEach(o=>{
+    o.disabled=true;
+    if(o.textContent.includes('saare purane groups'))o.classList.add('correct');
+  });
+  if(!correct)btn.classList.add('wrong');
+  const res=document.getElementById('qres');res.style.display='block';
+  if(correct){
+    res.style.background='#EAF3DE';res.style.color='#27500A';
+    res.innerHTML='<strong>Bilkul sahi!</strong> <code style="background:#C0DD97;padding:1px 5px;border-radius:4px">usermod -G devteam rahul</code> bina -a ke = rahul ke saare purane groups (wheel, developers etc.) hat jaate hain aur sirf devteam rehta hai! Hamesha <code style="background:#C0DD97;padding:1px 5px;border-radius:4px">usermod -aG devteam rahul</code> use karo — -a = append (add karo, replace mat karo)!';
+  } else {
+    res.style.background='#FCEBEB';res.style.color='#791F1F';
+    res.innerHTML='<strong>Galat!</strong> Sahi answer <strong>B</strong> hai. <code style="background:#F7C1C1;padding:1px 5px;border-radius:4px">usermod -G</code> bina -a ke REPLACE karta hai — rahul ke saare purane groups (wheel, developers) hat jaate hain aur sirf devteam rehta hai. Production mein yeh galti bahut khatarnak hai — rahul ka sudo access bhi chala jaata! Hamesha <code style="background:#F7C1C1;padding:1px 5px;border-radius:4px">-aG</code> use karo.';
+  }
+}
+</script>

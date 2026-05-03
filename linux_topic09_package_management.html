@@ -1,0 +1,520 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.wrap{padding:1rem 0}
+.lbl{font-size:11px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-bottom:10px}
+.ctitle{font-size:15px;font-weight:500;color:var(--color-text-primary);margin-bottom:5px}
+.cbody{font-size:13px;color:var(--color-text-secondary);line-height:1.65}
+.eg{background:#EEEDFE;border-radius:8px;padding:10px 12px;font-size:13px;color:#3C3489;line-height:1.6;margin-top:8px}
+.eg-lbl{font-size:11px;font-weight:500;color:#534AB7;margin-bottom:3px}
+.tip{background:#E1F5EE;border-radius:8px;padding:10px 12px;font-size:13px;color:#085041;line-height:1.6;margin-top:8px}
+.tip-lbl{font-size:11px;font-weight:500;color:#0F6E56;margin-bottom:3px}
+.warn{background:#FAECE7;border-radius:8px;padding:10px 12px;font-size:13px;color:#712B13;line-height:1.6;margin-top:8px}
+.warn-lbl{font-size:11px;font-weight:500;color:#993C1D;margin-bottom:3px}
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;margin:2px;font-weight:500}
+.p-inst{background:#EAF3DE;color:#27500A}
+.p-avail{background:#E6F1FB;color:#0C447C}
+.p-upd{background:#FAEEDA;color:#633806}
+.p-rem{background:#FAECE7;color:#712B13}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;margin-bottom:10px}
+.codeblock{font-family:var(--font-mono);font-size:12px;background:#1a1a1a;color:#d4d4d4;border-radius:8px;padding:12px 14px;line-height:1.85;white-space:pre;overflow-x:auto;margin-top:8px}
+.g{color:#5dcaa5}.y{color:#f5c06e}.r{color:#f07878}.b{color:#7fb3f5}.dim{color:#555}
+
+.pkg-store{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:14px;margin-bottom:10px}
+.pkg-search-row{display:flex;gap:8px;margin-bottom:12px}
+.pkg-search-row input{flex:1;font-size:13px}
+.pkg-search-row button{font-size:12px;padding:0 14px}
+.pkg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-bottom:10px}
+.pkg-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:10px 12px;cursor:pointer;transition:border-color .15s}
+.pkg-card:hover{border-color:var(--color-border-secondary)}
+.pkg-card.installed{border-left:3px solid #1D9E75;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0}
+.pkg-card.update-avail{border-left:3px solid #BA7517;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0}
+.pkg-name{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:2px;font-family:var(--font-mono)}
+.pkg-desc{font-size:11px;color:var(--color-text-secondary);margin-bottom:6px;line-height:1.4}
+.pkg-ver{font-size:11px;color:var(--color-text-tertiary);font-family:var(--font-mono)}
+.pkg-actions{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+.pkg-btn{font-size:11px;padding:3px 8px;border-radius:5px;cursor:pointer;border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-secondary);font-family:var(--font-mono)}
+.pkg-btn:hover{background:var(--color-background-primary)}
+.pkg-btn.install{background:#E1F5EE;border-color:#0F6E56;color:#085041}
+.pkg-btn.remove{background:#FAECE7;border-color:#993C1D;color:#712B13}
+.pkg-btn.update{background:#FAEEDA;border-color:#854F0B;color:#633806}
+
+.term{background:#1a1a1a;border-radius:10px;overflow:hidden;margin-bottom:8px;font-family:var(--font-mono)}
+.tbar{background:#2d2d2d;padding:7px 14px;display:flex;align-items:center;gap:6px}
+.tdot{width:11px;height:11px;border-radius:50%}
+.ttitle{font-size:12px;color:#777;flex:1;text-align:center}
+.tout{padding:10px 14px;font-size:12px;line-height:1.85;color:#ccc;min-height:90px}
+.tinp{display:flex;align-items:center;border-top:0.5px solid #333;padding:6px 14px;background:#1e1e1e}
+.tprompt{color:#5dcaa5;font-family:var(--font-mono);font-size:12px;white-space:nowrap}
+.tinput{background:transparent;border:none;outline:none;color:#fff;font-family:var(--font-mono);font-size:12px;flex:1;padding:0 6px}
+.trun{background:#2d5a3d;color:#5dcaa5;border:none;padding:4px 10px;border-radius:5px;font-size:11px;cursor:pointer}
+.trun:hover{background:#3a7050}
+.qcrow{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px}
+.qc{padding:3px 9px;border-radius:12px;font-size:11px;cursor:pointer;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);color:var(--color-text-secondary);font-family:var(--font-mono)}
+.qc:hover{background:var(--color-background-primary)}
+
+.quiz-opt{width:100%;text-align:left;margin-bottom:6px;padding:8px 14px;font-size:13px;cursor:pointer;border-radius:8px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary);font-family:var(--font-sans)}
+.quiz-opt:hover:not(:disabled){background:var(--color-background-primary);border-color:var(--color-border-secondary)}
+.quiz-opt.correct{background:#EAF3DE;border-color:#3B6D11;color:#27500A}
+.quiz-opt.wrong{background:#FCEBEB;border-color:#A32D2D;color:#791F1F}
+.next-btn{width:100%;padding:10px;font-size:14px;border-radius:8px;border:0.5px solid var(--color-border-secondary);background:transparent;color:var(--color-text-primary);cursor:pointer;margin-top:6px}
+.next-btn:hover{background:var(--color-background-secondary)}
+.progress-bar{height:6px;background:#2d2d2d;border-radius:3px;overflow:hidden;margin:4px 0}
+.progress-fill{height:100%;background:#534AB7;border-radius:3px;transition:width .1s linear}
+</style>
+
+<div class="wrap">
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">Topic 09 — Package Management: yum aur dnf</div>
+  <div class="card">
+    <div class="ctitle">Package Manager kya hota hai?</div>
+    <div class="cbody">Linux pe software manually download karke install karna bahut mushkil hota. Package manager yeh kaam aapke liye karta hai — ek command mein software dhundho, download karo, install karo, aur dependencies bhi apne aap handle ho jaati hain.</div>
+    <div class="eg">
+      <div class="eg-lbl">Real-Life Analogy — Play Store / App Store</div>
+      Android pe Play Store se app install karte ho — aap sirf "Install" dabate ho aur baaki sab automatic hota hai.<br><br>
+      Linux mein <code style="background:#CECBF6;padding:1px 5px;border-radius:3px">yum install nginx</code> = Play Store pe nginx dhundha aur Install dabaya.<br>
+      yum / dnf = Play Store.<br>
+      Repository (repo) = Play Store ka server jahan sab apps/packages hain.<br>
+      RPM package = App ka .apk file.
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card" style="border-top:2px solid #BA7517;border-radius:0 0 var(--border-radius-lg) var(--border-radius-lg)">
+      <div class="ctitle" style="color:#633806">yum</div>
+      <div class="cbody">
+        <span class="pill p-inst">CentOS 6/7</span>
+        <span class="pill p-avail">Old but stable</span><br><br>
+        Yellowdog Updater Modified. CentOS 7 ka default package manager. Aaj bhi widely used. Slow thoda, lekin kaam karta hai.
+      </div>
+      <div style="font-family:var(--font-mono);font-size:12px;background:var(--color-background-secondary);padding:6px 8px;border-radius:5px;margin-top:8px;color:var(--color-text-secondary)">sudo yum install nginx</div>
+    </div>
+    <div class="card" style="border-top:2px solid #0F6E56;border-radius:0 0 var(--border-radius-lg) var(--border-radius-lg)">
+      <div class="ctitle" style="color:#085041">dnf</div>
+      <div class="cbody">
+        <span class="pill p-inst">CentOS 8+</span>
+        <span class="pill p-avail">Modern</span>
+        <span class="pill p-inst">Faster</span><br><br>
+        Dandified YUM. CentOS 8/Stream aur RHEL 8+ ka default. yum se faster aur smarter dependency resolution. yum ke commands mostly same hain!
+      </div>
+      <div style="font-family:var(--font-mono);font-size:12px;background:var(--color-background-secondary);padding:6px 8px;border-radius:5px;margin-top:8px;color:var(--color-text-secondary)">sudo dnf install nginx</div>
+    </div>
+  </div>
+  <div class="tip"><div class="tip-lbl">Good news — Commands almost same hain!</div>CentOS 7 pe <code style="background:#E1F5EE;padding:1px 5px;border-radius:3px;font-size:11px">yum</code> use karo. CentOS 8/Stream pe <code style="background:#E1F5EE;padding:1px 5px;border-radius:3px;font-size:11px">dnf</code> use karo. Commands 95% same hain — sirf word badlo! CentOS 8 pe <code style="background:#E1F5EE;padding:1px 5px;border-radius:3px;font-size:11px">yum</code> type karo toh woh automatically dnf ko call karta hai.</div>
+</div>
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">Interactive Package Store — Install, Update, Remove karo!</div>
+  <div class="pkg-store">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px">
+      <div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">CentOS Package Store</div>
+      <div style="display:flex;gap:8px;font-size:12px">
+        <span style="color:#085041">Installed: <strong id="inst-count">3</strong></span>
+        <span style="color:#633806">Updates: <strong id="upd-count">2</strong></span>
+      </div>
+    </div>
+    <div class="pkg-search-row">
+      <input type="text" id="pkg-search" placeholder="Package dhundho... (nginx, mysql, git, vim...)" oninput="filterPkgs()"/>
+      <button onclick="filterPkgs()">Search</button>
+    </div>
+    <div class="pkg-grid" id="pkg-grid"></div>
+    <div id="pkg-msg" style="font-size:12px;color:var(--color-text-secondary);min-height:20px"></div>
+  </div>
+</div>
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">yum/dnf Commands — Poora reference</div>
+
+  <div class="card">
+    <div class="ctitle">Install karo</div>
+    <div class="codeblock"><span class="g">$ sudo yum install nginx</span>          <span class="dim"># nginx install karo</span>
+<span class="g">$ sudo yum install nginx -y</span>        <span class="dim"># -y = sabhi sawalon ka automatically "yes"</span>
+<span class="g">$ sudo yum install nginx mysql git</span>  <span class="dim"># Multiple packages ek saath</span>
+<span class="g">$ sudo yum install vim-enhanced</span>     <span class="dim"># Exact package naam</span>
+<span class="g">$ sudo dnf install nginx -y</span>        <span class="dim"># CentOS 8+ pe dnf use karo</span></div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle">Remove / Uninstall karo</div>
+    <div class="codeblock"><span class="g">$ sudo yum remove nginx</span>            <span class="dim"># nginx remove karo</span>
+<span class="g">$ sudo yum remove nginx -y</span>         <span class="dim"># bina confirm ke</span>
+<span class="g">$ sudo dnf remove mysql-server</span>     <span class="dim"># mysql remove (dnf)</span>
+<span class="g">$ sudo yum autoremove</span>              <span class="dim"># Unused dependencies bhi saaf karo</span></div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle">Update karo</div>
+    <div class="codeblock"><span class="g">$ sudo yum update</span>                  <span class="dim"># Sab kuch update karo</span>
+<span class="g">$ sudo yum update nginx</span>            <span class="dim"># Sirf nginx update karo</span>
+<span class="g">$ sudo yum update -y</span>              <span class="dim"># Sab update bina confirm ke</span>
+<span class="g">$ sudo yum check-update</span>           <span class="dim"># Dekho kya update available hai (install mat karo)</span>
+<span class="g">$ sudo dnf upgrade --security</span>     <span class="dim"># Sirf security updates install karo</span></div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle">Search aur Info</div>
+    <div class="codeblock"><span class="g">$ yum search nginx</span>                 <span class="dim"># nginx naam se dhundho</span>
+<span class="g">$ yum info nginx</span>                   <span class="dim"># nginx ki detail info</span>
+<span class="g">$ yum list installed</span>              <span class="dim"># Sab installed packages dekho</span>
+<span class="g">$ yum list available</span>              <span class="dim"># Sab available packages</span>
+<span class="g">$ yum list installed | grep nginx</span> <span class="dim"># Installed mein nginx hai?</span>
+<span class="g">$ rpm -qa</span>                         <span class="dim"># Low-level: sab installed RPMs</span>
+<span class="g">$ rpm -qa | grep python</span>           <span class="dim"># Python packages dhundho</span>
+<span class="g">$ yum provides /usr/bin/python3</span>    <span class="dim"># Kaunsa package yeh file deta hai?</span></div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle">Repository management</div>
+    <div class="codeblock"><span class="g">$ yum repolist</span>                    <span class="dim"># Enabled repos dekho</span>
+<span class="g">$ yum repolist all</span>               <span class="dim"># Sab repos (disabled bhi)</span>
+
+<span class="dim"># EPEL repo add karo — Extra packages ke liye!</span>
+<span class="g">$ sudo yum install epel-release</span>   <span class="dim"># CentOS 7</span>
+<span class="g">$ sudo dnf install epel-release</span>   <span class="dim"># CentOS 8</span>
+
+<span class="dim"># Custom repo add karo (e.g. Nginx official repo)</span>
+<span class="g">$ sudo vi /etc/yum.repos.d/nginx.repo</span>
+<span class="y">[nginx-stable]</span>
+<span class="y">name=nginx stable repo</span>
+<span class="y">baseurl=http://nginx.org/packages/centos/$releasever/$basearch/</span>
+<span class="y">enabled=1</span>
+<span class="y">gpgcheck=1</span>
+
+<span class="dim"># Repo enable/disable karo</span>
+<span class="g">$ sudo yum-config-manager --enable epel</span>
+<span class="g">$ sudo yum-config-manager --disable epel</span></div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle">Cache aur cleanup</div>
+    <div class="codeblock"><span class="g">$ sudo yum clean all</span>              <span class="dim"># Cache saaf karo</span>
+<span class="g">$ sudo yum makecache</span>              <span class="dim"># Cache rebuild karo</span>
+<span class="g">$ sudo dnf clean all</span>              <span class="dim"># dnf cache saaf karo</span>
+<span class="g">$ sudo yum history</span>               <span class="dim"># Kya install/remove hua — history</span>
+<span class="g">$ sudo yum history undo 5</span>        <span class="dim"># Transaction #5 undo karo!</span></div>
+    <div class="tip" style="margin-top:8px"><div class="tip-lbl">yum history — Secret weapon!</div><code style="background:#E1F5EE;padding:1px 5px;border-radius:3px;font-size:11px">yum history undo</code> se aap kisi bhi install ya remove ko undo kar sakte ho! Galti se kuch remove kar diya? Ghabrao mat — <code style="background:#E1F5EE;padding:1px 5px;border-radius:3px;font-size:11px">sudo yum history undo last</code> chalao!</div>
+  </div>
+</div>
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">Package Lab — Terminal Practice</div>
+  <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:12px">
+    <div class="qcrow">
+      <button class="qc" onclick="setCmd('yum search nginx')">yum search nginx</button>
+      <button class="qc" onclick="setCmd('yum info nginx')">yum info nginx</button>
+      <button class="qc" onclick="setCmd('sudo yum install nginx -y')">yum install nginx</button>
+      <button class="qc" onclick="setCmd('sudo yum install git -y')">yum install git</button>
+      <button class="qc" onclick="setCmd('sudo yum install epel-release -y')">install epel</button>
+      <button class="qc" onclick="setCmd('yum list installed')">yum list installed</button>
+      <button class="qc" onclick="setCmd('yum check-update')">check-update</button>
+      <button class="qc" onclick="setCmd('sudo yum update nginx -y')">update nginx</button>
+      <button class="qc" onclick="setCmd('sudo yum remove nginx -y')">remove nginx</button>
+      <button class="qc" onclick="setCmd('sudo yum autoremove -y')">autoremove</button>
+      <button class="qc" onclick="setCmd('yum repolist')">repolist</button>
+      <button class="qc" onclick="setCmd('sudo yum clean all')">clean all</button>
+      <button class="qc" onclick="setCmd('sudo yum history')">yum history</button>
+      <button class="qc" onclick="setCmd('rpm -qa | grep nginx')">rpm -qa</button>
+      <button class="qc" onclick="setCmd('yum provides /usr/bin/git')">yum provides</button>
+      <button class="qc" onclick="setCmd('reset')">reset</button>
+    </div>
+    <div class="term">
+      <div class="tbar">
+        <div class="tdot" style="background:#ff5f57"></div>
+        <div class="tdot" style="background:#febc2e"></div>
+        <div class="tdot" style="background:#28c840"></div>
+        <span class="ttitle">Package Management Lab — CentOS 7</span>
+      </div>
+      <div class="tout" id="lab-out">
+        <div><span style="color:#7fb3f5">Package Management Lab mein swagat!</span></div>
+        <div><span style="color:#555">Upar buttons ya apna command type karke practice karo.</span></div>
+        <br>
+      </div>
+      <div class="tinp">
+        <span class="tprompt">[root@myserver ~]#&nbsp;</span>
+        <input class="tinput" id="lab-in" placeholder="yum command likho..." onkeydown="if(event.key==='Enter')runLab()"/>
+        <button class="trun" onclick="runLab()">Run ↵</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">Real-world scenario — Server setup karo</div>
+  <div class="card">
+    <div class="ctitle">LAMP Stack install karo — Linux + Apache + MySQL + PHP</div>
+    <div class="cbody" style="margin-bottom:8px">Yeh ek classic web server setup hai. Ek naye server pe yeh sab ek ek karke install karte hain:</div>
+    <div class="codeblock"><span class="dim"># Step 1: System update karo</span>
+<span class="g">$ sudo yum update -y</span>
+
+<span class="dim"># Step 2: Apache web server install karo</span>
+<span class="g">$ sudo yum install httpd -y</span>
+<span class="g">$ sudo systemctl start httpd</span>
+<span class="g">$ sudo systemctl enable httpd</span>
+
+<span class="dim"># Step 3: MySQL install karo</span>
+<span class="g">$ sudo yum install mysql-server -y</span>
+<span class="g">$ sudo systemctl start mysqld</span>
+
+<span class="dim"># Step 4: PHP install karo</span>
+<span class="g">$ sudo yum install php php-mysqlnd php-fpm -y</span>
+
+<span class="dim"># Step 5: EPEL se extra tools</span>
+<span class="g">$ sudo yum install epel-release -y</span>
+<span class="g">$ sudo yum install htop vim git wget curl -y</span>
+
+<span class="dim"># Step 6: Verify karo</span>
+<span class="g">$ yum list installed | grep httpd</span>
+<span class="g">$ yum list installed | grep php</span>
+<span class="y">httpd.x86_64    2.4.6    @base</span>
+<span class="y">php.x86_64      7.4.30   @epel</span></div>
+    <div class="tip" style="margin-top:8px"><div class="tip-lbl">Pro tip — -y flag hamesha use karo scripts mein!</div>Jab aap shell script mein yum commands likhte ho — hamesha <code style="background:#E1F5EE;padding:1px 5px;border-radius:3px;font-size:11px">-y</code> flag lagao. Bina -y ke script mid-way ruk jaayegi "Y/n?" poochne ke liye — aur koi answer dene wala nahi hoga!</div>
+  </div>
+</div>
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">Quiz — Test karo!</div>
+  <div class="card" id="qbox">
+    <div class="ctitle">Aapne galti se <code style="background:var(--color-background-secondary);padding:1px 6px;border-radius:4px">sudo yum remove vim-enhanced</code> chal diya. Turant undo karna hai. Kaun sa command sahi hai?</div>
+    <div style="margin-top:10px" id="qopts">
+      <button class="quiz-opt" onclick="ans(this,false)">A) sudo yum install vim-enhanced -y</button>
+      <button class="quiz-opt" onclick="ans(this,true)">B) sudo yum history undo last</button>
+      <button class="quiz-opt" onclick="ans(this,false)">C) sudo yum rollback vim-enhanced</button>
+      <button class="quiz-opt" onclick="ans(this,false)">D) sudo yum restore vim-enhanced</button>
+    </div>
+    <div id="qres" style="display:none;margin-top:10px;font-size:13px;line-height:1.65;border-radius:8px;padding:10px 12px"></div>
+  </div>
+</div>
+
+<button class="next-btn" onclick="sendPrompt('Mujhe Topic 10: Linux Networking Basics detail mein sikhao — Hinglish mein, real examples ke saath, CentOS commands ke saath')">Agla Topic: Networking Basics (ping, ip addr, curl) sikhao ↗</button>
+
+</div>
+
+<script>
+const allPkgs = [
+  {name:'nginx',      desc:'Web server — websites serve karo',        ver:'1.20.1', size:'2.1 MB', installed:true,  update:false, deps:['openssl','pcre']},
+  {name:'httpd',      desc:'Apache web server — classic choice',       ver:'2.4.6',  size:'1.8 MB', installed:false, update:false, deps:['apr','apr-util']},
+  {name:'mysql-server',desc:'MySQL database server',                   ver:'5.7.39', size:'45 MB',  installed:true,  update:true,  deps:['mysql-libs']},
+  {name:'git',        desc:'Version control system',                   ver:'2.39.1', size:'4.8 MB', installed:false, update:false, deps:['perl-Git']},
+  {name:'vim-enhanced',desc:'Advanced text editor (vim)',              ver:'7.4.629', size:'2.3 MB', installed:true,  update:false, deps:['vim-common']},
+  {name:'python3',    desc:'Python 3 programming language',            ver:'3.6.8',  size:'23 MB',  installed:false, update:false, deps:['python3-libs']},
+  {name:'wget',       desc:'File downloader — internet se download',   ver:'1.14',   size:'0.5 MB', installed:false, update:false, deps:['libssl']},
+  {name:'curl',       desc:'URL transfer tool — API calls karo',       ver:'7.29.0', size:'0.3 MB', installed:false, update:false, deps:['libcurl']},
+  {name:'htop',       desc:'Interactive process viewer (better top)',   ver:'3.2.1',  size:'0.2 MB', installed:false, update:false, deps:['epel-release']},
+  {name:'tree',       desc:'Directory tree viewer',                    ver:'1.6.0',  size:'0.1 MB', installed:false, update:false, deps:[]},
+  {name:'epel-release',desc:'Extra Packages for Enterprise Linux repo',ver:'7-14',   size:'0.1 MB', installed:false, update:false, deps:[]},
+  {name:'firewalld',  desc:'Firewall management daemon',               ver:'0.6.3',  size:'1.2 MB', installed:true,  update:true,  deps:['python3-slip']},
+];
+
+function countInstalled(){return allPkgs.filter(p=>p.installed).length;}
+function countUpdates(){return allPkgs.filter(p=>p.update).length;}
+function updateCounts(){
+  document.getElementById('inst-count').textContent=countInstalled();
+  document.getElementById('upd-count').textContent=countUpdates();
+}
+
+function filterPkgs(){
+  const q=document.getElementById('pkg-search').value.toLowerCase();
+  const filtered=q?allPkgs.filter(p=>p.name.includes(q)||p.desc.toLowerCase().includes(q)):allPkgs;
+  renderPkgs(filtered);
+}
+
+function renderPkgs(pkgs){
+  const grid=document.getElementById('pkg-grid');
+  grid.innerHTML=pkgs.map(p=>`
+    <div class="pkg-card ${p.installed?(p.update?'update-avail':'installed'):''}">
+      <div class="pkg-name">${p.name}</div>
+      <div class="pkg-desc">${p.desc}</div>
+      <div class="pkg-ver">v${p.ver} · ${p.size}</div>
+      <div class="pkg-actions">
+        ${p.installed
+          ? `<button class="pkg-btn remove" onclick="pkgAction('remove','${p.name}')">remove</button>`
+          : `<button class="pkg-btn install" onclick="pkgAction('install','${p.name}')">install</button>`}
+        ${p.update?`<button class="pkg-btn update" onclick="pkgAction('update','${p.name}')">update</button>`:''}
+        <span class="pill ${p.installed?'p-inst':'p-avail'}" style="font-size:10px">${p.installed?'installed':'available'}</span>
+      </div>
+    </div>`).join('');
+}
+
+function pkgAction(action, name){
+  const pkg=allPkgs.find(p=>p.name===name);if(!pkg)return;
+  const msg=document.getElementById('pkg-msg');
+  if(action==='install'){
+    pkg.installed=true;pkg.update=false;
+    addLine(`<span style="color:#5dcaa5">sudo yum install ${name} -y</span>`);
+    simulateInstall(name, pkg.deps, ()=>{ pkg.installed=true; renderPkgs(allPkgs); updateCounts(); });
+    msg.innerHTML=`<span style="color:#085041">Installing ${name}...</span>`;
+    setTimeout(()=>msg.innerHTML=`<span style="color:#085041">${name} successfully installed!</span>`,1800);
+  } else if(action==='remove'){
+    addLine(`<span style="color:#f07878">sudo yum remove ${name} -y</span>`);
+    addLine(`<span style="color:#9e9e9e">Removing: ${name}</span>`);
+    addLine(`<span style="color:#f5c06e">Removed: 1 package</span>`);
+    addLine('<br>');
+    pkg.installed=false; pkg.update=false;
+    renderPkgs(allPkgs); updateCounts();
+    msg.innerHTML=`<span style="color:#712B13">${name} removed.</span>`;
+  } else if(action==='update'){
+    addLine(`<span style="color:#f5c06e">sudo yum update ${name} -y</span>`);
+    addLine(`<span style="color:#9e9e9e">Updating ${name} to latest version...</span>`);
+    setTimeout(()=>{ addLine(`<span style="color:#5dcaa5">Updated: ${name}</span>`); addLine('<br>'); },800);
+    pkg.update=false; pkg.ver=pkg.ver.replace(/\d+$/,n=>parseInt(n)+1);
+    renderPkgs(allPkgs); updateCounts();
+    msg.innerHTML=`<span style="color:#633806">${name} updated!</span>`;
+  }
+}
+
+function simulateInstall(name, deps, cb){
+  const lines=[
+    `<span style="color:#9e9e9e">Loaded plugins: fastestmirror</span>`,
+    `<span style="color:#9e9e9e">Resolving Dependencies...</span>`,
+    deps.length?`<span style="color:#9e9e9e">Installing dependencies: ${deps.join(', ')}</span>`:'',
+    `<span style="color:#9e9e9e">Downloading ${name}...</span>`,
+    `<span style="color:#534AB7">[████████████████████] 100%</span>`,
+    `<span style="color:#5dcaa5">Installed: ${name}</span>`,
+    `<span style="color:#5dcaa5">Complete!</span>`,
+  ].filter(Boolean);
+  let i=0;
+  const interval=setInterval(()=>{
+    if(i<lines.length){ addLine(lines[i]); i++; }
+    else{ clearInterval(interval); addLine('<br>'); if(cb)cb(); }
+  },300);
+}
+
+function addLine(html){
+  const area=document.getElementById('lab-out');
+  const d=document.createElement('div');
+  d.innerHTML=html;
+  area.appendChild(d);
+  area.scrollTop=99999;
+}
+
+function setCmd(c){document.getElementById('lab-in').value=c;}
+
+const labInstalled=new Set(['nginx','mysql-server','vim-enhanced','firewalld']);
+
+function runLab(){
+  const inp=document.getElementById('lab-in');
+  const raw=inp.value.trim();if(!raw)return;inp.value='';
+  if(raw==='reset'){document.getElementById('lab-out').innerHTML='<div><span style="color:#5dcaa5">Lab reset!</span></div><br>';labInstalled.clear();['nginx','mysql-server','vim-enhanced','firewalld'].forEach(p=>labInstalled.add(p));return;}
+  addLine(`<span style="color:#5dcaa5">[root@myserver ~]#</span> <span style="color:#fff">${raw.replace(/</g,'&lt;')}</span>`);
+  const r=raw.trim().replace(/^sudo\s+/,'');
+
+  if(r.startsWith('yum search ')||r.startsWith('dnf search ')){
+    const q=r.split(' ').slice(2).join(' ');
+    const res=allPkgs.filter(p=>p.name.includes(q)||p.desc.toLowerCase().includes(q));
+    addLine(`<span style="color:#7fb3f5">========================= Matched: ${q} ========================</span>`);
+    if(res.length) res.forEach(p=>addLine(`<span style="color:#f5c06e">${p.name}.x86_64</span> <span style="color:#9e9e9e">: ${p.desc}</span>`));
+    else addLine(`<span style="color:#9e9e9e">No match for "${q}"</span>`);
+  }
+  else if(r.startsWith('yum info ')||r.startsWith('dnf info ')){
+    const name=r.split(' ')[2];
+    const pkg=allPkgs.find(p=>p.name===name);
+    if(pkg){
+      addLine(`<span style="color:#7fb3f5">Name        : ${pkg.name}</span>`);
+      addLine(`<span style="color:#9e9e9e">Version     : ${pkg.ver}</span>`);
+      addLine(`<span style="color:#9e9e9e">Size        : ${pkg.size}</span>`);
+      addLine(`<span style="color:#9e9e9e">Summary     : ${pkg.desc}</span>`);
+      addLine(`<span style="color:#9e9e9e">Status      : ${labInstalled.has(name)?'Installed':'Available'}</span>`);
+    } else addLine(`<span style="color:#f07878">No package "${name}" found.</span>`);
+  }
+  else if(r.startsWith('yum install ')||r.startsWith('dnf install ')){
+    const parts=r.split(' ').slice(2).filter(p=>p!=='-y');
+    parts.forEach(name=>{
+      const pkg=allPkgs.find(p=>p.name===name);
+      if(!pkg){addLine(`<span style="color:#f07878">No package "${name}" found.</span>`);return;}
+      if(labInstalled.has(name)){addLine(`<span style="color:#f5c06e">${name} already installed!</span>`);return;}
+      simulateInstall(name, pkg.deps, ()=>{ labInstalled.add(name); });
+    });
+  }
+  else if(r.startsWith('yum remove ')||r.startsWith('dnf remove ')){
+    const name=r.split(' ').slice(2).filter(p=>p!=='-y').join('');
+    if(!labInstalled.has(name)){addLine(`<span style="color:#f07878">Package "${name}" not installed.</span>`);}
+    else{ labInstalled.delete(name); addLine(`<span style="color:#f07878">Removing: ${name}</span>`); addLine(`<span style="color:#f5c06e">Removed: 1 package. Complete!</span>`); }
+  }
+  else if(r==='yum list installed'||r==='dnf list installed'){
+    addLine(`<span style="color:#7fb3f5">Installed Packages</span>`);
+    [...labInstalled].forEach(n=>{ const p=allPkgs.find(x=>x.name===n); addLine(`<span style="color:#f5c06e">${n}.x86_64</span> <span style="color:#9e9e9e">${p?p.ver:'?'}</span> <span style="color:#555">@base</span>`); });
+  }
+  else if(r.startsWith('yum list installed | grep ')){
+    const q=r.split('grep ')[1];
+    const res=[...labInstalled].filter(n=>n.includes(q));
+    if(res.length) res.forEach(n=>addLine(`<span style="color:#f5c06e">${n}.x86_64</span>`));
+    else addLine(`<span style="color:#9e9e9e">(no results)</span>`);
+  }
+  else if(r==='yum check-update'||r==='dnf check-update'){
+    const upd=allPkgs.filter(p=>p.update);
+    if(upd.length){ addLine(`<span style="color:#7fb3f5">Available Updates:</span>`); upd.forEach(p=>addLine(`<span style="color:#f5c06e">${p.name}.x86_64</span> <span style="color:#5dcaa5">newer-version</span> <span style="color:#555">base</span>`)); }
+    else addLine(`<span style="color:#5dcaa5">No updates available.</span>`);
+  }
+  else if(r.startsWith('yum update')||r.startsWith('dnf update')||r.startsWith('dnf upgrade')){
+    const name=r.split(' ').slice(2).filter(p=>p!=='-y').join('');
+    if(name){ addLine(`<span style="color:#f5c06e">Updating ${name}...</span>`); setTimeout(()=>addLine(`<span style="color:#5dcaa5">${name} updated! Complete!</span>`),600); }
+    else{ addLine(`<span style="color:#f5c06e">Updating all packages...</span>`); setTimeout(()=>addLine(`<span style="color:#5dcaa5">All packages up to date! Complete!</span>`),1000); }
+  }
+  else if(r==='yum autoremove -y'||r==='yum autoremove'||r==='dnf autoremove'){
+    addLine(`<span style="color:#9e9e9e">Removing unused dependencies...</span>`);
+    addLine(`<span style="color:#5dcaa5">Autoremove complete! 3 packages removed.</span>`);
+  }
+  else if(r==='yum repolist'||r==='yum repolist all'){
+    addLine(`<span style="color:#7fb3f5">repo id                  repo name                         status</span>`);
+    addLine(`<span style="color:#9e9e9e">base/7/x86_64           CentOS-7 - Base                   10,072</span>`);
+    addLine(`<span style="color:#9e9e9e">extras/7/x86_64         CentOS-7 - Extras                    515</span>`);
+    addLine(`<span style="color:#9e9e9e">updates/7/x86_64        CentOS-7 - Updates                 3,184</span>`);
+    if(r.includes('all')) addLine(`<span style="color:#555">epel/x86_64             Extra Packages (EPEL)             disabled</span>`);
+  }
+  else if(r==='yum clean all'||r==='dnf clean all'){
+    addLine(`<span style="color:#9e9e9e">Loaded plugins: fastestmirror</span>`);
+    addLine(`<span style="color:#5dcaa5">Cleaning repos: base extras updates</span>`);
+    addLine(`<span style="color:#5dcaa5">Cleaning up Everything — Cache cleared!</span>`);
+  }
+  else if(r==='yum history'||r==='dnf history'){
+    addLine(`<span style="color:#7fb3f5">ID  | Command        | Date/Time        | Action | Altered</span>`);
+    addLine(`<span style="color:#9e9e9e"> 5  | install nginx  | 2025-04-29 10:00 | Install|       1</span>`);
+    addLine(`<span style="color:#9e9e9e"> 4  | update -y      | 2025-04-28 09:00 | Update |      12</span>`);
+    addLine(`<span style="color:#9e9e9e"> 3  | remove httpd   | 2025-04-27 14:30 | Remove |       1</span>`);
+    addLine(`<span style="color:#9e9e9e"> 2  | install httpd  | 2025-04-26 11:00 | Install|       3</span>`);
+    addLine(`<span style="color:#9e9e9e"> 1  | install epel   | 2025-04-25 08:00 | Install|       1</span>`);
+  }
+  else if(r==='yum history undo last'||r.startsWith('yum history undo')){
+    addLine(`<span style="color:#f5c06e">Undoing last transaction...</span>`);
+    setTimeout(()=>{ addLine(`<span style="color:#5dcaa5">Undo complete! Previous state restored.</span>`); addLine('<br>'); },700);
+  }
+  else if(r.startsWith('rpm -qa')){
+    const q=r.includes('grep')?r.split('grep')[1].trim():'';
+    const pkgs=[...labInstalled].filter(n=>!q||n.includes(q));
+    pkgs.forEach(n=>{ const p=allPkgs.find(x=>x.name===n); addLine(`<span style="color:#9e9e9e">${n}-${p?p.ver:'1.0'}.x86_64</span>`); });
+    if(!pkgs.length) addLine(`<span style="color:#9e9e9e">(no results)</span>`);
+  }
+  else if(r.startsWith('yum provides')||r.startsWith('dnf provides')){
+    const path=r.split(' ').slice(2).join('');
+    addLine(`<span style="color:#9e9e9e">Loaded plugins: fastestmirror</span>`);
+    addLine(`<span style="color:#f5c06e">git-2.39.1-1.el7.x86_64 : ${path} provides git</span>`);
+    addLine(`<span style="color:#9e9e9e">Repo        : base</span>`);
+  }
+  else if(r==='yum makecache'||r==='dnf makecache'){
+    addLine(`<span style="color:#9e9e9e">Loading mirror speeds from cached hostfile</span>`);
+    addLine(`<span style="color:#5dcaa5">base     | 3.6 kB  00:00:00</span>`);
+    addLine(`<span style="color:#5dcaa5">Metadata cache created!</span>`);
+  }
+  else if(r==='clear'){ document.getElementById('lab-out').innerHTML=''; return; }
+  else { addLine(`<span style="color:#f07878">bash: ${raw.replace(/</g,'&lt;')}: command not found (Lab limited commands support karta hai)</span>`); }
+  addLine('<br>');
+}
+
+function ans(btn,correct){
+  document.querySelectorAll('.quiz-opt').forEach(o=>{o.disabled=true;if(o.textContent.includes('history undo'))o.classList.add('correct');});
+  if(!correct)btn.classList.add('wrong');
+  const res=document.getElementById('qres');res.style.display='block';
+  if(correct){
+    res.style.background='#EAF3DE';res.style.color='#27500A';
+    res.innerHTML='<strong>Bilkul sahi!</strong> <code style="background:#C0DD97;padding:1px 5px;border-radius:4px">sudo yum history undo last</code> pichle transaction ko undo karta hai — matlab remove command undo ho jaayega aur vim-enhanced wapas install ho jaayega. Yeh yum ka ek bahut powerful feature hai! Aap specific transaction ID bhi de sakte ho: <code style="background:#C0DD97;padding:1px 5px;border-radius:4px">yum history undo 5</code>';
+  } else {
+    res.style.background='#FCEBEB';res.style.color='#791F1F';
+    res.innerHTML='<strong>Galat!</strong> Sahi answer <strong>B — yum history undo last</strong> hai. Haan, A se bhi reinstall ho sakta hai lekin "undo" ka sabse proper aur clean tarika <code style="background:#F7C1C1;padding:1px 5px;border-radius:4px">yum history undo</code> hai — yeh dependencies bhi restore karta hai. C aur D jaise commands exist nahi karte yum mein.';
+  }
+}
+
+renderPkgs(allPkgs);
+updateCounts();
+</script>

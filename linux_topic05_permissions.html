@@ -1,0 +1,454 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.wrap{padding:1rem 0}
+.lbl{font-size:11px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-bottom:10px}
+.ctitle{font-size:15px;font-weight:500;color:var(--color-text-primary);margin-bottom:5px}
+.cbody{font-size:13px;color:var(--color-text-secondary);line-height:1.65}
+.eg{background:#EEEDFE;border-radius:8px;padding:10px 12px;font-size:13px;color:#3C3489;line-height:1.6;margin-top:8px}
+.eg-lbl{font-size:11px;font-weight:500;color:#534AB7;margin-bottom:3px}
+.warn{background:#FAECE7;border-radius:8px;padding:10px 12px;font-size:13px;color:#712B13;line-height:1.6;margin-top:8px}
+.warn-lbl{font-size:11px;font-weight:500;color:#993C1D;margin-bottom:3px}
+.tip{background:#E1F5EE;border-radius:8px;padding:10px 12px;font-size:13px;color:#085041;line-height:1.6;margin-top:8px}
+.tip-lbl{font-size:11px;font-weight:500;color:#0F6E56;margin-bottom:3px}
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;margin:2px;font-weight:500}
+.p-r{background:#FAEEDA;color:#633806}
+.p-w{background:#FAECE7;color:#712B13}
+.p-x{background:#E1F5EE;color:#085041}
+.p-no{background:#F1EFE8;color:#444441}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px;margin-bottom:10px}
+.codeblock{font-family:var(--font-mono);font-size:12px;background:#1a1a1a;color:#d4d4d4;border-radius:8px;padding:12px 14px;line-height:1.85;white-space:pre;overflow-x:auto;margin-top:8px}
+.g{color:#5dcaa5}.y{color:#f5c06e}.r{color:#f07878}.b{color:#7fb3f5}.dim{color:#666}
+
+.perm-display{font-family:var(--font-mono);font-size:22px;font-weight:500;letter-spacing:2px;padding:14px 18px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);margin-bottom:12px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pc{display:inline-flex;align-items:center;justify-content:center;width:28px;height:34px;border-radius:5px;font-size:16px;font-weight:500;transition:background .15s}
+.pc.on-r{background:#FAEEDA;color:#633806}
+.pc.on-w{background:#FAECE7;color:#712B13}
+.pc.on-x{background:#E1F5EE;color:#085041}
+.pc.off{background:var(--color-background-secondary);color:var(--color-text-tertiary)}
+.pc.type{background:var(--color-background-secondary);color:var(--color-text-secondary);font-size:13px}
+.psep{color:var(--color-text-tertiary);font-size:18px;padding:0 2px}
+.pgroup-lbl{font-size:10px;color:var(--color-text-secondary);text-align:center;margin-top:3px}
+
+.toggle-cell{display:flex;flex-direction:column;align-items:center;gap:3px}
+.perm-toggle{width:28px;height:28px;border-radius:6px;border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);cursor:pointer;font-size:13px;font-weight:500;color:var(--color-text-secondary);transition:all .15s;display:flex;align-items:center;justify-content:center}
+.perm-toggle.active-r{background:#FAEEDA;border-color:#BA7517;color:#633806}
+.perm-toggle.active-w{background:#FAECE7;border-color:#993C1D;color:#712B13}
+.perm-toggle.active-x{background:#E1F5EE;border-color:#0F6E56;color:#085041}
+.perm-toggle:hover{border-color:var(--color-border-primary)}
+
+.perm-grid{display:grid;grid-template-columns:auto repeat(3,1fr) auto;gap:8px;align-items:center;margin-bottom:1rem}
+.pg-header{font-size:11px;font-weight:500;color:var(--color-text-secondary);text-align:center;padding-bottom:4px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.pg-label{font-size:13px;color:var(--color-text-primary);font-weight:500;padding-right:8px}
+.pg-octal{font-family:var(--font-mono);font-size:22px;font-weight:500;color:var(--color-text-primary);text-align:center;padding-left:8px}
+.pg-octal-lbl{font-size:11px;color:var(--color-text-secondary);text-align:center}
+
+.result-box{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:8px}
+.result-chmod{font-family:var(--font-mono);font-size:20px;font-weight:500;color:var(--color-text-primary)}
+.result-sym{font-family:var(--font-mono);font-size:14px;color:var(--color-text-secondary)}
+.result-meaning{font-size:13px;color:var(--color-text-secondary);flex:1}
+
+.quiz-opt{width:100%;text-align:left;margin-bottom:6px;padding:8px 14px;font-size:13px;cursor:pointer;border-radius:8px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary);font-family:var(--font-sans)}
+.quiz-opt:hover:not(:disabled){background:var(--color-background-primary);border-color:var(--color-border-secondary)}
+.quiz-opt.correct{background:#EAF3DE;border-color:#3B6D11;color:#27500A}
+.quiz-opt.wrong{background:#FCEBEB;border-color:#A32D2D;color:#791F1F}
+.next-btn{width:100%;padding:10px;font-size:14px;border-radius:8px;border:0.5px solid var(--color-border-secondary);background:transparent;color:var(--color-text-primary);cursor:pointer;margin-top:6px}
+.next-btn:hover{background:var(--color-background-secondary)}
+
+.ls-parse{display:flex;gap:0;font-family:var(--font-mono);font-size:14px;margin:12px 0;flex-wrap:wrap;align-items:flex-start}
+.lsp-seg{display:flex;flex-direction:column;align-items:center;cursor:pointer}
+.lsp-char{padding:6px 5px;border-radius:4px;transition:background .12s;min-width:18px;text-align:center;font-weight:500}
+.lsp-seg:hover .lsp-char{background:var(--color-background-secondary)}
+.lsp-seg.sel .lsp-char{background:#EEEDFE}
+.lsp-under{font-size:10px;color:var(--color-text-tertiary);text-align:center;margin-top:2px;min-width:18px}
+.lsp-tooltip{background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:10px 12px;font-size:12px;color:var(--color-text-secondary);line-height:1.6;margin-top:8px;font-family:var(--font-sans)}
+.lsp-tooltip strong{color:var(--color-text-primary);font-weight:500}
+</style>
+
+<div class="wrap">
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">Topic 05 — Linux File Permissions</div>
+
+  <div class="card">
+    <div class="ctitle">File Permission kya hota hai?</div>
+    <div class="cbody">Linux mein har file aur folder ke saath 3 sawal hote hain: Kaun padh sakta hai? Kaun badal sakta hai? Kaun run kar sakta hai? Yeh permissions define karte hain ki system pe kaun kya kar sakta hai — yeh Linux security ka dil hai.</div>
+    <div class="eg">
+      <div class="eg-lbl">Real-Life Analogy — Society ki tarah socho!</div>
+      Socho ek apartment building hai.<br>
+      <strong style="color:#3C3489">Owner</strong> = Flat ka malik — sab kuch kar sakta hai (padho, likho, andar jao)<br>
+      <strong style="color:#3C3489">Group</strong> = Building ke residents — sirf certain cheezein kar sakte hain<br>
+      <strong style="color:#3C3489">Others</strong> = Bahar ke log — minimum access, ya bilkul nahi<br><br>
+      Aur har permission ek lock ki tarah hai: <strong style="color:#633806">r</strong> = dekhne ki chabi, <strong style="color:#712B13">w</strong> = badlane ki chabi, <strong style="color:#085041">x</strong> = andar jaane ki chabi
+    </div>
+  </div>
+</div>
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">ls -l output ko samjho — har character ka matlab</div>
+  <div class="card">
+    <div class="ctitle">Click karo har part pe — meaning samjho!</div>
+    <div class="ls-parse" id="lsp-row">
+    </div>
+    <div class="lsp-tooltip" id="lsp-tip">Upar kisi bhi character pe click karo — uska matlab yahan dikhega!</div>
+  </div>
+</div>
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">3 Permissions — r, w, x — Samjho clearly</div>
+  <div class="grid2">
+    <div class="card">
+      <div class="ctitle"><span class="pill p-r">r</span> Read — Padhne ki permission</div>
+      <div class="cbody">
+        File ke liye: content padh sako — cat, less, head se<br>
+        Folder ke liye: ls se andar kya hai dekh sako<br><br>
+        <strong style="color:var(--color-text-primary)">Value = 4</strong>
+      </div>
+      <div class="eg"><div class="eg-lbl">Example</div>Diary padhne ki permission. Dekh sakte ho kya likha hai, lekin change nahi kar sakte.</div>
+    </div>
+    <div class="card">
+      <div class="ctitle"><span class="pill p-w">w</span> Write — Likhne/badlane ki permission</div>
+      <div class="cbody">
+        File ke liye: content edit, delete ya nayi lines add kar sako<br>
+        Folder ke liye: andar files bana ya delete kar sako<br><br>
+        <strong style="color:var(--color-text-primary)">Value = 2</strong>
+      </div>
+      <div class="eg"><div class="eg-lbl">Example</div>Diary mein likhne ki permission. Padh bhi sako, naya likhna bhi ho sake.</div>
+    </div>
+    <div class="card">
+      <div class="ctitle"><span class="pill p-x">x</span> Execute — Chalane ki permission</div>
+      <div class="cbody">
+        File ke liye: script ya program run kar sako<br>
+        Folder ke liye: cd se folder mein ja sako (enter karo)<br><br>
+        <strong style="color:var(--color-text-primary)">Value = 1</strong>
+      </div>
+      <div class="eg"><div class="eg-lbl">Example</div>Ghar mein ghusne ki chabi. Bina x ke cd bhi nahi ho sakta folder mein!</div>
+    </div>
+    <div class="card">
+      <div class="ctitle"><span class="pill p-no">-</span> No permission — Bilkul kuch nahi</div>
+      <div class="cbody">
+        Dash (-) matlab woh permission nahi hai. Jaise lock hai aur chabi nahi.<br><br>
+        <strong style="color:var(--color-text-primary)">Value = 0</strong>
+      </div>
+      <div class="eg"><div class="eg-lbl">Example</div>--- matlab koi bhi kuch nahi kar sakta. 000 = complete lockdown!</div>
+    </div>
+  </div>
+</div>
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">3 Groups — Owner, Group, Others</div>
+  <div class="card">
+    <div class="ctitle">Har file ke 3 "log" hote hain — alag-alag permissions ke saath</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:8px">
+      <div style="background:#EEEDFE;border-radius:var(--border-radius-md);padding:10px 12px">
+        <div style="font-size:13px;font-weight:500;color:#3C3489;margin-bottom:4px">Owner (u)</div>
+        <div style="font-size:12px;color:#534AB7;line-height:1.6">File banane wala user. Akela sabse zyada control. <br>u = user</div>
+      </div>
+      <div style="background:#E1F5EE;border-radius:var(--border-radius-md);padding:10px 12px">
+        <div style="font-size:13px;font-weight:500;color:#085041;margin-bottom:4px">Group (g)</div>
+        <div style="font-size:12px;color:#0F6E56;line-height:1.6">Ek group ke saare users same permission share karte hain. <br>g = group</div>
+      </div>
+      <div style="background:#FAEEDA;border-radius:var(--border-radius-md);padding:10px 12px">
+        <div style="font-size:13px;font-weight:500;color:#633806;margin-bottom:4px">Others (o)</div>
+        <div style="font-size:12px;color:#854F0B;line-height:1.6">Baaki sab log — na owner, na group member. <br>o = others</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">Interactive chmod Calculator — Permissions khud set karo!</div>
+  <div class="card">
+    <div class="ctitle">Checkboxes toggle karo — chmod command automatically banega!</div>
+    <div class="cbody" style="margin-bottom:14px">Neeche teen groups ke liye r/w/x toggle karo. Upar permission string live update hogi, aur neeche exact chmod command bhi!</div>
+
+    <div style="display:flex;gap:4px;margin-bottom:8px;align-items:flex-start;flex-wrap:wrap">
+      <div style="display:flex;flex-direction:column;align-items:center;margin-right:4px">
+        <div style="font-size:10px;color:var(--color-text-secondary);height:20px"></div>
+        <div style="font-size:13px;color:var(--color-text-secondary);padding:6px 10px;font-weight:500;height:34px;display:flex;align-items:center">Type</div>
+        <div style="font-size:10px;color:var(--color-text-secondary);height:18px"></div>
+      </div>
+      <div id="calc-type" style="display:flex;flex-direction:column;align-items:center;margin-right:8px">
+        <div style="font-size:10px;color:var(--color-text-secondary);height:20px"></div>
+        <div style="width:36px;height:34px;border-radius:6px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:16px;font-weight:500;cursor:pointer;color:var(--color-text-primary)" onclick="toggleType()" id="type-btn">-</div>
+        <div style="font-size:10px;color:var(--color-text-secondary);margin-top:3px;height:18px">file/dir</div>
+      </div>
+
+      <div id="perm-cols" style="display:flex;gap:12px;flex-wrap:wrap"></div>
+
+      <div style="display:flex;flex-direction:column;align-items:center;margin-left:8px">
+        <div style="font-size:10px;color:var(--color-text-secondary);height:20px"></div>
+        <div style="font-size:13px;font-weight:500;color:var(--color-text-primary);padding:0 8px;font-family:var(--font-mono);height:34px;display:flex;align-items:center" id="octal-display">644</div>
+        <div style="font-size:10px;color:var(--color-text-secondary);margin-top:3px;height:18px">octal</div>
+      </div>
+    </div>
+
+    <div style="font-family:var(--font-mono);font-size:18px;letter-spacing:1px;padding:10px 14px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);margin-bottom:10px;color:var(--color-text-primary)" id="perm-str-display">-rw-r--r--</div>
+
+    <div class="result-box">
+      <div>
+        <div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:2px">chmod command</div>
+        <div class="result-chmod" id="chmod-cmd">chmod 644 filename</div>
+      </div>
+      <div>
+        <div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:2px">symbolic form</div>
+        <div class="result-sym" id="chmod-sym">chmod u=rw,g=r,o=r filename</div>
+      </div>
+      <div class="result-meaning" id="chmod-meaning">Owner: padh + likh sakta hai. Group: sirf padh sakta. Others: sirf padh sakta.</div>
+    </div>
+  </div>
+</div>
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">Octal numbers — Numbers se permissions</div>
+  <div class="card">
+    <div class="ctitle">r=4, w=2, x=1 — Jod ke permission number banao</div>
+    <div class="cbody" style="margin-bottom:10px">Har group ke liye r+w+x ke values jodo — wahi octal number hai. Yeh bahut fast tarika hai permissions set karne ka!</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:10px">
+      <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px;text-align:center">
+        <div style="font-family:var(--font-mono);font-size:20px;font-weight:500;color:var(--color-text-primary)">7</div>
+        <div style="font-size:12px;color:var(--color-text-secondary);margin-top:2px">rwx (4+2+1)</div>
+        <div style="font-size:11px;color:var(--color-text-tertiary)">Full permission</div>
+      </div>
+      <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px;text-align:center">
+        <div style="font-family:var(--font-mono);font-size:20px;font-weight:500;color:var(--color-text-primary)">6</div>
+        <div style="font-size:12px;color:var(--color-text-secondary);margin-top:2px">rw- (4+2)</div>
+        <div style="font-size:11px;color:var(--color-text-tertiary)">Read + Write</div>
+      </div>
+      <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px;text-align:center">
+        <div style="font-family:var(--font-mono);font-size:20px;font-weight:500;color:var(--color-text-primary)">5</div>
+        <div style="font-size:12px;color:var(--color-text-secondary);margin-top:2px">r-x (4+1)</div>
+        <div style="font-size:11px;color:var(--color-text-tertiary)">Read + Execute</div>
+      </div>
+      <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px;text-align:center">
+        <div style="font-family:var(--font-mono);font-size:20px;font-weight:500;color:var(--color-text-primary)">4</div>
+        <div style="font-size:12px;color:var(--color-text-secondary);margin-top:2px">r-- (4)</div>
+        <div style="font-size:11px;color:var(--color-text-tertiary)">Read only</div>
+      </div>
+      <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px;text-align:center">
+        <div style="font-family:var(--font-mono);font-size:20px;font-weight:500;color:var(--color-text-primary)">3</div>
+        <div style="font-size:12px;color:var(--color-text-secondary);margin-top:2px">-wx (2+1)</div>
+        <div style="font-size:11px;color:var(--color-text-tertiary)">Write + Execute</div>
+      </div>
+      <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px;text-align:center">
+        <div style="font-family:var(--font-mono);font-size:20px;font-weight:500;color:var(--color-text-primary)">0</div>
+        <div style="font-size:12px;color:var(--color-text-secondary);margin-top:2px">--- (0)</div>
+        <div style="font-size:11px;color:var(--color-text-tertiary)">No permission</div>
+      </div>
+    </div>
+    <div class="tip"><div class="tip-lbl">Common Permissions — Yaad kar lo!</div>
+      <strong style="color:var(--color-text-primary)">755</strong> — rwxr-xr-x — Directories ke liye standard. Owner: sab kuch. Others: dekh + enter kar sako.<br>
+      <strong style="color:var(--color-text-primary)">644</strong> — rw-r--r-- — Files ke liye standard. Owner: padh + likho. Others: sirf padho.<br>
+      <strong style="color:var(--color-text-primary)">700</strong> — rwx------ — Sirf owner ke liye. Scripts jo private honi chahiye.<br>
+      <strong style="color:var(--color-text-primary)">777</strong> — rwxrwxrwx — Sabko sab kuch. DANGEROUS! Production pe kabhi mat use karo!
+    </div>
+  </div>
+</div>
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">chmod aur chown Commands</div>
+  <div class="codeblock"><span class="g">$ ls -l notes.txt</span>
+<span class="b">-rw-r--r--</span> 1 rahul rahul 1234 Apr 29 notes.txt
+<span class="dim"># Owner=rahul, Group=rahul, Type=file</span>
+
+<span class="dim"># --- chmod — Permission badlo ---</span>
+<span class="g">$ chmod 755 script.sh</span>       <span class="dim"># Octal method</span>
+<span class="g">$ chmod +x script.sh</span>        <span class="dim"># Execute permission add karo (sabko)</span>
+<span class="g">$ chmod u+x script.sh</span>       <span class="dim"># Sirf owner ko execute permission do</span>
+<span class="g">$ chmod g-w notes.txt</span>       <span class="dim"># Group se write permission hataao</span>
+<span class="g">$ chmod o-r secret.txt</span>      <span class="dim"># Others se read permission hataao</span>
+<span class="g">$ chmod 644 notes.txt</span>       <span class="dim"># Standard file permission set karo</span>
+<span class="g">$ chmod -R 755 myfolder/</span>    <span class="dim"># -R = folder ke andar sab pe apply karo</span>
+
+<span class="dim"># --- chown — Owner badlo ---</span>
+<span class="g">$ chown priya notes.txt</span>     <span class="dim"># Owner badlo (root ki zaroorat)</span>
+<span class="g">$ chown priya:devteam file.txt</span>  <span class="dim"># Owner:Group dono badlo</span>
+<span class="g">$ chown -R rahul:rahul /var/www/html/</span>  <span class="dim"># Recursive</span>
+
+<span class="dim"># --- Symbolic method ---</span>
+<span class="g">$ chmod u=rwx,g=rx,o=rx script.sh</span>   <span class="dim"># 755 ka symbolic form</span>
+<span class="g">$ chmod a+r file.txt</span>        <span class="dim"># a = all (u+g+o) ko read do</span></div>
+</div>
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">Real-Life Scenarios — Kab kya use karo</div>
+  <div class="grid2">
+    <div class="card" style="border-left:3px solid #1D9E75;border-radius:0 var(--border-radius-lg) var(--border-radius-lg) 0">
+      <div class="ctitle">Web Server files (nginx/apache)</div>
+      <div class="cbody" style="margin-bottom:6px">Website files jo duniya dekhe — readable honi chahiye</div>
+      <div style="font-family:var(--font-mono);font-size:12px;background:var(--color-background-secondary);padding:8px 10px;border-radius:6px;line-height:1.8;color:var(--color-text-secondary)">chmod 644 index.html<br>chmod 755 /var/www/html/<br>chown -R nginx:nginx /var/www/</div>
+    </div>
+    <div class="card" style="border-left:3px solid #534AB7;border-radius:0 var(--border-radius-lg) var(--border-radius-lg) 0">
+      <div class="ctitle">Shell scripts (backup, deploy)</div>
+      <div class="cbody" style="margin-bottom:6px">Script ko run karne ki permission chahiye</div>
+      <div style="font-family:var(--font-mono);font-size:12px;background:var(--color-background-secondary);padding:8px 10px;border-radius:6px;line-height:1.8;color:var(--color-text-secondary)">chmod 700 backup.sh<br>chmod u+x deploy.sh<br>./backup.sh</div>
+    </div>
+    <div class="card" style="border-left:3px solid #D85A30;border-radius:0 var(--border-radius-lg) var(--border-radius-lg) 0">
+      <div class="ctitle">Private config files (passwords)</div>
+      <div class="cbody" style="margin-bottom:6px">Sensitive files — sirf owner hi dekhe</div>
+      <div style="font-family:var(--font-mono);font-size:12px;background:var(--color-background-secondary);padding:8px 10px;border-radius:6px;line-height:1.8;color:var(--color-text-secondary)">chmod 600 .env<br>chmod 600 id_rsa<br>chmod 700 ~/.ssh/</div>
+    </div>
+    <div class="card" style="border-left:3px solid #BA7517;border-radius:0 var(--border-radius-lg) var(--border-radius-lg) 0">
+      <div class="ctitle">Shared team folder</div>
+      <div class="cbody" style="margin-bottom:6px">Team ke sab log padh aur likhe — bahar wale nahi</div>
+      <div style="font-family:var(--font-mono);font-size:12px;background:var(--color-background-secondary);padding:8px 10px;border-radius:6px;line-height:1.8;color:var(--color-text-secondary)">chmod 770 /shared/<br>chown -R root:devteam /shared/<br>chmod g+s /shared/</div>
+    </div>
+  </div>
+</div>
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">Quiz — Test Karo!</div>
+  <div class="card" id="qbox">
+    <div class="ctitle" id="qtxt">Aapki script backup.sh hai. Sirf aap (owner) hi use run kar sake, aur padh bhi sake — lekin group ya others kuch bhi na kar sake. Kaun sa chmod sahi hai?</div>
+    <div style="margin-top:10px" id="qopts">
+      <button class="quiz-opt" onclick="ans(this,false)">A) chmod 755 backup.sh</button>
+      <button class="quiz-opt" onclick="ans(this,false)">B) chmod 644 backup.sh</button>
+      <button class="quiz-opt" onclick="ans(this,true)">C) chmod 700 backup.sh</button>
+      <button class="quiz-opt" onclick="ans(this,false)">D) chmod 777 backup.sh</button>
+    </div>
+    <div id="qres" style="display:none;margin-top:10px;font-size:13px;line-height:1.65;border-radius:8px;padding:10px 12px"></div>
+  </div>
+</div>
+
+<button class="next-btn" onclick="sendPrompt('Mujhe Topic 06: Linux Users aur Groups detail mein sikhao — Hinglish mein, real examples ke saath, CentOS commands ke saath')">Agla Topic: Users aur Groups (useradd, sudo) sikhao ↗</button>
+
+</div>
+
+<script>
+const lspData = [
+  {ch:'-', lbl:'type', col:'var(--color-text-secondary)', tip:'<strong>File type:</strong> "-" = regular file, "d" = directory (folder), "l" = symbolic link, "c" = character device. Yahan "-" matlab yeh ek normal file hai.'},
+  {ch:'r', lbl:'u-r', col:'#BA7517', tip:'<strong>Owner Read (r):</strong> Owner (rahul) yeh file padh sakta hai. cat, less, head — sab chalenge.'},
+  {ch:'w', lbl:'u-w', col:'#993C1D', tip:'<strong>Owner Write (w):</strong> Owner file edit kar sakta hai, delete kar sakta hai. nano, vim se open karke save ho sakegi.'},
+  {ch:'-', lbl:'u-x', col:'var(--color-text-tertiary)', tip:'<strong>Owner Execute (-):</strong> Owner yeh file RUN nahi kar sakta. Agar script hoti toh x hota. Normal text files mein x nahi hota.'},
+  {ch:'r', lbl:'g-r', col:'#BA7517', tip:'<strong>Group Read (r):</strong> Is file ke group (rahul group) ke sab users file padh sakte hain. Lekin edit nahi kar sakte.'},
+  {ch:'-', lbl:'g-w', col:'var(--color-text-tertiary)', tip:'<strong>Group Write (-):</strong> Group ke users yeh file edit nahi kar sakte. w nahi hai, isliye dash.'},
+  {ch:'-', lbl:'g-x', col:'var(--color-text-tertiary)', tip:'<strong>Group Execute (-):</strong> Group ke users yeh file run nahi kar sakte.'},
+  {ch:'r', lbl:'o-r', col:'#BA7517', tip:'<strong>Others Read (r):</strong> System pe baaki sab log (na owner, na group) yeh file padh sakte hain. Public file hai.'},
+  {ch:'-', lbl:'o-w', col:'var(--color-text-tertiary)', tip:'<strong>Others Write (-):</strong> Baaki log yeh file edit nahi kar sakte. Good security practice!'},
+  {ch:'-', lbl:'o-x', col:'var(--color-text-tertiary)', tip:'<strong>Others Execute (-):</strong> Baaki log yeh file run nahi kar sakte.'},
+  {ch:' ', lbl:'', col:'transparent', tip:''},
+  {ch:'1', lbl:'links', col:'var(--color-text-secondary)', tip:'<strong>Hard links count:</strong> Yeh file kitni jagah se link hai. Normal files ke liye 1 hota hai.'},
+  {ch:' ', lbl:'', col:'transparent', tip:''},
+  {ch:'r', lbl:'owner', col:'#3C3489', tip:'<strong>Owner username:</strong> "rahul" — is file ka owner. Owner ko maximum control milta hai.'},
+  {ch:'a', lbl:'', col:'#3C3489', tip:'<strong>Owner username cont.</strong>'},
+  {ch:'h', lbl:'', col:'#3C3489', tip:'<strong>Owner: "rahul"</strong>'},
+  {ch:'u', lbl:'', col:'#3C3489', tip:'<strong>Owner: "rahul"</strong>'},
+  {ch:'l', lbl:'', col:'#3C3489', tip:'<strong>Owner: "rahul"</strong>'},
+];
+
+const lspRow = document.getElementById('lsp-row');
+const fullStr = '-rw-r--r-- 1 rahul';
+let selIdx = -1;
+
+fullStr.split('').forEach((ch, i) => {
+  const seg = document.createElement('div');
+  seg.className = 'lsp-seg';
+  seg.dataset.idx = i;
+  const d = lspData[i] || {ch, lbl:'', col:'var(--color-text-secondary)', tip:''};
+  let charColor = 'var(--color-text-secondary)';
+  if(ch==='r') charColor='#BA7517';
+  else if(ch==='w') charColor='#993C1D';
+  else if(ch==='x') charColor='#085041';
+  else if(ch==='d') charColor='#185FA5';
+  seg.innerHTML = `<div class="lsp-char" style="color:${charColor};font-family:var(--font-mono)">${ch==' '?'&nbsp;':ch}</div><div class="lsp-under">${d.lbl||'&nbsp;'}</div>`;
+  if(d.tip) {
+    seg.style.cursor = 'pointer';
+    seg.addEventListener('click', () => {
+      document.querySelectorAll('.lsp-seg').forEach(s=>s.classList.remove('sel'));
+      seg.classList.add('sel');
+      document.getElementById('lsp-tip').innerHTML = d.tip;
+    });
+  }
+  lspRow.appendChild(seg);
+});
+
+const perms = [
+  {label:'Owner', key:'u', r:true, w:true, x:false},
+  {label:'Group', key:'g', r:true, w:false, x:false},
+  {label:'Others', key:'o', r:true, w:false, x:false},
+];
+let isDir = false;
+
+function renderCalc() {
+  const cols = document.getElementById('perm-cols');
+  cols.innerHTML = '';
+  perms.forEach((grp, gi) => {
+    const col = document.createElement('div');
+    col.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:4px';
+    const hdr = document.createElement('div');
+    hdr.style.cssText = 'font-size:10px;color:var(--color-text-secondary);font-weight:500;margin-bottom:2px;height:20px;display:flex;align-items:center';
+    hdr.textContent = grp.label;
+    col.appendChild(hdr);
+    const btnRow = document.createElement('div');
+    btnRow.style.cssText = 'display:flex;gap:4px';
+    ['r','w','x'].forEach(p => {
+      const btn = document.createElement('button');
+      btn.className = 'perm-toggle' + (grp[p] ? ` active-${p}` : '');
+      btn.textContent = grp[p] ? p : '-';
+      btn.title = `${grp.label} ${p==='r'?'read':p==='w'?'write':'execute'}`;
+      btn.onclick = () => {
+        grp[p] = !grp[p];
+        renderCalc();
+        updateResult();
+      };
+      btnRow.appendChild(btn);
+    });
+    col.appendChild(btnRow);
+    const oct = document.createElement('div');
+    oct.style.cssText = 'font-family:var(--font-mono);font-size:18px;font-weight:500;color:var(--color-text-primary);text-align:center;margin-top:4px';
+    oct.textContent = (grp.r?4:0)+(grp.w?2:0)+(grp.x?1:0);
+    col.appendChild(oct);
+    const octLbl = document.createElement('div');
+    octLbl.style.cssText = 'font-size:10px;color:var(--color-text-secondary);text-align:center';
+    octLbl.textContent = (grp.r?'r':'-')+(grp.w?'w':'-')+(grp.x?'x':'-');
+    col.appendChild(octLbl);
+    cols.appendChild(col);
+  });
+  updateResult();
+}
+
+function toggleType() {
+  isDir = !isDir;
+  document.getElementById('type-btn').textContent = isDir ? 'd' : '-';
+  updateResult();
+}
+
+function updateResult() {
+  const octal = perms.map(g=>(g.r?4:0)+(g.w?2:0)+(g.x?1:0)).join('');
+  const symStr = (isDir?'d':'-') + perms.map(g=>(g.r?'r':'-')+(g.w?'w':'-')+(g.x?'x':'-')).join('');
+  document.getElementById('octal-display').textContent = octal;
+  document.getElementById('perm-str-display').textContent = symStr;
+  document.getElementById('chmod-cmd').textContent = `chmod ${octal} filename`;
+  const symParts = perms.map(g=>`${g.key}=${g.r?'r':''}${g.w?'w':''}${g.x?'x':''}`).join(',');
+  document.getElementById('chmod-sym').textContent = `chmod ${symParts} filename`;
+  const meanings = perms.map(g=>{
+    const acts = [];
+    if(g.r) acts.push('padh');
+    if(g.w) acts.push('likh');
+    if(g.x) acts.push(isDir?'enter':'run');
+    return `${g.label}: ${acts.length?acts.join('+') + ' sakta':'kuch nahi'}`;
+  });
+  document.getElementById('chmod-meaning').textContent = meanings.join('. ') + '.';
+}
+
+renderCalc();
+
+function ans(btn, correct) {
+  document.querySelectorAll('.quiz-opt').forEach(o=>{
+    o.disabled=true;
+    if(o.textContent.includes('700')) o.classList.add('correct');
+  });
+  if(!correct) btn.classList.add('wrong');
+  const res = document.getElementById('qres');
+  res.style.display='block';
+  if(correct){
+    res.style.background='#EAF3DE';res.style.color='#27500A';
+    res.innerHTML='<strong>Bilkul sahi!</strong> chmod 700 = rwx------ = Owner ko read+write+execute, group aur others ko kuch nahi. 7=rwx(4+2+1), 0=---(0+0+0), 0=---(0+0+0). Private scripts ke liye yahi sahi hai!';
+  } else {
+    res.style.background='#FCEBEB';res.style.color='#791F1F';
+    res.innerHTML='<strong>Galat!</strong> Sahi answer <strong>C) chmod 700</strong> hai. 700 = rwx------ = Sirf owner ko sab kuch (read+write+execute), group aur others ko kuch nahi (000). 755 mein others execute kar sakta. 644 mein execute bilkul nahi. 777 sabko sab kuch — bahut dangerous!';
+  }
+}
+</script>

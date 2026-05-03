@@ -1,0 +1,623 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.wrap{padding:1rem 0}
+.lbl{font-size:11px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-bottom:10px}
+.ctitle{font-size:15px;font-weight:500;color:var(--color-text-primary);margin-bottom:5px}
+.cbody{font-size:13px;color:var(--color-text-secondary);line-height:1.65}
+.eg{background:#EEEDFE;border-radius:8px;padding:10px 12px;font-size:13px;color:#3C3489;line-height:1.6;margin-top:8px}
+.eg-lbl{font-size:11px;font-weight:500;color:#534AB7;margin-bottom:3px}
+.warn{background:#FAECE7;border-radius:8px;padding:10px 12px;font-size:13px;color:#712B13;line-height:1.6;margin-top:8px}
+.warn-lbl{font-size:11px;font-weight:500;color:#993C1D;margin-bottom:3px}
+.tip{background:#E1F5EE;border-radius:8px;padding:10px 12px;font-size:13px;color:#085041;line-height:1.6;margin-top:8px}
+.tip-lbl{font-size:11px;font-weight:500;color:#0F6E56;margin-bottom:3px}
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;margin:2px;font-weight:500}
+.p-safe{background:#EAF3DE;color:#27500A}
+.p-danger{background:#FAECE7;color:#712B13}
+.p-info{background:#E6F1FB;color:#0C447C}
+.p-warn{background:#FAEEDA;color:#633806}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px;margin-bottom:10px}
+
+.term{background:#1a1a1a;border-radius:10px;overflow:hidden;margin-bottom:10px;font-family:var(--font-mono)}
+.tbar{background:#2d2d2d;padding:8px 14px;display:flex;align-items:center;gap:7px}
+.dot{width:11px;height:11px;border-radius:50%;flex-shrink:0}
+.ttitle{font-size:12px;color:#777;margin-left:6px;flex:1;text-align:center}
+.tbody{padding:12px 14px;font-size:12px;line-height:1.85;color:#ccc;min-height:80px}
+.tp{color:#5dcaa5}
+.tc{color:#fff}
+.to{color:#9e9e9e}
+.tok{color:#5dcaa5}
+.terr{color:#f07878}
+.tinfo{color:#7fb3f5}
+.twarn{color:#f5c06e}
+
+.cmd-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.ctab{padding:6px 14px;border-radius:20px;font-size:13px;cursor:pointer;border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-secondary);transition:all .15s}
+.ctab.active{background:#534AB7;color:#EEEDFE;border-color:#534AB7}
+.ctab:hover:not(.active){background:var(--color-background-primary)}
+
+.codeblock{font-family:var(--font-mono);font-size:12px;background:#1a1a1a;color:#d4d4d4;border-radius:8px;padding:12px 14px;line-height:1.85;white-space:pre;overflow-x:auto;margin-top:8px}
+.codeblock .g{color:#5dcaa5}
+.codeblock .y{color:#f5c06e}
+.codeblock .r{color:#f07878}
+.codeblock .b{color:#7fb3f5}
+.codeblock .c{color:#ccc}
+
+.lab-fs{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:12px 14px;margin-bottom:10px}
+.fs-title{font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px}
+.fs-tree{font-family:var(--font-mono);font-size:12px;color:var(--color-text-secondary);line-height:1.8}
+.fs-tree .hl{color:#5DCAA5;font-weight:500}
+.fs-tree .new{color:#EF9F27;font-weight:500}
+.fs-tree .del{color:#f07878;text-decoration:line-through}
+
+.sim-input-row{display:flex;gap:0;border-top:0.5px solid #333;padding-top:8px;margin-top:8px;align-items:center}
+.sim-prompt{color:#5dcaa5;font-family:var(--font-mono);font-size:12px;white-space:nowrap}
+.sim-input{background:transparent;border:none;outline:none;color:#fff;font-family:var(--font-mono);font-size:12px;flex:1;padding:0 6px;caret-color:#5dcaa5}
+.sim-run{background:#2d5a3d;color:#5dcaa5;border:none;padding:4px 10px;border-radius:5px;font-size:11px;cursor:pointer;font-family:var(--font-mono);flex-shrink:0}
+.sim-run:hover{background:#3a7050}
+
+.quick-cmds{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:5px}
+.qc{padding:3px 9px;border-radius:12px;font-size:11px;cursor:pointer;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);color:var(--color-text-secondary);font-family:var(--font-mono)}
+.qc:hover{background:var(--color-background-primary);border-color:var(--color-border-secondary)}
+
+.quiz-opt{width:100%;text-align:left;margin-bottom:6px;padding:8px 14px;font-size:13px;cursor:pointer;border-radius:8px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary);font-family:var(--font-sans)}
+.quiz-opt:hover:not(:disabled){background:var(--color-background-primary);border-color:var(--color-border-secondary)}
+.quiz-opt.correct{background:#EAF3DE;border-color:#3B6D11;color:#27500A}
+.quiz-opt.wrong{background:#FCEBEB;border-color:#A32D2D;color:#791F1F}
+.next-btn{width:100%;padding:10px;font-size:14px;border-radius:8px;border:0.5px solid var(--color-border-secondary);background:transparent;color:var(--color-text-primary);cursor:pointer;margin-top:6px}
+.next-btn:hover{background:var(--color-background-secondary)}
+
+.cmd-ref-row{display:flex;align-items:baseline;gap:8px;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.cmd-ref-row:last-child{border-bottom:none}
+.cmd-name{font-family:var(--font-mono);font-size:12px;background:var(--color-background-secondary);padding:1px 7px;border-radius:5px;color:var(--color-text-primary);white-space:nowrap;flex-shrink:0}
+.cmd-meaning{font-size:13px;color:var(--color-text-secondary);flex:1}
+.cmd-eg-text{font-size:11px;color:#534AB7;white-space:nowrap}
+</style>
+
+<div class="wrap">
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">Topic 04 — Basic Commands</div>
+
+  <div class="cmd-tabs" id="main-tabs">
+    <button class="ctab active" onclick="showSection('ls',this)">ls — Dekho</button>
+    <button class="ctab" onclick="showSection('mkdir',this)">mkdir — Banao</button>
+    <button class="ctab" onclick="showSection('cp',this)">cp — Copy karo</button>
+    <button class="ctab" onclick="showSection('mv',this)">mv — Move/Rename</button>
+    <button class="ctab" onclick="showSection('rm',this)">rm — Delete karo</button>
+    <button class="ctab" onclick="showSection('cat',this)">cat/more — Padho</button>
+    <button class="ctab" onclick="showSection('lab',this)">Live Lab</button>
+  </div>
+
+  <div id="section-ls">
+    <div class="card">
+      <div class="ctitle">ls — List karo — "Yahan kya hai?"</div>
+      <div class="cbody">ls command se aap kisi bhi folder ka content dekh sakte ho — files, folders, permissions sab. File Explorer mein jo aap visually dekhte ho, wahi ls terminal mein text mein dikhata hai.</div>
+      <div class="eg"><div class="eg-lbl">Real-Life Analogy</div>Jaise aap apni almari kholte ho aur dekhte ho — "andar kya rakha hai?" — waise hi ls se Linux mein folder ka content dekhte hain. ls -la se hidden drawers bhi dikhayi dete hain!</div>
+    </div>
+    <div class="codeblock"><span class="g">$ ls</span>                          <span class="c"># Simple list</span>
+Documents  Downloads  Desktop  Pictures
+
+<span class="g">$ ls -l</span>                         <span class="c"># Detailed list</span>
+drwxr-xr-x 2 rahul rahul 4096 Apr 29 10:00 Documents
+-rw-r--r-- 1 rahul rahul 1234 Apr 29 09:30 notes.txt
+
+<span class="g">$ ls -la</span>                        <span class="c"># Hidden files bhi dekho</span>
+drwxr-xr-x  rahul  .           <span class="c"># Current folder</span>
+drwxr-xr-x  rahul  ..          <span class="c"># Parent folder</span>
+-rw-------  rahul  .bash_history
+drwxr-xr-x  rahul  Documents
+
+<span class="g">$ ls -lh</span>                        <span class="c"># Human readable size</span>
+-rw-r--r-- rahul  1.2K  notes.txt
+-rw-r--r-- rahul  4.5M  photo.jpg
+
+<span class="g">$ ls /etc</span>                       <span class="c"># Doosre folder ka list</span>
+hostname  passwd  hosts  fstab
+
+<span class="g">$ ls *.txt</span>                      <span class="c"># Sirf .txt files</span>
+notes.txt  todo.txt  readme.txt</div>
+    <div class="tip"><div class="tip-lbl">Pro Tip — ls ke flags yaad karo!</div>
+      <span class="pill p-info">-l</span> Long format (permissions, size, date)<br>
+      <span class="pill p-info">-a</span> All files (hidden bhi)<br>
+      <span class="pill p-info">-h</span> Human readable size (KB, MB, GB)<br>
+      <span class="pill p-info">-t</span> Time ke hisaab se sort (newest first)<br>
+      <span class="pill p-info">-r</span> Reverse order<br>
+      Combine karo: <code style="background:var(--color-background-secondary);padding:1px 5px;border-radius:4px;font-size:11px">ls -lath</code> = sab ek saath!
+    </div>
+  </div>
+
+  <div id="section-mkdir" style="display:none">
+    <div class="card">
+      <div class="ctitle">mkdir — Naya folder banao</div>
+      <div class="cbody">mkdir = Make Directory. Jaise File Explorer mein "New Folder" click karte ho — wahi kaam mkdir karta hai, sirf terminal mein. Ek baar mein multiple folders bhi bana sakte hain!</div>
+      <div class="eg"><div class="eg-lbl">Real-Life Analogy</div>Jaise aap office mein naya shelf ya drawer banate ho saman rakhne ke liye — waise hi mkdir se naya folder banate ho files organize karne ke liye.</div>
+    </div>
+    <div class="codeblock"><span class="g">$ mkdir myproject</span>               <span class="c"># Simple folder banao</span>
+<span class="g">$ ls</span>
+myproject
+
+<span class="g">$ mkdir photos videos documents</span>  <span class="c"># Multiple folders ek saath</span>
+<span class="g">$ ls</span>
+documents  myproject  photos  videos
+
+<span class="g">$ mkdir -p work/2025/april</span>       <span class="c"># Nested folders ek saath</span>
+<span class="c"># -p = parent folders bhi bana do agar exist nahi karte</span>
+<span class="g">$ ls work/2025/</span>
+april
+
+<span class="g">$ mkdir /tmp/testfolder</span>          <span class="c"># Absolute path pe folder</span>
+
+<span class="g">$ mkdir "My Documents"</span>           <span class="c"># Space wala naam — quotes mein</span>
+<span class="y"># Tip: Linux mein spaces wale names se bachna better hai!</span>
+<span class="y"># Use: my_documents ya my-documents instead</span></div>
+    <div class="tip"><div class="tip-lbl">Naming Tips — Good Habits!</div>
+      Linux case-sensitive hai — <code style="background:var(--color-background-secondary);padding:1px 5px;border-radius:4px;font-size:11px">Photos</code> aur <code style="background:var(--color-background-secondary);padding:1px 5px;border-radius:4px;font-size:11px">photos</code> do alag folders hain!<br>
+      Spaces se bachein — underscores ya hyphens use karein: <code style="background:var(--color-background-secondary);padding:1px 5px;border-radius:4px;font-size:11px">my_project</code><br>
+      Chhote naam rakho — tab completion fast hoti hai!
+    </div>
+  </div>
+
+  <div id="section-cp" style="display:none">
+    <div class="card">
+      <div class="ctitle">cp — Copy karo — Original rahega, copy bhi banegi</div>
+      <div class="cbody">cp = Copy. File ya folder ko ek jagah se doosri jagah copy karta hai. Original jagah pe file rehti hai, naye jagah pe copy ban jaati hai. Backup banane ke liye bahut kaam aata hai!</div>
+      <div class="eg"><div class="eg-lbl">Real-Life Analogy</div>Jaise aap Xerox/photocopy machine pe document ka duplicate nikalte ho — original apne paas rehta hai, copy doosri jagah de dete ho. cp bilkul wahi karta hai files ke saath!</div>
+    </div>
+    <div class="codeblock"><span class="g">$ cp notes.txt notes_backup.txt</span>  <span class="c"># File copy karo</span>
+<span class="g">$ ls</span>
+notes.txt  notes_backup.txt     <span class="c"># Dono exist karte hain</span>
+
+<span class="g">$ cp notes.txt /home/rahul/Documents/</span>  <span class="c"># Doosre folder mein copy</span>
+
+<span class="g">$ cp -r myfolder/ backup_folder/</span>    <span class="c"># Folder copy karo</span>
+<span class="c"># -r = recursive (folder ke andar ka sab bhi copy hoga)</span>
+
+<span class="g">$ cp -i notes.txt existing.txt</span>     <span class="c"># -i = confirm karo overwrite se pehle</span>
+<span class="y">cp: overwrite 'existing.txt'? y</span>    <span class="c"># y = yes, n = no</span>
+
+<span class="g">$ cp -p notes.txt notes2.txt</span>       <span class="c"># -p = permissions bhi copy karo</span>
+
+<span class="g">$ cp *.txt /backup/</span>               <span class="c"># Sab .txt files copy karo</span></div>
+    <div class="warn"><div class="warn-lbl">Dhyan rakho!</div>Agar destination pe same naam ki file already hai, cp bina poochhe overwrite kar deta hai! Safe rehne ke liye hamesha <code style="background:#F5C4B3;padding:1px 5px;border-radius:4px;font-size:11px">cp -i</code> use karo — yeh overwrite se pehle confirm karega.</div>
+  </div>
+
+  <div id="section-mv" style="display:none">
+    <div class="card">
+      <div class="ctitle">mv — Move karo ya Rename karo</div>
+      <div class="cbody">mv = Move. Yeh do kaam karta hai: (1) file ek jagah se doosri jagah move karo, (2) file ka naam badlo (rename). Original jagah se file hata jaati hai — cp ki tarah copy nahi rehti!</div>
+      <div class="eg"><div class="eg-lbl">Real-Life Analogy</div>Move = Jaise ghar ka saman ek kamre se doosre kamre mein uthake rakhna — purani jagah se hat jaata hai.<br>Rename = Jaise kisi folder/file ka naam badalna — same jagah, naya naam.</div>
+    </div>
+    <div class="codeblock"><span class="g">$ mv oldname.txt newname.txt</span>     <span class="c"># Rename karo</span>
+<span class="g">$ ls</span>
+newname.txt                      <span class="c"># oldname.txt ab exist nahi karta!</span>
+
+<span class="g">$ mv notes.txt /home/rahul/Documents/</span>  <span class="c"># Move karo</span>
+<span class="c"># notes.txt current folder se hat ke Documents mein chali gayi</span>
+
+<span class="g">$ mv photo.jpg /backup/photo_2025.jpg</span>  <span class="c"># Move + Rename ek saath!</span>
+
+<span class="g">$ mv *.log /var/log/archive/</span>      <span class="c"># Sab log files move karo</span>
+
+<span class="g">$ mv -i important.txt /tmp/</span>       <span class="c"># -i = overwrite confirm karo</span>
+<span class="g">$ mv -v file.txt /backup/</span>         <span class="c"># -v = verbose, kya ho raha hai batao</span>
+<span class="tok">renamed 'file.txt' -> '/backup/file.txt'</span>
+
+<span class="g">$ mv myfolder/ /home/rahul/work/</span>  <span class="c"># Folder move karo</span></div>
+    <div class="tip"><div class="tip-lbl">cp vs mv — Difference yaad rakho!</div>
+      <span class="pill p-safe">cp</span> — Original rehta hai + copy banta hai (2 files ho jaati hain)<br>
+      <span class="pill p-warn">mv</span> — Original move ho jaata hai (1 hi file, naye jagah)
+    </div>
+  </div>
+
+  <div id="section-rm" style="display:none">
+    <div class="card">
+      <div class="ctitle">rm — Delete karo — Bahut Carefully!</div>
+      <div class="cbody">rm = Remove. File ya folder permanently delete karta hai. Linux mein Recycle Bin nahi hota — jo delete hua, woh wapas nahi aayega! rm se pehle teen baar socho!</div>
+      <div class="warn"><div class="warn-lbl">KHATARNAK — Yeh bhool mat kabhi!</div>Linux mein koi Recycle Bin nahi! <code style="background:#F5C4B3;padding:1px 5px;border-radius:4px;font-size:11px">rm</code> se delete ki gayi file permanently chali jaati hai. Especially root user ke liye — ek galat command se poora system delete ho sakta hai. <code style="background:#F5C4B3;padding:1px 5px;border-radius:4px;font-size:11px">rm -rf /</code> kabhi mat chalana — yeh poora system delete kar deta hai!</div>
+    </div>
+    <div class="codeblock"><span class="g">$ rm notes.txt</span>                  <span class="c"># File delete karo</span>
+<span class="c"># No confirmation, no undo! Permanently gone!</span>
+
+<span class="g">$ rm -i notes.txt</span>               <span class="c"># Safe — pehle confirm karega</span>
+<span class="y">rm: remove regular file 'notes.txt'? y</span>
+
+<span class="g">$ rm file1.txt file2.txt</span>        <span class="c"># Multiple files delete</span>
+
+<span class="g">$ rm *.log</span>                      <span class="c"># Sab .log files delete</span>
+
+<span class="g">$ rm -r myfolder/</span>               <span class="c"># Folder delete karo (recursive)</span>
+<span class="c"># -r = folder ke andar sab bhi delete hoga</span>
+
+<span class="g">$ rm -rf oldfolder/</span>             <span class="c"># Force delete — no questions asked</span>
+<span class="r"># -f = force (koi bhi error ya warning nahi dikhaega)</span>
+<span class="r"># DANGER: rm -rf / ya rm -rf * kabhi mat chalana!</span>
+
+<span class="g">$ rm -v deleted_file.txt</span>        <span class="c"># Verbose — kya delete hua batao</span>
+<span class="tok">removed 'deleted_file.txt'</span></div>
+    <div class="tip"><div class="tip-lbl">Safe Deletion Habit — Hamesha follow karo!</div>
+      1. Pehle <code style="background:#E1F5EE;padding:1px 5px;border-radius:4px;font-size:11px">ls</code> se confirm karo — sahi file hai?<br>
+      2. <code style="background:#E1F5EE;padding:1px 5px;border-radius:4px;font-size:11px">rm -i</code> use karo — confirmation pop-up aayega<br>
+      3. Wildcards (* wale) bahut carefully use karo — pehle <code style="background:#E1F5EE;padding:1px 5px;border-radius:4px;font-size:11px">ls *.log</code> se check karo phir delete karo
+    </div>
+  </div>
+
+  <div id="section-cat" style="display:none">
+    <div class="card">
+      <div class="ctitle">cat, more, less, head, tail — Files padhna</div>
+      <div class="cbody">Files ka content terminal mein padhne ke liye yeh commands use hote hain. cat = poori file ek baar mein dikhao. more/less = page by page. head = shuru ke lines. tail = aakhiri lines — live logs dekhne ke liye bahut useful!</div>
+      <div class="eg"><div class="eg-lbl">Real-Life Analogy</div>cat = Kitaab ko ek hi saas mein padhna (poori file screen pe)<br>more/less = Ek ek page palatna (spacebar se aage)<br>head = Sirf preface padhna (pehle 10 lines)<br>tail -f = Live news feed dekhna (naye lines add hote hi dikhti hain!)</div>
+    </div>
+    <div class="codeblock"><span class="g">$ cat notes.txt</span>                 <span class="c"># Poori file ek saath print karo</span>
+Hello! Yeh meri notes file hai.
+Linux bahut cool hai!
+
+<span class="g">$ cat /etc/hostname</span>             <span class="c"># Config file padhna</span>
+myserver
+
+<span class="g">$ cat file1.txt file2.txt</span>       <span class="c"># Do files ek saath print karo</span>
+
+<span class="g">$ more bigfile.txt</span>              <span class="c"># Page by page — Space=next, q=quit</span>
+<span class="g">$ less bigfile.txt</span>              <span class="c"># Better! Up/Down arrows + search</span>
+
+<span class="g">$ head notes.txt</span>                <span class="c"># Pehle 10 lines</span>
+<span class="g">$ head -20 notes.txt</span>            <span class="c"># Pehle 20 lines</span>
+
+<span class="g">$ tail notes.txt</span>                <span class="c"># Aakhiri 10 lines</span>
+<span class="g">$ tail -20 notes.txt</span>            <span class="c"># Aakhiri 20 lines</span>
+<span class="g">$ tail -f /var/log/messages</span>     <span class="c"># LIVE log monitor! (Ctrl+C se band karo)</span>
+
+<span class="g">$ wc -l notes.txt</span>               <span class="c"># Kitni lines hain file mein?</span>
+42 notes.txt</div>
+    <div class="tip"><div class="tip-lbl">Server pe sabse zyada use hone wala command!</div><code style="background:#E1F5EE;padding:1px 5px;border-radius:4px;font-size:11px">tail -f /var/log/messages</code> ya <code style="background:#E1F5EE;padding:1px 5px;border-radius:4px;font-size:11px">tail -f /var/log/nginx/error.log</code> — yeh real-time mein log file monitor karta hai. Kuch problem aaya server pe? Yahi command pehle chalao!</div>
+  </div>
+
+  <div id="section-lab">
+    <div class="card">
+      <div class="ctitle">Simulated File System Lab — Practice karo!</div>
+      <div class="cbody">Yeh ek simulated environment hai. Real commands type karo — aur dekho kya hota hai. File system ki state upar dikh rahi hai — commands chalao aur dekhna ki state kaise change hoti hai!</div>
+    </div>
+
+    <div class="lab-fs" id="fs-display">
+      <div class="fs-title">Current File System State — /home/rahul/</div>
+      <div class="fs-tree" id="fs-tree">
+/home/rahul/
+├── Documents/
+│   └── notes.txt
+├── Downloads/
+├── Pictures/
+└── hello.txt</div>
+    </div>
+
+    <div class="term">
+      <div class="tbar">
+        <div class="dot" style="background:#ff5f57"></div>
+        <div class="dot" style="background:#febc2e"></div>
+        <div class="dot" style="background:#28c840"></div>
+        <span class="ttitle">Linux Basic Commands Lab</span>
+      </div>
+      <div class="tbody" id="lab-out">
+        <div><span class="tinfo">Linux Command Lab mein aapka swagat hai!</span></div>
+        <div><span class="to">Aap /home/rahul/ mein hain. Neeche quick buttons ya apna command type karo.</span></div>
+        <div><span class="to">Try karo: ls, mkdir test, cp hello.txt hi2.txt, mv hi2.txt renamed.txt, rm renamed.txt</span></div>
+        <br>
+      </div>
+      <div class="quick-cmds">
+        <button class="qc" onclick="setLab('ls')">ls</button>
+        <button class="qc" onclick="setLab('ls -la')">ls -la</button>
+        <button class="qc" onclick="setLab('ls -lh')">ls -lh</button>
+        <button class="qc" onclick="setLab('pwd')">pwd</button>
+        <button class="qc" onclick="setLab('mkdir testfolder')">mkdir testfolder</button>
+        <button class="qc" onclick="setLab('mkdir -p work/2025/april')">mkdir -p</button>
+        <button class="qc" onclick="setLab('cp hello.txt hello_backup.txt')">cp file</button>
+        <button class="qc" onclick="setLab('cp -r Documents/ Documents_backup/')">cp -r folder</button>
+        <button class="qc" onclick="setLab('mv hello.txt renamed.txt')">mv rename</button>
+        <button class="qc" onclick="setLab('mv renamed.txt Downloads/')">mv move</button>
+        <button class="qc" onclick="setLab('rm hello_backup.txt')">rm file</button>
+        <button class="qc" onclick="setLab('cat hello.txt')">cat</button>
+        <button class="qc" onclick="setLab('head Documents/notes.txt')">head</button>
+        <button class="qc" onclick="setLab('wc -l Documents/notes.txt')">wc -l</button>
+        <button class="qc" onclick="setLab('reset')">reset</button>
+      </div>
+      <div class="sim-input-row">
+        <span class="sim-prompt">[rahul@myserver ~]$&nbsp;</span>
+        <input class="sim-input" id="lab-in" placeholder="command type karo..." onkeydown="if(event.key==='Enter')runLab()"/>
+        <button class="sim-run" onclick="runLab()">Run ↵</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div style="margin-bottom:1rem">
+  <div class="lbl">Quick Reference — Sab commands ek jagah</div>
+  <div class="card">
+    <div class="cmd-ref-row"><span class="cmd-name">ls</span><span class="cmd-meaning">Folder ka content list karo</span><span class="cmd-eg-text">ls -la /etc</span></div>
+    <div class="cmd-ref-row"><span class="cmd-name">ls -lh</span><span class="cmd-meaning">Human readable size ke saath</span><span class="cmd-eg-text">ls -lh /var/log</span></div>
+    <div class="cmd-ref-row"><span class="cmd-name">mkdir</span><span class="cmd-meaning">Naya folder banao</span><span class="cmd-eg-text">mkdir -p a/b/c</span></div>
+    <div class="cmd-ref-row"><span class="cmd-name">cp</span><span class="cmd-meaning">File/folder copy karo</span><span class="cmd-eg-text">cp -r src/ dest/</span></div>
+    <div class="cmd-ref-row"><span class="cmd-name">mv</span><span class="cmd-meaning">Move ya rename karo</span><span class="cmd-eg-text">mv old.txt new.txt</span></div>
+    <div class="cmd-ref-row"><span class="cmd-name">rm</span><span class="cmd-meaning">Delete karo (NO undo!)</span><span class="cmd-eg-text">rm -i file.txt</span></div>
+    <div class="cmd-ref-row"><span class="cmd-name">cat</span><span class="cmd-meaning">File ka content print karo</span><span class="cmd-eg-text">cat /etc/hosts</span></div>
+    <div class="cmd-ref-row"><span class="cmd-name">head/tail</span><span class="cmd-meaning">Pehle/aakhiri lines dekho</span><span class="cmd-eg-text">tail -f app.log</span></div>
+    <div class="cmd-ref-row"><span class="cmd-name">less</span><span class="cmd-meaning">File page by page padhna</span><span class="cmd-eg-text">less /var/log/messages</span></div>
+    <div class="cmd-ref-row"><span class="cmd-name">wc -l</span><span class="cmd-meaning">File mein kitni lines hain</span><span class="cmd-eg-text">wc -l access.log</span></div>
+  </div>
+</div>
+
+<div style="margin-bottom:1rem">
+  <div class="lbl">Quiz — Test Karo!</div>
+  <div class="card" id="qbox">
+    <div class="ctitle" id="qtxt">Aapko "projects" folder ke andar "2025" aur uske andar "april" folder banana hai — ek hi command mein. Kaun sa command sahi hai?</div>
+    <div style="margin-top:10px" id="qopts">
+      <button class="quiz-opt" onclick="ans(this,false)">A) mkdir projects/2025/april</button>
+      <button class="quiz-opt" onclick="ans(this,true)">B) mkdir -p projects/2025/april</button>
+      <button class="quiz-opt" onclick="ans(this,false)">C) mkdir -r projects/2025/april</button>
+      <button class="quiz-opt" onclick="ans(this,false)">D) mkdir projects 2025 april</button>
+    </div>
+    <div id="qres" style="display:none;margin-top:10px;font-size:13px;line-height:1.65;border-radius:8px;padding:10px 12px"></div>
+  </div>
+</div>
+
+<button class="next-btn" onclick="sendPrompt('Mujhe Topic 05: Linux File Permissions detail mein sikhao — Hinglish mein, real examples ke saath, CentOS commands ke saath')">Agla Topic: File Permissions (chmod, chown) sikhao ↗</button>
+
+</div>
+
+<script>
+function showSection(id, btn) {
+  ['ls','mkdir','cp','mv','rm','cat','lab'].forEach(s => {
+    document.getElementById('section-'+s).style.display = s===id ? 'block' : 'none';
+  });
+  document.querySelectorAll('.ctab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+let fs = {
+  'hello.txt': {type:'file', content:'Namaste! Yeh meri pehli Linux file hai.\nLinux seekhna bahut maza aata hai!\nCentOS ek bahut powerful OS hai.'},
+  'Documents/': {type:'dir'},
+  'Documents/notes.txt': {type:'file', content:'Linux Notes:\n1. ls = list\n2. mkdir = folder banao\n3. cp = copy\n4. mv = move/rename\n5. rm = delete'},
+  'Downloads/': {type:'dir'},
+  'Pictures/': {type:'dir'},
+};
+
+function buildTree() {
+  const dirs = {'/home/rahul/': []};
+  const keys = Object.keys(fs).sort();
+  let lines = ['/home/rahul/'];
+  const topLevel = keys.filter(k => !k.includes('/') || k.split('/').filter(Boolean).length === 1);
+  topLevel.forEach((k,i) => {
+    const isLast = i === topLevel.length - 1;
+    const prefix = isLast ? '└── ' : '├── ';
+    lines.push(prefix + k);
+    if(fs[k].type === 'dir') {
+      const children = keys.filter(ck => ck.startsWith(k) && ck !== k);
+      children.forEach((ck, ci) => {
+        const childName = ck.replace(k,'');
+        if(!childName.includes('/') || childName.endsWith('/')) {
+          const childIsLast = ci === children.length - 1;
+          const childPrefix = (isLast ? '    ' : '│   ') + (childIsLast ? '└── ' : '├── ');
+          lines.push(childPrefix + childName);
+        }
+      });
+    }
+  });
+  return lines.join('\n');
+}
+
+function addOut(html) {
+  const area = document.getElementById('lab-out');
+  const div = document.createElement('div');
+  div.innerHTML = html;
+  area.appendChild(div);
+  area.scrollTop = area.scrollHeight;
+}
+
+function addPrompt(cmd) {
+  addOut(`<span class="tp">[rahul@myserver ~]$</span> <span class="tc">${cmd}</span>`);
+}
+
+function updateTree() {
+  document.getElementById('fs-tree').textContent = buildTree();
+}
+
+function setLab(cmd) {
+  document.getElementById('lab-in').value = cmd;
+  document.getElementById('lab-in').focus();
+}
+
+function runLab() {
+  const inp = document.getElementById('lab-in');
+  const raw = inp.value.trim();
+  if(!raw) return;
+  inp.value = '';
+
+  if(raw === 'reset') {
+    fs = {
+      'hello.txt': {type:'file', content:'Namaste! Yeh meri pehli Linux file hai.\nLinux seekhna bahut maza aata hai!\nCentOS ek bahut powerful OS hai.'},
+      'Documents/': {type:'dir'},
+      'Documents/notes.txt': {type:'file', content:'Linux Notes:\n1. ls = list\n2. mkdir = folder banao\n3. cp = copy\n4. mv = move/rename\n5. rm = delete'},
+      'Downloads/': {type:'dir'},
+      'Pictures/': {type:'dir'},
+    };
+    document.getElementById('lab-out').innerHTML = '<div><span class="tok">Lab reset! Sab wapas shuruaat mein.</span></div><br>';
+    updateTree();
+    return;
+  }
+
+  addPrompt(raw.replace(/</g,'&lt;'));
+  const parts = raw.split(/\s+/);
+  const cmd = parts[0];
+  const args = parts.slice(1);
+  const flags = args.filter(a=>a.startsWith('-')).map(a=>a.replace(/-/g,''));
+  const positional = args.filter(a=>!a.startsWith('-'));
+
+  if(cmd === 'ls') {
+    const target = positional[0] || '';
+    const showHidden = flags.some(f=>f.includes('a'));
+    const longFmt = flags.some(f=>f.includes('l'));
+    const humanSize = flags.some(f=>f.includes('h'));
+    let entries;
+    if(target) {
+      const dirKey = target.endsWith('/') ? target : target+'/';
+      if(fs[dirKey]) {
+        entries = Object.keys(fs).filter(k => k.startsWith(dirKey) && k !== dirKey).map(k => k.replace(dirKey,'').split('/')[0] || k.replace(dirKey,'')).filter((v,i,a)=>a.indexOf(v)===i && v);
+      } else if(fs[target]) {
+        entries = [target];
+      } else { addOut(`<span class="terr">ls: cannot access '${target}': No such file or directory</span>`); addOut('<br>'); return; }
+    } else {
+      entries = Object.keys(fs).filter(k => {
+        const parts2 = k.replace(/\/$/,'').split('/');
+        return parts2.length === 1;
+      });
+    }
+    if(showHidden) { entries = ['.','..', ...entries]; }
+    if(longFmt) {
+      if(showHidden) addOut(`<span class="to">total ${entries.length * 2}</span>`);
+      entries.forEach(e => {
+        if(e==='.'||e==='..'){ addOut(`<span class="to">drwxr-xr-x 2 rahul rahul  4096 Apr 29 10:00 ${e}</span>`); return; }
+        const key = Object.keys(fs).find(k=>k===e||k===e+'/'||k.endsWith('/'+e)||k.endsWith('/'+e+'/'));
+        const isDir = key && fs[key].type === 'dir';
+        const perm = isDir ? 'drwxr-xr-x' : '-rw-r--r--';
+        const size = humanSize ? (isDir ? '4.0K' : '1.2K') : (isDir ? '4096' : '1234');
+        const color = isDir ? 'tinfo' : 'to';
+        addOut(`<span class="${color}">${perm} 1 rahul rahul ${size} Apr 29 10:00 ${e}</span>`);
+      });
+    } else {
+      const line = entries.map(e => {
+        const key = Object.keys(fs).find(k=>k===e||k===e+'/');
+        const isDir = key && fs[key].type === 'dir';
+        return isDir ? `<span class="tinfo">${e}</span>` : `<span class="to">${e}</span>`;
+      }).join('  ');
+      if(entries.length === 0) addOut(`<span class="to">(empty)</span>`);
+      else addOut(line);
+    }
+  }
+  else if(cmd === 'pwd') { addOut(`<span class="tok">/home/rahul</span>`); }
+  else if(cmd === 'mkdir') {
+    const recursive = flags.some(f=>f.includes('p'));
+    positional.forEach(dir => {
+      const key = dir.endsWith('/') ? dir : dir+'/';
+      if(fs[key]) { addOut(`<span class="terr">mkdir: cannot create directory '${dir}': File exists</span>`); return; }
+      if(!recursive && dir.includes('/')) {
+        const parent = dir.split('/').slice(0,-1).join('/')+'/';
+        if(!fs[parent]) { addOut(`<span class="terr">mkdir: cannot create directory '${dir}': No such file or directory. Use -p flag!</span>`); return; }
+      }
+      if(recursive) {
+        const parts2 = dir.replace(/\/$/,'').split('/');
+        let built = '';
+        parts2.forEach(p => { built += p+'/'; if(!fs[built]) fs[built]={type:'dir'}; });
+      } else { fs[key]={type:'dir'}; }
+      addOut(`<span class="tok">Directory '${dir}' bana diya!</span>`);
+    });
+    updateTree();
+  }
+  else if(cmd === 'cp') {
+    const recursive = flags.some(f=>f.includes('r'));
+    const interactive = flags.some(f=>f.includes('i'));
+    if(positional.length < 2) { addOut(`<span class="terr">cp: missing destination</span>`); addOut('<br>'); return; }
+    const src = positional[0], dest = positional[1];
+    const srcKey = Object.keys(fs).find(k=>k===src||k===src+'/');
+    if(!srcKey) { addOut(`<span class="terr">cp: '${src}': No such file or directory</span>`); addOut('<br>'); return; }
+    if(fs[srcKey].type === 'dir' && !recursive) { addOut(`<span class="terr">cp: '${src}' is a directory. Use -r flag!</span>`); addOut('<br>'); return; }
+    const destKey = dest.endsWith('/') ? dest : dest+'/';
+    if(fs[srcKey].type === 'dir') {
+      const newDir = destKey;
+      fs[newDir] = {type:'dir'};
+      Object.keys(fs).filter(k=>k.startsWith(src+'/')).forEach(k=>{
+        fs[newDir + k.replace(src+'/','')] = {...fs[k]};
+      });
+      addOut(`<span class="tok">Folder '${src}' copy ho gaya '${dest}' ke naam se!</span>`);
+    } else {
+      const newKey = fs[destKey] ? destKey + src.split('/').pop() : dest;
+      fs[newKey] = {...fs[srcKey]};
+      addOut(`<span class="tok">File '${src}' copy ho gayi '${dest}' ke naam se!</span>`);
+    }
+    updateTree();
+  }
+  else if(cmd === 'mv') {
+    if(positional.length < 2) { addOut(`<span class="terr">mv: missing destination</span>`); addOut('<br>'); return; }
+    const src = positional[0], dest = positional[1];
+    const srcKey = Object.keys(fs).find(k=>k===src||k===src+'/');
+    if(!srcKey) { addOut(`<span class="terr">mv: '${src}': No such file or directory</span>`); addOut('<br>'); return; }
+    const destDirKey = dest.endsWith('/') ? dest : dest+'/';
+    let newKey;
+    if(fs[destDirKey]) { newKey = destDirKey + src.split('/').filter(Boolean).pop() + (fs[srcKey].type==='dir'?'/':''); }
+    else { newKey = dest + (fs[srcKey].type==='dir'?'/':''); }
+    fs[newKey] = {...fs[srcKey]};
+    if(fs[srcKey].type === 'dir') {
+      Object.keys(fs).filter(k=>k.startsWith(srcKey) && k!==srcKey).forEach(k=>{
+        fs[newKey + k.replace(srcKey,'')] = {...fs[k]};
+        delete fs[k];
+      });
+    }
+    delete fs[srcKey];
+    addOut(`<span class="tok">'${src}' → '${newKey.replace(/\/$/,'')}' ho gaya!</span>`);
+    updateTree();
+  }
+  else if(cmd === 'rm') {
+    const recursive = flags.some(f=>f.includes('r'));
+    const force = flags.some(f=>f.includes('f'));
+    positional.forEach(target => {
+      const key = Object.keys(fs).find(k=>k===target||k===target+'/');
+      if(!key) { if(!force) addOut(`<span class="terr">rm: '${target}': No such file or directory</span>`); return; }
+      if(fs[key].type==='dir' && !recursive) { addOut(`<span class="terr">rm: '${target}' is a directory. Use -r flag!</span>`); return; }
+      if(fs[key].type==='dir') {
+        Object.keys(fs).filter(k=>k.startsWith(key)).forEach(k=>delete fs[k]);
+        addOut(`<span class="twarn">Folder '${target}' aur uske andar sab kuch DELETE ho gaya!</span>`);
+      } else {
+        delete fs[key];
+        addOut(`<span class="twarn">File '${target}' delete ho gayi! (No undo!)</span>`);
+      }
+    });
+    updateTree();
+  }
+  else if(cmd === 'cat') {
+    if(!positional[0]) { addOut(`<span class="terr">cat: missing file argument</span>`); addOut('<br>'); return; }
+    const key = Object.keys(fs).find(k=>k===positional[0]);
+    if(!key) { addOut(`<span class="terr">cat: '${positional[0]}': No such file or directory</span>`); addOut('<br>'); return; }
+    if(fs[key].type==='dir') { addOut(`<span class="terr">cat: '${positional[0]}': Is a directory</span>`); addOut('<br>'); return; }
+    fs[key].content.split('\n').forEach(line=>addOut(`<span class="to">${line}</span>`));
+  }
+  else if(cmd === 'head') {
+    const file = positional.find(p=>!p.startsWith('-')) || positional[0];
+    const n = flags.join('').match(/\d+/) ? parseInt(flags.join('').match(/\d+/)[0]) : 10;
+    const key = Object.keys(fs).find(k=>k===file);
+    if(!key||!file) { addOut(`<span class="terr">head: '${file}': No such file</span>`); addOut('<br>'); return; }
+    fs[key].content.split('\n').slice(0,n).forEach(line=>addOut(`<span class="to">${line}</span>`));
+  }
+  else if(cmd === 'wc') {
+    const file = positional[0];
+    const key = Object.keys(fs).find(k=>k===file);
+    if(!key||!file) { addOut(`<span class="terr">wc: '${file}': No such file</span>`); addOut('<br>'); return; }
+    const lines = fs[key].content.split('\n').length;
+    addOut(`<span class="tok">${lines} ${file}</span>`);
+  }
+  else if(cmd === 'touch') {
+    positional.forEach(f=>{ fs[f]={type:'file',content:''}; addOut(`<span class="tok">File '${f}' create ho gayi!</span>`); });
+    updateTree();
+  }
+  else if(cmd === 'clear') { document.getElementById('lab-out').innerHTML = ''; return; }
+  else { addOut(`<span class="terr">bash: ${raw.replace(/</g,'&lt;')}: command not found (Lab limited commands support karta hai)</span>`); }
+
+  addOut('<br>');
+}
+
+function ans(btn, correct) {
+  document.querySelectorAll('.quiz-opt').forEach(o=>{
+    o.disabled=true;
+    if(o.textContent.includes('-p')) o.classList.add('correct');
+  });
+  if(!correct) btn.classList.add('wrong');
+  const res = document.getElementById('qres');
+  res.style.display='block';
+  if(correct){
+    res.style.background='#EAF3DE'; res.style.color='#27500A';
+    res.innerHTML='<strong>Bilkul sahi!</strong> <code style="background:#C0DD97;padding:1px 5px;border-radius:4px">mkdir -p projects/2025/april</code> — yahan <code style="background:#C0DD97;padding:1px 5px;border-radius:4px">-p</code> flag ka matlab hai "parent folders bhi banao agar exist nahi karte". Bina -p ke, agar projects folder nahi hai toh error aayega!';
+  } else {
+    res.style.background='#FCEBEB'; res.style.color='#791F1F';
+    res.innerHTML='<strong>Galat!</strong> Sahi answer <strong>B) mkdir -p projects/2025/april</strong> hai. <code style="background:#F7C1C1;padding:1px 5px;border-radius:4px">-p</code> = parent directories automatically bana do. Option A bina -p ke fail hoga agar projects folder exist nahi karta. Option D alag-alag names se teen alag folders banega!';
+  }
+}
+</script>

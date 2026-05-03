@@ -1,0 +1,605 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.wrap{padding:1rem 0}
+.lbl{font-size:11px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-bottom:10px}
+.ctitle{font-size:15px;font-weight:500;color:var(--color-text-primary);margin-bottom:5px}
+.cbody{font-size:13px;color:var(--color-text-secondary);line-height:1.65}
+.eg{background:#EEEDFE;border-radius:8px;padding:10px 12px;font-size:13px;color:#3C3489;line-height:1.6;margin-top:8px}
+.eg-lbl{font-size:11px;font-weight:500;color:#534AB7;margin-bottom:3px}
+.tip{background:#E1F5EE;border-radius:8px;padding:10px 12px;font-size:13px;color:#085041;line-height:1.6;margin-top:8px}
+.tip-lbl{font-size:11px;font-weight:500;color:#0F6E56;margin-bottom:3px}
+.warn{background:#FAECE7;border-radius:8px;padding:10px 12px;font-size:13px;color:#712B13;line-height:1.6;margin-top:8px}
+.warn-lbl{font-size:11px;font-weight:500;color:#993C1D;margin-bottom:3px}
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;margin:2px;font-weight:500}
+.p-ip{background:#E6F1FB;color:#0C447C}
+.p-ok{background:#EAF3DE;color:#27500A}
+.p-warn{background:#FAEEDA;color:#633806}
+.p-err{background:#FAECE7;color:#712B13}
+.p-info{background:#EEEDFE;color:#3C3489}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;margin-bottom:10px}
+.codeblock{font-family:var(--font-mono);font-size:12px;background:#1a1a1a;color:#d4d4d4;border-radius:8px;padding:12px 14px;line-height:1.85;white-space:pre;overflow-x:auto;margin-top:8px}
+.g{color:#5dcaa5}.y{color:#f5c06e}.r{color:#f07878}.b{color:#7fb3f5}.dim{color:#555}
+
+.net-diagram{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:16px;margin-bottom:10px}
+.net-row{display:flex;align-items:center;gap:0;flex-wrap:wrap;justify-content:center;margin-bottom:8px}
+.net-box{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:8px 12px;text-align:center;min-width:100px}
+.net-box-title{font-size:12px;font-weight:500;color:var(--color-text-primary)}
+.net-box-sub{font-size:10px;color:var(--color-text-secondary);font-family:var(--font-mono);margin-top:2px}
+.net-arrow{color:var(--color-text-tertiary);font-size:16px;padding:0 6px;flex-shrink:0}
+.net-line{height:2px;flex:1;min-width:20px;max-width:40px;background:var(--color-border-secondary)}
+.ping-bar{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.ping-bar:last-child{border-bottom:none}
+.ping-host{font-family:var(--font-mono);font-size:12px;color:var(--color-text-primary);min-width:170px}
+.ping-result{font-size:12px;font-weight:500;min-width:80px}
+.ping-bar-fill{height:6px;border-radius:3px;transition:width .4s}
+.ping-ms{font-family:var(--font-mono);font-size:11px;color:var(--color-text-secondary);min-width:55px;text-align:right}
+
+.ip-explain{display:flex;gap:0;font-family:var(--font-mono);font-size:20px;font-weight:500;margin:10px 0;flex-wrap:wrap;align-items:flex-start}
+.ip-seg{display:flex;flex-direction:column;align-items:center;cursor:pointer}
+.ip-char{padding:6px 4px;border-radius:4px;transition:background .12s;min-width:12px;text-align:center}
+.ip-seg:hover .ip-char{background:var(--color-background-secondary)}
+.ip-seg.sel .ip-char{background:#EEEDFE;color:#3C3489}
+.ip-dot{color:var(--color-text-tertiary);padding:6px 1px}
+.ip-under{font-size:10px;color:var(--color-text-tertiary);text-align:center;margin-top:1px}
+.ip-tooltip{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px;font-size:13px;color:var(--color-text-secondary);line-height:1.6;margin-top:4px;font-family:var(--font-sans);min-height:44px}
+
+.term{background:#1a1a1a;border-radius:10px;overflow:hidden;margin-bottom:8px;font-family:var(--font-mono)}
+.tbar{background:#2d2d2d;padding:7px 14px;display:flex;align-items:center;gap:6px}
+.tdot{width:11px;height:11px;border-radius:50%}
+.ttitle{font-size:12px;color:#777;flex:1;text-align:center}
+.tout{padding:10px 14px;font-size:12px;line-height:1.85;color:#ccc;min-height:90px}
+.tinp{display:flex;align-items:center;border-top:0.5px solid #333;padding:6px 14px;background:#1e1e1e}
+.tprompt{color:#5dcaa5;font-family:var(--font-mono);font-size:12px;white-space:nowrap}
+.tinput{background:transparent;border:none;outline:none;color:#fff;font-family:var(--font-mono);font-size:12px;flex:1;padding:0 6px}
+.trun{background:#2d5a3d;color:#5dcaa5;border:none;padding:4px 10px;border-radius:5px;font-size:11px;cursor:pointer}
+.trun:hover{background:#3a7050}
+.qcrow{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px}
+.qc{padding:3px 9px;border-radius:12px;font-size:11px;cursor:pointer;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);color:var(--color-text-secondary);font-family:var(--font-mono)}
+.qc:hover{background:var(--color-background-primary)}
+
+.quiz-opt{width:100%;text-align:left;margin-bottom:6px;padding:8px 14px;font-size:13px;cursor:pointer;border-radius:8px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary);font-family:var(--font-sans)}
+.quiz-opt:hover:not(:disabled){background:var(--color-background-primary);border-color:var(--color-border-secondary)}
+.quiz-opt.correct{background:#EAF3DE;border-color:#3B6D11;color:#27500A}
+.quiz-opt.wrong{background:#FCEBEB;border-color:#A32D2D;color:#791F1F}
+.next-btn{width:100%;padding:10px;font-size:14px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:transparent;color:var(--color-text-primary);cursor:pointer;margin-top:6px}
+.next-btn:hover{background:var(--color-background-secondary)}
+</style>
+
+<div class="wrap">
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">Topic 10 — Linux Networking Basics</div>
+  <div class="card">
+    <div class="ctitle">Network kya hai aur Linux mein kyun zaroori hai?</div>
+    <div class="cbody">Server ko internet se connect karna, IP address check karna, doosre servers se baat karna — yeh sab networking skills hain. Ek server jo network se disconnect hai woh kisi kaam ka nahi! Linux sysadmin ka 50% kaam networking troubleshoot karna hota hai.</div>
+    <div class="eg">
+      <div class="eg-lbl">Real-Life Analogy — Ghar ka address system</div>
+      IP Address = Aapka ghar ka address (192.168.1.100 = Sector 4, Block B, House 100).<br>
+      Gateway = Main gate / colony ka darwaaza — bahar jaane ke liye yahan se guzarna padta hai.<br>
+      DNS = Phone directory — naam likho (google.com), address milega (142.250.x.x).<br>
+      Port = Ghar ke alag-alag rooms — 80 = drawing room (HTTP), 443 = secure room (HTTPS), 22 = private room (SSH).
+    </div>
+  </div>
+</div>
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">Network ka safar — Packet kaise jaata hai</div>
+  <div class="net-diagram">
+    <div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:10px;text-align:center">Jab aap google.com kholte ho — yeh hota hai:</div>
+    <div class="net-row">
+      <div class="net-box" style="border-color:#534AB7">
+        <div class="net-box-title" style="color:#3C3489">Aapka server</div>
+        <div class="net-box-sub">192.168.1.100</div>
+      </div>
+      <div class="net-line"></div>
+      <div class="net-arrow">&#8594;</div>
+      <div class="net-line"></div>
+      <div class="net-box">
+        <div class="net-box-title">Gateway/Router</div>
+        <div class="net-box-sub">192.168.1.1</div>
+      </div>
+      <div class="net-line"></div>
+      <div class="net-arrow">&#8594;</div>
+      <div class="net-line"></div>
+      <div class="net-box">
+        <div class="net-box-title">DNS Server</div>
+        <div class="net-box-sub">8.8.8.8 (Google)</div>
+      </div>
+      <div class="net-line"></div>
+      <div class="net-arrow">&#8594;</div>
+      <div class="net-line"></div>
+      <div class="net-box" style="border-color:#0F6E56">
+        <div class="net-box-title" style="color:#085041">google.com</div>
+        <div class="net-box-sub">142.250.67.78</div>
+      </div>
+    </div>
+    <div style="font-size:11px;color:var(--color-text-tertiary);text-align:center;margin-top:6px">Request bahar jaata hai gateway se → DNS naam ko IP mein badalta hai → Google ka server respond karta hai</div>
+  </div>
+</div>
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">IP Address ko samjho — Click karo har part pe</div>
+  <div class="card">
+    <div class="ctitle">IP address ke 4 parts hote hain — dots se alag</div>
+    <div class="cbody" style="margin-bottom:8px">Har part 0 se 255 ke beech hota hai. Neeche kisi bhi part pe click karo — samjho kya matlab hai:</div>
+    <div class="ip-explain" id="ip-row"></div>
+    <div class="ip-tooltip" id="ip-tip">Upar kisi bhi number pe click karo — uska matlab yahan dikhega!</div>
+    <div style="margin-top:14px">
+      <div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:6px">Common IP ranges:</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px">
+        <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:8px 10px">
+          <div style="font-family:var(--font-mono);font-size:12px;font-weight:500;color:var(--color-text-primary)">192.168.x.x</div>
+          <div style="font-size:11px;color:var(--color-text-secondary)">Private (ghar/office LAN)</div>
+        </div>
+        <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:8px 10px">
+          <div style="font-family:var(--font-mono);font-size:12px;font-weight:500;color:var(--color-text-primary)">10.x.x.x</div>
+          <div style="font-size:11px;color:var(--color-text-secondary)">Private (corporate/cloud)</div>
+        </div>
+        <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:8px 10px">
+          <div style="font-family:var(--font-mono);font-size:12px;font-weight:500;color:var(--color-text-primary)">127.0.0.1</div>
+          <div style="font-size:11px;color:var(--color-text-secondary)">Localhost (aapka khud ka server)</div>
+        </div>
+        <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:8px 10px">
+          <div style="font-family:var(--font-mono);font-size:12px;font-weight:500;color:var(--color-text-primary)">x.x.x.x (public)</div>
+          <div style="font-size:11px;color:var(--color-text-secondary)">Internet pe accessible IP</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">ping — Network connectivity check karo</div>
+  <div class="card">
+    <div class="ctitle">ping — "Kya tu sun raha hai?" — Server se sawaal karo</div>
+    <div class="cbody" style="margin-bottom:10px">ping ek server ko chota sa message bhejta hai aur dekhta hai ki jawab aaya ya nahi. Jaise kisi ko call karo aur dekhna ki phone uthata hai ya nahi. Response time milliseconds (ms) mein hota hai — kam ms = fast network.</div>
+    <div style="margin-bottom:10px">
+      <div style="font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px">Live ping results — Click to ping:</div>
+      <div id="ping-results"></div>
+    </div>
+    <div class="codeblock"><span class="g">$ ping google.com</span>               <span class="dim"># ping karo (Ctrl+C se band karo)</span>
+<span class="y">PING google.com (142.250.67.78)</span>
+<span class="y">64 bytes from 142.250.67.78: icmp_seq=1 ttl=117 time=12.3 ms</span>
+<span class="y">64 bytes from 142.250.67.78: icmp_seq=2 ttl=117 time=11.8 ms</span>
+
+<span class="g">$ ping -c 4 google.com</span>          <span class="dim"># Sirf 4 packets bhejo</span>
+<span class="g">$ ping -c 4 192.168.1.1</span>         <span class="dim"># Gateway check karo</span>
+<span class="g">$ ping 127.0.0.1</span>                <span class="dim"># Apna server khud check karo (loopback)</span>
+
+<span class="dim"># Network down hai toh:</span>
+<span class="r">Request timeout for icmp_seq 1</span>  <span class="dim"># No response — server unreachable</span></div>
+    <div class="tip" style="margin-top:8px"><div class="tip-lbl">Network troubleshoot karne ka order:</div>
+      1. <code style="background:#E1F5EE;padding:1px 5px;border-radius:3px;font-size:11px">ping 127.0.0.1</code> — Apna network card theek hai?<br>
+      2. <code style="background:#E1F5EE;padding:1px 5px;border-radius:3px;font-size:11px">ping 192.168.1.1</code> — Gateway reach ho raha hai?<br>
+      3. <code style="background:#E1F5EE;padding:1px 5px;border-radius:3px;font-size:11px">ping 8.8.8.8</code> — Internet reach ho raha hai?<br>
+      4. <code style="background:#E1F5EE;padding:1px 5px;border-radius:3px;font-size:11px">ping google.com</code> — DNS kaam kar raha hai?
+    </div>
+  </div>
+</div>
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">ip addr aur ifconfig — Network interface dekho</div>
+  <div class="card">
+    <div class="ctitle">ip addr — "Mera IP address kya hai?"</div>
+    <div class="cbody" style="margin-bottom:8px">Server pe kaun se network interfaces hain aur unke IP addresses kya hain — yeh dekhne ke liye ip addr use karo. CentOS 7+ mein <code style="background:var(--color-background-secondary);padding:1px 5px;border-radius:3px;font-size:11px">ip</code> command modern hai, <code style="background:var(--color-background-secondary);padding:1px 5px;border-radius:3px;font-size:11px">ifconfig</code> purana (deprecated).</div>
+    <div class="codeblock"><span class="g">$ ip addr</span>                         <span class="dim"># Ya: ip a</span>
+<span class="b">1: lo:</span> &lt;LOOPBACK,UP&gt; mtu 65536
+    link/loopback 00:00:00:00:00:00
+    inet <span class="y">127.0.0.1/8</span> scope host lo     <span class="dim"># Loopback — apna khud ka address</span>
+
+<span class="b">2: eth0:</span> &lt;BROADCAST,MULTICAST,UP&gt; mtu 1500
+    link/ether <span class="y">00:11:22:33:44:55</span> brd ff:ff:ff:ff:ff:ff  <span class="dim"># MAC address</span>
+    inet <span class="y">192.168.1.100/24</span> brd 192.168.1.255  <span class="dim"># IP address / subnet</span>
+
+<span class="g">$ ip addr show eth0</span>              <span class="dim"># Sirf eth0 interface</span>
+<span class="g">$ ip route</span>                       <span class="dim"># Routing table dekho</span>
+<span class="y">default via 192.168.1.1 dev eth0</span>  <span class="dim"># Default gateway</span>
+<span class="g">$ ip route show</span>
+<span class="g">$ hostname -I</span>                    <span class="dim"># Quick — sirf IP address print karo</span>
+<span class="y">192.168.1.100</span>
+
+<span class="dim"># Purana tarika (still works)</span>
+<span class="g">$ ifconfig</span>                       <span class="dim"># Sab interfaces</span>
+<span class="g">$ ifconfig eth0</span>                  <span class="dim"># Specific interface</span></div>
+  </div>
+</div>
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">DNS aur hostname commands</div>
+  <div class="card">
+    <div class="ctitle">DNS — Naam ko IP mein badlo</div>
+    <div class="cbody" style="margin-bottom:8px">DNS (Domain Name System) ek phone directory ki tarah hai. google.com bolne pe woh bata deta hai ki kaunsa IP address hai. <code style="background:var(--color-background-secondary);padding:1px 5px;border-radius:3px;font-size:11px">nslookup</code> aur <code style="background:var(--color-background-secondary);padding:1px 5px;border-radius:3px;font-size:11px">dig</code> se DNS queries karo.</div>
+    <div class="codeblock"><span class="g">$ nslookup google.com</span>
+<span class="y">Server:   8.8.8.8</span>              <span class="dim"># DNS server jo use ho raha hai</span>
+<span class="y">Name:     google.com</span>
+<span class="y">Address:  142.250.67.78</span>        <span class="dim"># IP address mila!</span>
+
+<span class="g">$ dig google.com</span>                <span class="dim"># Detailed DNS info (install: yum install bind-utils)</span>
+<span class="g">$ dig google.com +short</span>        <span class="dim"># Sirf IP</span>
+<span class="y">142.250.67.78</span>
+
+<span class="dim"># DNS server change karo</span>
+<span class="g">$ cat /etc/resolv.conf</span>         <span class="dim"># Current DNS servers</span>
+<span class="y">nameserver 8.8.8.8             # Google DNS</span>
+<span class="y">nameserver 8.8.4.4             # Google DNS backup</span>
+
+<span class="dim"># /etc/hosts — Manual DNS override</span>
+<span class="g">$ cat /etc/hosts</span>
+<span class="y">127.0.0.1   localhost</span>
+<span class="y">192.168.1.50 myapp.local</span>       <span class="dim"># Custom — myapp.local ko 192.168.1.50 pe point karo</span>
+
+<span class="g">$ hostname</span>                      <span class="dim"># Server ka naam</span>
+<span class="y">myserver.example.com</span>
+<span class="g">$ hostnamectl set-hostname newname</span>  <span class="dim"># Naam badlo</span></div>
+  </div>
+</div>
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">curl aur wget — Internet se data lao</div>
+  <div class="card">
+    <div class="ctitle">curl — URL se data fetch karo / API calls karo</div>
+    <div class="cbody" style="margin-bottom:8px">curl ek bahut powerful tool hai — web pages download karo, REST APIs call karo, files download karo. Sysadmin ka daily tool hai.</div>
+    <div class="codeblock"><span class="dim"># Basic usage</span>
+<span class="g">$ curl https://google.com</span>       <span class="dim"># HTML content print karo</span>
+<span class="g">$ curl -I https://google.com</span>    <span class="dim"># Sirf HTTP headers dekho</span>
+<span class="y">HTTP/2 200</span>
+<span class="y">content-type: text/html</span>
+
+<span class="g">$ curl -o myfile.html https://example.com</span>  <span class="dim"># File mein save karo</span>
+<span class="g">$ curl -L https://bit.ly/short</span>  <span class="dim"># -L = redirects follow karo</span>
+
+<span class="dim"># API calls (bahut common sysadmin task!)</span>
+<span class="g">$ curl https://api.ipify.org</span>    <span class="dim"># Apna public IP jaano</span>
+<span class="g">$ curl -X POST https://api.example.com/data \</span>
+     <span class="g">-H "Content-Type: application/json" \</span>
+     <span class="g">-d '{"key": "value"}'</span>
+
+<span class="dim"># wget — Simple file download</span>
+<span class="g">$ wget https://example.com/file.tar.gz</span>       <span class="dim"># Download karo</span>
+<span class="g">$ wget -c https://example.com/bigfile.iso</span>     <span class="dim"># Resume karo agar ruk gaya</span>
+<span class="g">$ wget -q https://example.com/file.sh</span>         <span class="dim"># Quiet mode</span>
+
+<span class="dim"># Network ports check karo</span>
+<span class="g">$ ss -tlnp</span>                      <span class="dim"># Kaunse ports sun rahe hain?</span>
+<span class="g">$ netstat -tlnp</span>                 <span class="dim"># Purana tarika (yum install net-tools)</span>
+<span class="y">Proto  Local Address    State   PID/Program</span>
+<span class="y">tcp    0.0.0.0:80      LISTEN  2341/nginx</span>
+<span class="y">tcp    0.0.0.0:22      LISTEN   892/sshd</span>
+<span class="y">tcp    0.0.0.0:3306    LISTEN  3102/mysqld</span>
+
+<span class="dim"># traceroute — Packets ka safar dekho</span>
+<span class="g">$ traceroute google.com</span>         <span class="dim"># Kaun se hops se guzra</span>
+<span class="g">$ mtr google.com</span>                <span class="dim"># Live traceroute (install: yum install mtr)</span></div>
+  </div>
+</div>
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">Ports — Server ke rooms</div>
+  <div class="card">
+    <div class="ctitle">Common ports yaad karo — Bahut kaam aate hain!</div>
+    <div class="cbody" style="margin-bottom:10px">Port = Server ke andar ek specific service ka darwaaza. Ek server pe ek saath bahut saari services chal sakti hain — har ek alag port pe listen karti hai.</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px">
+      <div style="background:#E6F1FB;border-radius:var(--border-radius-md);padding:8px 10px">
+        <div style="font-family:var(--font-mono);font-size:14px;font-weight:500;color:#0C447C">Port 22</div>
+        <div style="font-size:12px;color:#185FA5">SSH — Remote login</div>
+      </div>
+      <div style="background:#EAF3DE;border-radius:var(--border-radius-md);padding:8px 10px">
+        <div style="font-family:var(--font-mono);font-size:14px;font-weight:500;color:#27500A">Port 80</div>
+        <div style="font-size:12px;color:#3B6D11">HTTP — Web server</div>
+      </div>
+      <div style="background:#EAF3DE;border-radius:var(--border-radius-md);padding:8px 10px">
+        <div style="font-family:var(--font-mono);font-size:14px;font-weight:500;color:#27500A">Port 443</div>
+        <div style="font-size:12px;color:#3B6D11">HTTPS — Secure web</div>
+      </div>
+      <div style="background:#FAEEDA;border-radius:var(--border-radius-md);padding:8px 10px">
+        <div style="font-family:var(--font-mono);font-size:14px;font-weight:500;color:#633806">Port 3306</div>
+        <div style="font-size:12px;color:#854F0B">MySQL database</div>
+      </div>
+      <div style="background:#FAEEDA;border-radius:var(--border-radius-md);padding:8px 10px">
+        <div style="font-family:var(--font-mono);font-size:14px;font-weight:500;color:#633806">Port 5432</div>
+        <div style="font-size:12px;color:#854F0B">PostgreSQL database</div>
+      </div>
+      <div style="background:#EEEDFE;border-radius:var(--border-radius-md);padding:8px 10px">
+        <div style="font-family:var(--font-mono);font-size:14px;font-weight:500;color:#3C3489">Port 25</div>
+        <div style="font-size:12px;color:#534AB7">SMTP — Email send</div>
+      </div>
+      <div style="background:#EEEDFE;border-radius:var(--border-radius-md);padding:8px 10px">
+        <div style="font-family:var(--font-mono);font-size:14px;font-weight:500;color:#3C3489">Port 53</div>
+        <div style="font-size:12px;color:#534AB7">DNS</div>
+      </div>
+      <div style="background:#FAECE7;border-radius:var(--border-radius-md);padding:8px 10px">
+        <div style="font-family:var(--font-mono);font-size:14px;font-weight:500;color:#712B13">Port 6379</div>
+        <div style="font-size:12px;color:#993C1D">Redis cache</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">Networking Lab — Practice karo!</div>
+  <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:12px">
+    <div class="qcrow">
+      <button class="qc" onclick="setCmd('ip addr')">ip addr</button>
+      <button class="qc" onclick="setCmd('ip addr show eth0')">ip addr eth0</button>
+      <button class="qc" onclick="setCmd('ip route')">ip route</button>
+      <button class="qc" onclick="setCmd('hostname -I')">hostname -I</button>
+      <button class="qc" onclick="setCmd('ping -c 4 8.8.8.8')">ping 8.8.8.8</button>
+      <button class="qc" onclick="setCmd('ping -c 4 192.168.1.1')">ping gateway</button>
+      <button class="qc" onclick="setCmd('ping -c 3 google.com')">ping google.com</button>
+      <button class="qc" onclick="setCmd('nslookup google.com')">nslookup</button>
+      <button class="qc" onclick="setCmd('cat /etc/resolv.conf')">resolv.conf</button>
+      <button class="qc" onclick="setCmd('cat /etc/hosts')">hosts file</button>
+      <button class="qc" onclick="setCmd('ss -tlnp')">ss -tlnp</button>
+      <button class="qc" onclick="setCmd('curl -I https://google.com')">curl -I</button>
+      <button class="qc" onclick="setCmd('curl https://api.ipify.org')">my public IP</button>
+      <button class="qc" onclick="setCmd('wget -q https://example.com -O /tmp/test.html')">wget</button>
+      <button class="qc" onclick="setCmd('traceroute google.com')">traceroute</button>
+      <button class="qc" onclick="setCmd('netstat -tlnp')">netstat</button>
+      <button class="qc" onclick="setCmd('reset')">reset</button>
+    </div>
+    <div class="term">
+      <div class="tbar">
+        <div class="tdot" style="background:#ff5f57"></div>
+        <div class="tdot" style="background:#febc2e"></div>
+        <div class="tdot" style="background:#28c840"></div>
+        <span class="ttitle">Networking Lab — CentOS</span>
+      </div>
+      <div class="tout" id="lab-out">
+        <div><span style="color:#7fb3f5">Networking Lab mein swagat!</span></div>
+        <div><span style="color:#555">Quick buttons ya apna command type karke practice karo.</span></div>
+        <br>
+      </div>
+      <div class="tinp">
+        <span class="tprompt">[rahul@myserver ~]$&nbsp;</span>
+        <input class="tinput" id="lab-in" placeholder="network command likho..." onkeydown="if(event.key==='Enter')runLab()"/>
+        <button class="trun" onclick="runLab()">Run ↵</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">Quiz — Test karo!</div>
+  <div class="card" id="qbox">
+    <div class="ctitle">Aapka server internet se connect nahi ho raha. Troubleshoot karne ke liye sabse pehle kaun sa command chalao?</div>
+    <div style="margin-top:10px" id="qopts">
+      <button class="quiz-opt" onclick="ans(this,false)">A) ping google.com</button>
+      <button class="quiz-opt" onclick="ans(this,false)">B) curl https://google.com</button>
+      <button class="quiz-opt" onclick="ans(this,true)">C) ping 127.0.0.1</button>
+      <button class="quiz-opt" onclick="ans(this,false)">D) nslookup google.com</button>
+    </div>
+    <div id="qres" style="display:none;margin-top:10px;font-size:13px;line-height:1.65;border-radius:8px;padding:10px 12px"></div>
+  </div>
+</div>
+
+<button class="next-btn" onclick="sendPrompt('Mujhe Topic 11: SSH Remote Login detail mein sikhao — Hinglish mein, real examples ke saath, CentOS commands ke saath')">Agla Topic: SSH — Remote Login sikhao ↗</button>
+
+</div>
+
+<script>
+const ipParts = [
+  {chars:'192', lbl:'network', tip:'<strong style="color:var(--color-text-primary)">192</strong> — Pehla octet. Private IP range 192.168.x.x bata raha hai. Yeh number 0-255 ke beech hota hai. 192.168.x.x = ghar/office ka private network (internet pe directly visible nahi).'},
+  {chars:'168', lbl:'network', tip:'<strong style="color:var(--color-text-primary)">168</strong> — Doosra octet. 192.168 milke network class batate hain. Class C private range: 192.168.0.0 se 192.168.255.255 tak — lagbhag 65,000 devices ek network mein!'},
+  {chars:'1',   lbl:'subnet', tip:'<strong style="color:var(--color-text-primary)">1</strong> — Teesra octet. Yeh usually subnet ya network segment batata hai. 192.168.1.x = ek hi subnet ke saare devices (jaise aapke ghar ke sab phones aur laptops).'},
+  {chars:'100', lbl:'host', tip:'<strong style="color:var(--color-text-primary)">100</strong> — Chautha octet = Host address. Yeh is specific device ka number hai us network mein. 100 ka matlab is subnet mein yeh 100th device hai. .1 aksar router hota hai, .255 broadcast.'},
+];
+
+const ipRow = document.getElementById('ip-row');
+const ipTip = document.getElementById('ip-tip');
+
+ipParts.forEach((part, pi) => {
+  part.chars.split('').forEach((ch, ci) => {
+    const seg = document.createElement('div');
+    seg.className = 'ip-seg';
+    seg.innerHTML = `<div class="ip-char" style="color:var(--color-text-primary);font-family:var(--font-mono)">${ch}</div><div class="ip-under">${ci===0?part.lbl:''}</div>`;
+    seg.addEventListener('click', () => {
+      document.querySelectorAll('.ip-seg').forEach(s=>s.classList.remove('sel'));
+      part.chars.split('').forEach((_,i) => {
+        const all = ipRow.querySelectorAll('.ip-seg');
+        let offset = 0;
+        for(let p=0;p<pi;p++) offset += ipParts[p].chars.length + 1;
+        if(all[offset+i]) all[offset+i].classList.add('sel');
+      });
+      ipTip.innerHTML = part.tip;
+    });
+    ipRow.appendChild(seg);
+  });
+  if(pi < ipParts.length-1) {
+    const dot = document.createElement('div');
+    dot.className = 'ip-dot';
+    dot.textContent = '.';
+    ipRow.appendChild(dot);
+  }
+});
+
+const pingHosts = [
+  {host:'127.0.0.1', label:'localhost', ms:0.08, color:'#1D9E75'},
+  {host:'192.168.1.1', label:'gateway', ms:1.2, color:'#1D9E75'},
+  {host:'8.8.8.8', label:'Google DNS', ms:14.3, color:'#185FA5'},
+  {host:'google.com', label:'google.com', ms:18.7, color:'#185FA5'},
+  {host:'unreachable.xyz', label:'unreachable host', ms:null, color:'#A32D2D'},
+];
+
+function renderPing() {
+  const container = document.getElementById('ping-results');
+  container.innerHTML = pingHosts.map(p => `
+    <div class="ping-bar" onclick="animatePing(this,'${p.host}',${p.ms},'${p.color}')" style="cursor:pointer">
+      <div class="ping-host">${p.host}</div>
+      <div class="ping-result" style="color:${p.ms?'#1D9E75':'#A32D2D'}">${p.ms?'Online':'Timeout'}</div>
+      <div style="flex:1;padding:0 8px">
+        <div class="ping-bar-fill" style="width:${p.ms?Math.min(p.ms*4,100):100}%;background:${p.ms?p.color:'#A32D2D'}"></div>
+      </div>
+      <div class="ping-ms">${p.ms?p.ms+' ms':'---'}</div>
+    </div>`).join('');
+}
+
+function animatePing(el, host, ms, color) {
+  const fill = el.querySelector('.ping-bar-fill');
+  const result = el.querySelector('.ping-result');
+  const msEl = el.querySelector('.ping-ms');
+  fill.style.width = '0%';
+  result.textContent = 'Pinging...';
+  result.style.color = '#888';
+  msEl.textContent = '...';
+  setTimeout(() => {
+    if(ms) {
+      const jitter = (Math.random()*4-2).toFixed(1);
+      const newMs = Math.max(0.1, ms + parseFloat(jitter)).toFixed(1);
+      fill.style.width = Math.min(parseFloat(newMs)*4,100)+'%';
+      fill.style.background = color;
+      result.textContent = 'Online';
+      result.style.color = '#1D9E75';
+      msEl.textContent = newMs+' ms';
+    } else {
+      fill.style.width = '100%';
+      fill.style.background = '#A32D2D';
+      result.textContent = 'Timeout';
+      result.style.color = '#A32D2D';
+      msEl.textContent = '---';
+    }
+  }, 800);
+}
+renderPing();
+
+function addLine(html) {
+  const area = document.getElementById('lab-out');
+  const d = document.createElement('div');
+  d.innerHTML = html;
+  area.appendChild(d);
+  area.scrollTop = 99999;
+}
+function setCmd(c){document.getElementById('lab-in').value=c;}
+
+function simPing(target, count) {
+  const known = {'8.8.8.8':14.3,'192.168.1.1':1.2,'127.0.0.1':0.08,'google.com':18.7,'localhost':0.08};
+  const ms = known[target];
+  addLine(`<span style="color:#9e9e9e">PING ${target} 56(84) bytes of data.</span>`);
+  for(let i=1;i<=count;i++) {
+    if(ms) addLine(`<span style="color:#f5c06e">64 bytes from ${target}: icmp_seq=${i} ttl=117 time=${(ms+(Math.random()*4-2)).toFixed(1)} ms</span>`);
+    else addLine(`<span style="color:#f07878">Request timeout for icmp_seq ${i}</span>`);
+  }
+  addLine(`<span style="color:#9e9e9e">--- ${target} ping statistics ---</span>`);
+  addLine(`<span style="color:#9e9e9e">${count} packets transmitted, ${ms?count:0} received, ${ms?'0':'100'}% packet loss</span>`);
+}
+
+function runLab() {
+  const inp = document.getElementById('lab-in');
+  const raw = inp.value.trim(); if(!raw)return; inp.value='';
+  if(raw==='reset'){document.getElementById('lab-out').innerHTML='<div><span style="color:#5dcaa5">Lab reset!</span></div><br>';return;}
+  addLine(`<span style="color:#5dcaa5">[rahul@myserver ~]$</span> <span style="color:#fff">${raw.replace(/</g,'&lt;')}</span>`);
+  const r=raw.trim();
+
+  if(r==='ip addr'||r==='ip a') {
+    addLine(`<span style="color:#9e9e9e">1: lo: &lt;LOOPBACK,UP&gt; mtu 65536</span>`);
+    addLine(`<span style="color:#9e9e9e">    link/loopback 00:00:00:00:00:00</span>`);
+    addLine(`<span style="color:#f5c06e">    inet 127.0.0.1/8 scope host lo</span>`);
+    addLine(`<span style="color:#7fb3f5">2: eth0: &lt;BROADCAST,MULTICAST,UP&gt; mtu 1500</span>`);
+    addLine(`<span style="color:#9e9e9e">    link/ether 00:11:22:33:44:55 brd ff:ff:ff:ff:ff:ff</span>`);
+    addLine(`<span style="color:#f5c06e">    inet 192.168.1.100/24 brd 192.168.1.255 scope global eth0</span>`);
+  }
+  else if(r==='ip addr show eth0'||r==='ip a show eth0') {
+    addLine(`<span style="color:#7fb3f5">2: eth0: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt;</span>`);
+    addLine(`<span style="color:#f5c06e">    inet 192.168.1.100/24 brd 192.168.1.255 scope global eth0</span>`);
+  }
+  else if(r==='ip route'||r==='ip route show'||r==='route') {
+    addLine(`<span style="color:#f5c06e">default via 192.168.1.1 dev eth0</span>`);
+    addLine(`<span style="color:#9e9e9e">192.168.1.0/24 dev eth0 proto kernel scope link src 192.168.1.100</span>`);
+  }
+  else if(r==='hostname -I'||r==='hostname') {
+    addLine(`<span style="color:#5dcaa5">${r.includes('-I')?'192.168.1.100':'myserver.example.com'}</span>`);
+  }
+  else if(r.startsWith('ping')) {
+    const parts=r.split(' ');
+    let count=4, target='8.8.8.8';
+    const ci=parts.indexOf('-c');
+    if(ci>=0){count=parseInt(parts[ci+1])||4;target=parts[ci+2]||parts[parts.length-1];}
+    else target=parts[parts.length-1];
+    simPing(target, Math.min(count,5));
+  }
+  else if(r==='nslookup google.com'||r.startsWith('nslookup')) {
+    const host=r.split(' ')[1]||'google.com';
+    addLine(`<span style="color:#9e9e9e">Server:   8.8.8.8</span>`);
+    addLine(`<span style="color:#9e9e9e">Address:  8.8.8.8#53</span>`);
+    addLine(`<span style="color:#f5c06e">Name:   ${host}</span>`);
+    addLine(`<span style="color:#5dcaa5">Address: 142.250.67.78</span>`);
+  }
+  else if(r==='cat /etc/resolv.conf') {
+    addLine(`<span style="color:#9e9e9e"># Generated by NetworkManager</span>`);
+    addLine(`<span style="color:#f5c06e">nameserver 8.8.8.8</span>`);
+    addLine(`<span style="color:#f5c06e">nameserver 8.8.4.4</span>`);
+    addLine(`<span style="color:#9e9e9e">search example.com</span>`);
+  }
+  else if(r==='cat /etc/hosts') {
+    addLine(`<span style="color:#f5c06e">127.0.0.1   localhost localhost.localdomain</span>`);
+    addLine(`<span style="color:#f5c06e">::1         localhost6</span>`);
+    addLine(`<span style="color:#f5c06e">192.168.1.100 myserver.example.com myserver</span>`);
+    addLine(`<span style="color:#f5c06e">192.168.1.50 myapp.local</span>`);
+  }
+  else if(r==='ss -tlnp'||r==='netstat -tlnp') {
+    addLine(`<span style="color:#7fb3f5">State   Recv-Q Send-Q Local Address    Peer Addr   Process</span>`);
+    addLine(`<span style="color:#5dcaa5">LISTEN  0      128    0.0.0.0:22      0.0.0.0:*   users:sshd</span>`);
+    addLine(`<span style="color:#5dcaa5">LISTEN  0      128    0.0.0.0:80      0.0.0.0:*   users:nginx</span>`);
+    addLine(`<span style="color:#5dcaa5">LISTEN  0      128    0.0.0.0:443     0.0.0.0:*   users:nginx</span>`);
+    addLine(`<span style="color:#5dcaa5">LISTEN  0      80     127.0.0.1:3306  0.0.0.0:*   users:mysqld</span>`);
+  }
+  else if(r.startsWith('curl -I')) {
+    addLine(`<span style="color:#9e9e9e">  % Total    % Received</span>`);
+    addLine(`<span style="color:#5dcaa5">HTTP/2 200</span>`);
+    addLine(`<span style="color:#9e9e9e">content-type: text/html; charset=UTF-8</span>`);
+    addLine(`<span style="color:#9e9e9e">date: Tue, 29 Apr 2025 10:30:00 GMT</span>`);
+    addLine(`<span style="color:#9e9e9e">server: gws</span>`);
+    addLine(`<span style="color:#9e9e9e">x-xss-protection: 0</span>`);
+  }
+  else if(r.includes('api.ipify.org')||r.includes('my public IP')||r.includes('ipify')) {
+    addLine(`<span style="color:#5dcaa5">103.47.182.55</span>`);
+    addLine(`<span style="color:#555">(Simulated public IP — aapka actual bahar ka IP)</span>`);
+  }
+  else if(r.startsWith('curl')) {
+    addLine(`<span style="color:#9e9e9e">&lt;!DOCTYPE html&gt;&lt;html&gt;</span>`);
+    addLine(`<span style="color:#9e9e9e">&lt;head&gt;&lt;title&gt;Example Domain&lt;/title&gt;&lt;/head&gt;</span>`);
+    addLine(`<span style="color:#9e9e9e">&lt;body&gt;&lt;h1&gt;Example Domain&lt;/h1&gt;&lt;/body&gt;</span>`);
+    addLine(`<span style="color:#9e9e9e">&lt;/html&gt;</span>`);
+  }
+  else if(r.startsWith('wget')) {
+    const file=r.includes('-O')?r.split('-O')[1].trim().split(' ')[0]:'index.html';
+    addLine(`<span style="color:#9e9e9e">--2025-04-29 10:30:00--  https://example.com/</span>`);
+    addLine(`<span style="color:#9e9e9e">Resolving example.com... 93.184.216.34</span>`);
+    addLine(`<span style="color:#9e9e9e">Connecting to example.com... connected.</span>`);
+    addLine(`<span style="color:#5dcaa5">HTTP request sent, awaiting response... 200 OK</span>`);
+    addLine(`<span style="color:#5dcaa5">'${file}' saved [1256/1256]</span>`);
+  }
+  else if(r.startsWith('traceroute')||r.startsWith('mtr')) {
+    const host=r.split(' ')[1]||'google.com';
+    addLine(`<span style="color:#9e9e9e">traceroute to ${host}, 30 hops max</span>`);
+    addLine(`<span style="color:#f5c06e"> 1  192.168.1.1 (gateway)   1.234 ms</span>`);
+    addLine(`<span style="color:#f5c06e"> 2  10.0.0.1 (ISP)         8.432 ms</span>`);
+    addLine(`<span style="color:#f5c06e"> 3  72.14.215.1            12.123 ms</span>`);
+    addLine(`<span style="color:#5dcaa5"> 4  142.250.67.78 (${host})  18.765 ms</span>`);
+  }
+  else if(r==='dig google.com'||r.startsWith('dig')) {
+    addLine(`<span style="color:#9e9e9e">;; ANSWER SECTION:</span>`);
+    addLine(`<span style="color:#5dcaa5">google.com.  300  IN  A  142.250.67.78</span>`);
+    addLine(`<span style="color:#9e9e9e">;; Query time: 14 msec</span>`);
+    addLine(`<span style="color:#9e9e9e">;; SERVER: 8.8.8.8#53</span>`);
+  }
+  else if(r==='clear'){document.getElementById('lab-out').innerHTML='';return;}
+  else {addLine(`<span style="color:#f07878">bash: ${raw.replace(/</g,'&lt;')}: command not found</span>`);}
+  addLine('<br>');
+}
+
+function ans(btn,correct){
+  document.querySelectorAll('.quiz-opt').forEach(o=>{o.disabled=true;if(o.textContent.includes('127.0.0.1'))o.classList.add('correct');});
+  if(!correct)btn.classList.add('wrong');
+  const res=document.getElementById('qres');res.style.display='block';
+  if(correct){
+    res.style.background='#EAF3DE';res.style.color='#27500A';
+    res.innerHTML='<strong>Bilkul sahi!</strong> Network troubleshoot ka pehla step hamesha <code style="background:#C0DD97;padding:1px 5px;border-radius:4px">ping 127.0.0.1</code> (loopback) hai — is se pata chalta hai ki server ka khud ka network card/stack theek kaam kar raha hai ya nahi. Agar yeh bhi fail kare toh problem server ke andar hai. Phir gateway ping karo, phir 8.8.8.8, phir google.com — ek ek step se problem locate hoti hai!';
+  } else {
+    res.style.background='#FCEBEB';res.style.color='#791F1F';
+    res.innerHTML='<strong>Galat!</strong> Sahi answer <strong>C — ping 127.0.0.1</strong> hai. Seedha google.com ping karne se pata nahi chalega ki problem server mein hai, network mein hai, ya DNS mein. Systematic approach: pehle 127.0.0.1 (local stack) → phir 192.168.1.1 (gateway) → phir 8.8.8.8 (internet) → phir google.com (DNS). Har step se ek layer eliminate hoti hai!';
+  }
+}
+</script>

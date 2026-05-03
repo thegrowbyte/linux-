@@ -1,0 +1,529 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.wrap{padding:1rem 0}
+.lbl{font-size:11px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-bottom:10px}
+.ctitle{font-size:15px;font-weight:500;color:var(--color-text-primary);margin-bottom:5px}
+.cbody{font-size:13px;color:var(--color-text-secondary);line-height:1.65}
+.eg{background:#EEEDFE;border-radius:8px;padding:10px 12px;font-size:13px;color:#3C3489;line-height:1.6;margin-top:8px}
+.eg-lbl{font-size:11px;font-weight:500;color:#534AB7;margin-bottom:3px}
+.warn{background:#FAECE7;border-radius:8px;padding:10px 12px;font-size:13px;color:#712B13;line-height:1.6;margin-top:8px}
+.warn-lbl{font-size:11px;font-weight:500;color:#993C1D;margin-bottom:3px}
+.tip{background:#E1F5EE;border-radius:8px;padding:10px 12px;font-size:13px;color:#085041;line-height:1.6;margin-top:8px}
+.tip-lbl{font-size:11px;font-weight:500;color:#0F6E56;margin-bottom:3px}
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;margin:2px;font-weight:500}
+.p-run{background:#EAF3DE;color:#27500A}
+.p-sleep{background:#E6F1FB;color:#0C447C}
+.p-stop{background:#FAEEDA;color:#633806}
+.p-zombie{background:#FAECE7;color:#712B13}
+.p-dead{background:#F1EFE8;color:#444441}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;margin-bottom:10px}
+.codeblock{font-family:var(--font-mono);font-size:12px;background:#1a1a1a;color:#d4d4d4;border-radius:8px;padding:12px 14px;line-height:1.85;white-space:pre;overflow-x:auto;margin-top:8px}
+.g{color:#5dcaa5}.y{color:#f5c06e}.r{color:#f07878}.b{color:#7fb3f5}.dim{color:#555}
+
+.top-sim{background:#1a1a1a;border-radius:10px;overflow:hidden;font-family:var(--font-mono);font-size:12px;margin-bottom:10px}
+.top-bar{background:#2d2d2d;padding:7px 14px;display:flex;align-items:center;gap:6px}
+.top-dot{width:11px;height:11px;border-radius:50%}
+.top-title-txt{font-size:12px;color:#777;flex:1;text-align:center}
+.top-header{background:#1a1a1a;padding:8px 12px;border-bottom:0.5px solid #333;color:#ccc;line-height:1.7}
+.top-col-header{background:#534AB7;color:#EEEDFE;padding:3px 12px;display:flex;gap:0;font-size:11px}
+.top-col{padding:0 4px;overflow:hidden;white-space:nowrap}
+.top-row{display:flex;padding:3px 12px;gap:0;border-bottom:0.5px solid #222;transition:background .1s;cursor:pointer}
+.top-row:hover{background:#2d2d2d}
+.top-row.sel{background:#3C3489}
+.top-row.sel .tc{color:#EEEDFE}
+.tc{color:#d4d4d4;padding:0 4px;overflow:hidden;white-space:nowrap}
+.tc.pid{color:#7fb3f5;min-width:52px}
+.tc.user{color:#5dcaa5;min-width:72px}
+.tc.cpu{color:#f5c06e;min-width:52px;text-align:right}
+.tc.mem{color:#f0997b;min-width:52px;text-align:right}
+.tc.stat{min-width:42px}
+.tc.cmd{flex:1;color:#d4d4d4}
+.tc.stat-R{color:#5dcaa5}
+.tc.stat-S{color:#7fb3f5}
+.tc.stat-Z{color:#f07878}
+.tc.stat-T{color:#f5c06e}
+.top-footer{background:#333;padding:4px 12px;color:#888;font-size:11px;display:flex;gap:16px;flex-wrap:wrap}
+
+.stat-bar-wrap{height:12px;background:#2d2d2d;border-radius:3px;overflow:hidden;margin-top:3px}
+.stat-bar-fill{height:100%;border-radius:3px;transition:width .3s}
+
+.proc-detail{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px 14px;margin-bottom:10px;font-size:13px}
+.proc-detail-title{font-weight:500;color:var(--color-text-primary);margin-bottom:6px;font-size:14px}
+.proc-detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
+.pdk{font-size:11px;color:var(--color-text-secondary)}
+.pdv{font-size:13px;font-weight:500;color:var(--color-text-primary);font-family:var(--font-mono)}
+
+.sim-term{background:#1a1a1a;border-radius:10px;overflow:hidden;margin-bottom:8px}
+.sim-tbar{background:#2d2d2d;padding:7px 14px;display:flex;align-items:center;gap:6px}
+.sim-ttitle{font-size:12px;color:#777;flex:1;text-align:center}
+.sim-out{padding:10px 14px;font-size:12px;line-height:1.85;color:#ccc;min-height:80px;font-family:var(--font-mono)}
+.sim-inp{display:flex;align-items:center;border-top:0.5px solid #333;padding:6px 14px;background:#1e1e1e}
+.sim-prompt{color:#5dcaa5;font-family:var(--font-mono);font-size:12px;white-space:nowrap}
+.sim-input{background:transparent;border:none;outline:none;color:#fff;font-family:var(--font-mono);font-size:12px;flex:1;padding:0 6px}
+.sim-run{background:#2d5a3d;color:#5dcaa5;border:none;padding:4px 10px;border-radius:5px;font-size:11px;cursor:pointer;font-family:var(--font-mono)}
+.sim-run:hover{background:#3a7050}
+.qc-row{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px}
+.qc{padding:3px 9px;border-radius:12px;font-size:11px;cursor:pointer;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);color:var(--color-text-secondary);font-family:var(--font-mono)}
+.qc:hover{background:var(--color-background-primary)}
+
+.quiz-opt{width:100%;text-align:left;margin-bottom:6px;padding:8px 14px;font-size:13px;cursor:pointer;border-radius:8px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary);font-family:var(--font-sans)}
+.quiz-opt:hover:not(:disabled){background:var(--color-background-primary);border-color:var(--color-border-secondary)}
+.quiz-opt.correct{background:#EAF3DE;border-color:#3B6D11;color:#27500A}
+.quiz-opt.wrong{background:#FCEBEB;border-color:#A32D2D;color:#791F1F}
+.next-btn{width:100%;padding:10px;font-size:14px;border-radius:8px;border:0.5px solid var(--color-border-secondary);background:transparent;color:var(--color-text-primary);cursor:pointer;margin-top:6px}
+.next-btn:hover{background:var(--color-background-secondary)}
+</style>
+
+<div class="wrap">
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">Topic 08 — Linux Process Management</div>
+  <div class="card">
+    <div class="ctitle">Process kya hota hai?</div>
+    <div class="cbody">Jab bhi aap koi program run karte ho — nginx, mysql, python script — woh ek "process" ban jaata hai. Har process ka ek unique number hota hai jise PID (Process ID) kehte hain. Linux pe har waqt saikdon processes chal rahi hoti hain.</div>
+    <div class="eg">
+      <div class="eg-lbl">Real-Life Analogy — Restaurant kitchen</div>
+      Restaurant = Aapka Linux server.<br>
+      Har chef = ek process (nginx chef, mysql chef, python chef).<br>
+      Chef ka ID badge number = PID.<br>
+      Head chef (PID 1 = systemd) = sab ko manage karta hai.<br>
+      Koi chef kaam nahi kar raha? Manager (aap) usse "kill" kar ke naya bhejta hai!
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="ctitle">Process States — Process ki halat</div>
+      <div class="cbody" style="margin-bottom:8px">Har process kisi ek state mein hoti hai:</div>
+      <div style="display:flex;flex-direction:column;gap:5px">
+        <div style="display:flex;align-items:center;gap:8px"><span class="pill p-run">R</span><span style="font-size:13px;color:var(--color-text-secondary)">Running — abhi CPU pe chal rahi hai</span></div>
+        <div style="display:flex;align-items:center;gap:8px"><span class="pill p-sleep">S</span><span style="font-size:13px;color:var(--color-text-secondary)">Sleeping — kuch wait kar rahi hai (most processes)</span></div>
+        <div style="display:flex;align-items:center;gap:8px"><span class="pill p-stop">T</span><span style="font-size:13px;color:var(--color-text-secondary)">Stopped — pause ki gayi (Ctrl+Z se)</span></div>
+        <div style="display:flex;align-items:center;gap:8px"><span class="pill p-zombie">Z</span><span style="font-size:13px;color:var(--color-text-secondary)">Zombie — khatam hua lekin entry abhi bhi hai</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ctitle">PID 1 — Sab ka baap!</div>
+      <div class="cbody">Linux start hone pe sabse pehle ek process banta hai — PID 1. CentOS 7+ mein yeh <code style="background:var(--color-background-secondary);padding:1px 5px;border-radius:3px;font-size:11px">systemd</code> hota hai. Baaki sab processes iske "children" hote hain. Ek family tree ki tarah!</div>
+      <div class="eg" style="margin-top:8px"><div class="eg-lbl">Process family tree</div>systemd (PID 1)<br>&nbsp;&nbsp;└── sshd (PID 892)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── bash (PID 1205)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── nginx (PID 2341)</div>
+    </div>
+  </div>
+</div>
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">Interactive top Simulator — Live process monitor!</div>
+  <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:12px">
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center">
+      <span style="font-size:12px;color:var(--color-text-secondary)">Process pe click karo — details dekho. Actions:</span>
+      <button style="padding:4px 10px;border-radius:6px;font-size:12px;cursor:pointer;border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-primary);font-family:var(--font-sans)" onclick="addStressProc()">CPU stress add karo</button>
+      <button style="padding:4px 10px;border-radius:6px;font-size:12px;cursor:pointer;border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-primary);font-family:var(--font-sans)" onclick="killSelected()">Kill selected process</button>
+      <button style="padding:4px 10px;border-radius:6px;font-size:12px;cursor:pointer;border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-primary);font-family:var(--font-sans)" onclick="refreshTop()">Refresh</button>
+    </div>
+
+    <div class="top-sim">
+      <div class="top-bar">
+        <div class="top-dot" style="background:#ff5f57"></div>
+        <div class="top-dot" style="background:#febc2e"></div>
+        <div class="top-dot" style="background:#28c840"></div>
+        <span class="top-title-txt">top — CentOS Process Monitor</span>
+      </div>
+      <div class="top-header" id="top-header"></div>
+      <div class="top-col-header">
+        <div class="top-col" style="min-width:52px">PID</div>
+        <div class="top-col" style="min-width:72px">USER</div>
+        <div class="top-col" style="min-width:52px;text-align:right">%CPU</div>
+        <div class="top-col" style="min-width:52px;text-align:right">%MEM</div>
+        <div class="top-col" style="min-width:42px">STAT</div>
+        <div class="top-col" style="flex:1">COMMAND</div>
+      </div>
+      <div id="top-rows"></div>
+      <div class="top-footer">
+        <span>q: quit</span><span>k: kill</span><span>r: renice</span><span>P: sort CPU</span><span>M: sort MEM</span><span>1: per-CPU</span>
+      </div>
+    </div>
+
+    <div class="proc-detail" id="proc-detail" style="display:none">
+      <div class="proc-detail-title" id="pd-title">Process Details</div>
+      <div class="proc-detail-grid" id="pd-grid"></div>
+      <div id="pd-explain" style="margin-top:8px;font-size:13px;color:var(--color-text-secondary);line-height:1.6"></div>
+    </div>
+  </div>
+</div>
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">ps command — Process snapshot lo</div>
+  <div class="card">
+    <div class="ctitle">ps — Process Status — Ek baar ka snapshot</div>
+    <div class="cbody" style="margin-bottom:8px">top live monitor hai, ps ek snapshot deta hai. Dono useful hain — ps results ko grep se filter kar sakte ho!</div>
+    <div class="codeblock"><span class="dim"># Sabse common — sab processes dekho</span>
+<span class="g">$ ps aux</span>
+<span class="b">USER   PID  %CPU %MEM  STAT  COMMAND</span>
+<span class="dim">root     1   0.0  0.1   Ss   /usr/lib/systemd/systemd</span>
+<span class="dim">root   892   0.0  0.1   Ss   /usr/sbin/sshd</span>
+<span class="dim">nginx  2341  0.2  0.5   S    nginx: worker process</span>
+<span class="dim">mysql  3102  1.2  8.3   Sl   /usr/sbin/mysqld</span>
+
+<span class="dim"># Specific process dhundho — grep ke saath</span>
+<span class="g">$ ps aux | grep nginx</span>
+<span class="y">nginx  2341  0.2  0.5  S  nginx: worker process</span>
+
+<span class="g">$ ps aux | grep -v grep</span>      <span class="dim"># grep khud ko filter karo</span>
+
+<span class="dim"># Sirf apni processes</span>
+<span class="g">$ ps</span>                           <span class="dim"># Current terminal ki processes</span>
+
+<span class="dim"># Process tree dekho</span>
+<span class="g">$ ps axjf</span>                     <span class="dim"># Tree format</span>
+<span class="g">$ pstree</span>                      <span class="dim"># Visual tree (install: yum install psmisc)</span>
+
+<span class="dim"># PID dhundho</span>
+<span class="g">$ pidof nginx</span>                 <span class="dim"># nginx ka PID nikalo</span>
+<span class="y">2341 2342</span>
+<span class="g">$ pgrep nginx</span>                 <span class="dim"># same kaam</span></div>
+  </div>
+</div>
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">kill command — Process band karo</div>
+  <div class="card">
+    <div class="ctitle">kill — Process ko signal bhejo</div>
+    <div class="cbody" style="margin-bottom:8px">kill ka matlab hamesha "force close" nahi hota! kill actually ek signal bhejta hai. Signal = process ko ek message dena — "please band ho jao" ya "ابھی band ho jao!"</div>
+    <div class="eg">
+      <div class="eg-lbl">Analogy — Office mein employee ko signal dena</div>
+      SIGTERM (15) = "Priya, please kaam wrapup karo aur jaao" — polite request.<br>
+      SIGKILL (9) = "SECURITY! Priya ko abhi nikalo!" — force, no questions.<br>
+      SIGHUP (1) = "Priya, config reload karo" — restart signal.<br>
+      SIGSTOP (19) = "Priya, ruko — pause" — pause karo.
+    </div>
+    <div class="codeblock"><span class="dim"># kill signals</span>
+<span class="g">$ kill -l</span>                     <span class="dim"># Sab signals list karo</span>
+
+<span class="dim"># SIGTERM — gentle kill (process cleanup karke band hogi)</span>
+<span class="g">$ kill 2341</span>                   <span class="dim"># Default = SIGTERM (15)</span>
+<span class="g">$ kill -15 2341</span>               <span class="dim"># Same, explicit</span>
+<span class="g">$ kill -SIGTERM 2341</span>          <span class="dim"># Name se bhi</span>
+
+<span class="dim"># SIGKILL — force kill (process ko choice nahi milti!)</span>
+<span class="g">$ kill -9 2341</span>                <span class="dim"># Jab SIGTERM kaam na kare</span>
+<span class="g">$ kill -SIGKILL 2341</span>
+
+<span class="dim"># Name se kill karo (PID dhundna nahi padta)</span>
+<span class="g">$ pkill nginx</span>                 <span class="dim"># nginx naam ke sab processes</span>
+<span class="g">$ killall nginx</span>               <span class="dim"># same kaam</span>
+<span class="g">$ pkill -9 nginx</span>              <span class="dim"># force kill by name</span>
+
+<span class="dim"># SIGHUP — config reload (nginx/apache ke liye useful)</span>
+<span class="g">$ kill -1 2341</span>                <span class="dim"># nginx restart without downtime!</span>
+
+<span class="dim"># Aapki current terminal ka process band karo</span>
+<span class="g">$ kill -9 $$</span>                  <span class="dim"># $$ = current shell ka PID</span></div>
+    <div class="warn" style="margin-top:8px">
+      <div class="warn-lbl">Kill -9 ka use sochsamajhke karo!</div>
+      SIGKILL (-9) process ko cleanup karne ka mauka nahi deta. Database processes (MySQL, PostgreSQL) ko -9 se kill karne pe data corrupt ho sakta hai! Pehle hamesha <code style="background:#F5C4B3;padding:1px 5px;border-radius:3px;font-size:11px">kill PID</code> (SIGTERM) try karo — kuch seconds wait karo — phir zaroorat ho toh -9 use karo.
+    </div>
+  </div>
+</div>
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">Background aur Foreground — Jobs manage karo</div>
+  <div class="card">
+    <div class="ctitle">bg, fg, jobs — Terminal mein multitasking</div>
+    <div class="cbody" style="margin-bottom:8px">Ek terminal mein ek saath kai cheezein chalana — background mein bhejo, foreground mein lao!</div>
+    <div class="eg">
+      <div class="eg-lbl">Analogy — Ghar pe multitasking</div>
+      Foreground = Aap phone pe baat kar rahe ho — poora dhyan wahan.<br>
+      Background = Washing machine chal rahi hai — aap kuch aur bhi kar sakte ho.<br>
+      Ctrl+Z = Phone pe hold lagao — machine ruk gayi.<br>
+      bg = Machine phir se chalu karo background mein.<br>
+      fg = Wapas phone pe aao — foreground.
+    </div>
+    <div class="codeblock"><span class="dim"># Program background mein shuru karo (&amp; lagao end mein)</span>
+<span class="g">$ sleep 100 &amp;</span>
+<span class="y">[1] 4521</span>                      <span class="dim"># Job number aur PID</span>
+
+<span class="g">$ wget http://example.com/bigfile.iso &amp;</span>  <span class="dim"># Download background mein</span>
+
+<span class="dim"># Chal rahe jobs dekho</span>
+<span class="g">$ jobs</span>
+<span class="y">[1]+ Running    sleep 100 &amp;</span>
+<span class="y">[2]- Stopped   vim notes.txt</span>
+
+<span class="dim"># Foreground mein lao</span>
+<span class="g">$ fg</span>                           <span class="dim"># Last job foreground mein</span>
+<span class="g">$ fg %1</span>                       <span class="dim"># Job number 1 foreground mein</span>
+
+<span class="dim"># Foreground ko background mein bhejo</span>
+<span class="dim"># Pehle Ctrl+Z se pause karo, phir:</span>
+<span class="g">$ bg</span>                           <span class="dim"># Resume karo background mein</span>
+<span class="g">$ bg %2</span>                       <span class="dim"># Job 2 background mein</span>
+
+<span class="dim"># nohup — Terminal band hone ke baad bhi chalta rahe</span>
+<span class="g">$ nohup python3 script.py &amp;</span>   <span class="dim"># SSH disconnect ke baad bhi chalta rahega</span>
+<span class="g">$ nohup ./backup.sh &gt; backup.log 2&gt;&amp;1 &amp;</span></div>
+  </div>
+</div>
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">Process Lab — Commands practice karo</div>
+  <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:12px">
+    <div class="qc-row">
+      <button class="qc" onclick="setCmd('ps aux')">ps aux</button>
+      <button class="qc" onclick="setCmd('ps aux | grep nginx')">ps | grep nginx</button>
+      <button class="qc" onclick="setCmd('pidof nginx')">pidof nginx</button>
+      <button class="qc" onclick="setCmd('pgrep mysql')">pgrep mysql</button>
+      <button class="qc" onclick="setCmd('kill 2341')">kill 2341</button>
+      <button class="qc" onclick="setCmd('kill -9 2341')">kill -9 2341</button>
+      <button class="qc" onclick="setCmd('pkill nginx')">pkill nginx</button>
+      <button class="qc" onclick="setCmd('jobs')">jobs</button>
+      <button class="qc" onclick="setCmd('sleep 60 &')">sleep 60 &</button>
+      <button class="qc" onclick="setCmd('fg %1')">fg %1</button>
+      <button class="qc" onclick="setCmd('bg')">bg</button>
+      <button class="qc" onclick="setCmd('nohup ./script.sh &')">nohup</button>
+      <button class="qc" onclick="setCmd('uptime')">uptime</button>
+      <button class="qc" onclick="setCmd('free -h')">free -h</button>
+      <button class="qc" onclick="setCmd('reset')">reset</button>
+    </div>
+    <div class="sim-term">
+      <div class="sim-tbar">
+        <div class="top-dot" style="background:#ff5f57"></div>
+        <div class="top-dot" style="background:#febc2e"></div>
+        <div class="top-dot" style="background:#28c840"></div>
+        <span class="sim-ttitle">Process Management Lab — CentOS</span>
+      </div>
+      <div class="sim-out" id="lab-out">
+        <div><span style="color:#7fb3f5">Process Management Lab mein swagat!</span></div>
+        <div><span style="color:#555">Quick buttons ya apna command type karo.</span></div>
+        <br>
+      </div>
+      <div class="sim-inp">
+        <span class="sim-prompt">[rahul@myserver ~]$&nbsp;</span>
+        <input class="sim-input" id="lab-in" placeholder="command likho..." onkeydown="if(event.key==='Enter')runLab()"/>
+        <button class="sim-run" onclick="runLab()">Run ↵</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="margin-bottom:1.2rem">
+  <div class="lbl">Quiz — Test karo!</div>
+  <div class="card" id="qbox">
+    <div class="ctitle">Nginx web server hung ho gaya — response nahi de raha. Aap usse gracefully restart karna chahte ho bina force kiye. Kaun sa command sahi hai?</div>
+    <div style="margin-top:10px" id="qopts">
+      <button class="quiz-opt" onclick="ans(this,false)">A) kill -9 $(pidof nginx)</button>
+      <button class="quiz-opt" onclick="ans(this,true)">B) kill -1 $(pidof nginx)</button>
+      <button class="quiz-opt" onclick="ans(this,false)">C) pkill -9 nginx</button>
+      <button class="quiz-opt" onclick="ans(this,false)">D) killall -SIGKILL nginx</button>
+    </div>
+    <div id="qres" style="display:none;margin-top:10px;font-size:13px;line-height:1.65;border-radius:8px;padding:10px 12px"></div>
+  </div>
+</div>
+
+<button class="next-btn" onclick="sendPrompt('Mujhe Topic 09: Package Management yum aur dnf detail mein sikhao — Hinglish mein, real examples ke saath, CentOS commands ke saath')">Agla Topic: Package Management (yum/dnf) sikhao ↗</button>
+
+</div>
+
+<script>
+let procs = [
+  {pid:1,    user:'root',  cpu:0.0, mem:0.1, stat:'Ss', cmd:'/usr/lib/systemd/systemd --switched-root'},
+  {pid:892,  user:'root',  cpu:0.0, mem:0.1, stat:'Ss', cmd:'/usr/sbin/sshd -D'},
+  {pid:1205, user:'rahul', cpu:0.0, mem:0.2, stat:'Ss', cmd:'-bash'},
+  {pid:2341, user:'nginx', cpu:0.2, mem:0.5, stat:'S',  cmd:'nginx: master process /usr/sbin/nginx'},
+  {pid:2342, user:'nginx', cpu:1.4, mem:0.4, stat:'S',  cmd:'nginx: worker process'},
+  {pid:3102, user:'mysql', cpu:1.2, mem:8.3, stat:'Sl', cmd:'/usr/sbin/mysqld --daemonize'},
+  {pid:3580, user:'rahul', cpu:0.0, mem:0.3, stat:'S',  cmd:'python3 /opt/app/app.py'},
+  {pid:4012, user:'root',  cpu:0.1, mem:0.1, stat:'S',  cmd:'/usr/sbin/crond -n'},
+];
+let selPid = null;
+let nextPid = 5000;
+
+function getCpuTotal(){return procs.reduce((a,p)=>a+p.cpu,0);}
+function getMemTotal(){return procs.reduce((a,p)=>a+p.mem,0);}
+
+function renderTop() {
+  const cpuUsed = Math.min(getCpuTotal(), 99);
+  const memUsed = Math.min(getMemTotal(), 95);
+  const hdr = document.getElementById('top-header');
+  hdr.innerHTML = `<span style="color:#f5c06e">top</span> - <span style="color:#5dcaa5">${new Date().toLocaleTimeString()}</span>  up 15 days,  load average: ${(cpuUsed/100*2).toFixed(2)}, ${(cpuUsed/100*1.8).toFixed(2)}, ${(cpuUsed/100*1.5).toFixed(2)}\n` +
+    `Tasks: <span style="color:#5dcaa5">${procs.length}</span> total, <span style="color:#5dcaa5">1</span> running, <span style="color:#7fb3f5">${procs.length-1}</span> sleeping\n` +
+    `<span style="color:#7fb3f5">%Cpu(s):</span> <span style="color:#f5c06e">${cpuUsed.toFixed(1)}</span> us,  2.1 sy,  0.0 ni, ${(97-cpuUsed).toFixed(1)} id\n` +
+    `<span style="color:#f07878">MiB Mem:</span>  7890.2 total,  ${(7890-memUsed*79).toFixed(0)} free,  ${(memUsed*79).toFixed(0)} used\n` +
+    `<div style="margin-top:4px"><span style="color:#888;font-size:11px">CPU </span><div class="stat-bar-wrap"><div class="stat-bar-fill" style="width:${cpuUsed}%;background:#534AB7"></div></div></div>` +
+    `<div><span style="color:#888;font-size:11px">MEM </span><div class="stat-bar-wrap"><div class="stat-bar-fill" style="width:${memUsed}%;background:#0F6E56"></div></div></div>`;
+
+  const rows = document.getElementById('top-rows');
+  const sorted = [...procs].sort((a,b)=>b.cpu-a.cpu);
+  rows.innerHTML = sorted.map(p => {
+    const statClass = p.stat.startsWith('R') ? 'stat-R' : p.stat.startsWith('Z') ? 'stat-Z' : p.stat.startsWith('T') ? 'stat-T' : 'stat-S';
+    return `<div class="top-row${selPid===p.pid?' sel':''}" onclick="selectProc(${p.pid})">
+      <div class="tc pid">${p.pid}</div>
+      <div class="tc user">${p.user}</div>
+      <div class="tc cpu">${p.cpu.toFixed(1)}</div>
+      <div class="tc mem">${p.mem.toFixed(1)}</div>
+      <div class="tc stat ${statClass}">${p.stat}</div>
+      <div class="tc cmd">${p.cmd.substring(0,36)}</div>
+    </div>`;
+  }).join('');
+}
+
+const procExplains = {
+  1:   'PID 1 = systemd — Linux ka pehla process. Sab processes ka baap. Isko kabhi kill mat karna!',
+  892: 'sshd = SSH daemon. Yeh sunta rehta hai port 22 pe — jab aap SSH karte ho toh yeh connect karta hai.',
+  1205:'bash = Aapka current shell session. Yahi aapka terminal hai!',
+  2341:'nginx master process = Web server ka boss process. Isko SIGHUP (-1) bhejo toh config reload hoti hai bina downtime ke.',
+  2342:'nginx worker = Web requests handle karta hai. Load badhne pe zyada workers ban sakte hain.',
+  3102:'mysqld = MySQL database server. Isko kabhi -9 se kill mat karna — data corrupt ho sakta hai!',
+  3580:'python3 app = Aapki web application process. Isko monitor karte raho — crash ho toh restart karo.',
+  4012:'crond = Cron daemon — scheduled jobs chalata hai (Topic 13 mein seekhenge).',
+};
+
+function selectProc(pid) {
+  selPid = pid;
+  const p = procs.find(x=>x.pid===pid);
+  if(!p) return;
+  const detail = document.getElementById('proc-detail');
+  detail.style.display = 'block';
+  document.getElementById('pd-title').textContent = `PID ${p.pid} — ${p.cmd.split(' ')[0].split('/').pop()}`;
+  document.getElementById('pd-grid').innerHTML = [
+    {k:'PID',v:p.pid},{k:'User',v:p.user},{k:'%CPU',v:p.cpu.toFixed(1)+'%'},
+    {k:'%MEM',v:p.mem.toFixed(1)+'%'},{k:'State',v:p.stat},{k:'Command',v:p.cmd.split(' ')[0].split('/').pop()}
+  ].map(({k,v})=>`<div><div class="pdk">${k}</div><div class="pdv">${v}</div></div>`).join('');
+  document.getElementById('pd-explain').textContent = procExplains[pid] || `Process ${p.cmd} chal raha hai. kill ${pid} se SIGTERM bhejo, kill -9 ${pid} se force kill karo.`;
+  renderTop();
+}
+
+function addStressProc() {
+  const stressProcs = [
+    {user:'root',cpu:45.2,mem:2.1,stat:'R',cmd:'stress --cpu 4 --timeout 60'},
+    {user:'rahul',cpu:32.8,mem:1.4,stat:'R',cmd:'python3 heavy_script.py'},
+  ];
+  const sp = stressProcs[Math.floor(Math.random()*stressProcs.length)];
+  procs.push({...sp, pid: nextPid++});
+  renderTop();
+  addLabLine(`<span style="color:#f5c06e">Stress process add hua! CPU usage badh gayi. kill -9 ${nextPid-1} se band karo.</span>`);
+}
+
+function killSelected() {
+  if(!selPid) { addLabLine(`<span style="color:#f07878">Pehle koi process select karo (click on row)!</span>`); return; }
+  if(selPid===1) { addLabLine(`<span style="color:#f07878">PID 1 (systemd) ko kabhi kill mat karo! System crash ho jaayega!</span>`); return; }
+  if(selPid===1205) { addLabLine(`<span style="color:#f07878">Apna khud ka bash kill nahi kar sakte — terminal band ho jaayega!</span>`); return; }
+  const p = procs.find(x=>x.pid===selPid);
+  procs = procs.filter(x=>x.pid!==selPid);
+  selPid = null;
+  document.getElementById('proc-detail').style.display='none';
+  addLabLine(`<span style="color:#5dcaa5">Process ${p.pid} (${p.cmd.split(' ')[0].split('/').pop()}) ko SIGTERM bheja. Process band ho gayi!</span>`);
+  renderTop();
+}
+
+function refreshTop() { renderTop(); addLabLine(`<span style="color:#555">top refreshed!</span>`); }
+
+let labJobs = [];
+let labNextPid = 6000;
+
+function addLabLine(html) {
+  const area = document.getElementById('lab-out');
+  const d = document.createElement('div');
+  d.innerHTML = html;
+  area.appendChild(d);
+  area.scrollTop = 99999;
+}
+
+function setCmd(c){document.getElementById('lab-in').value=c;}
+
+function runLab() {
+  const inp = document.getElementById('lab-in');
+  const raw = inp.value.trim(); if(!raw) return; inp.value='';
+  if(raw==='reset'){document.getElementById('lab-out').innerHTML='<div><span style="color:#5dcaa5">Lab reset!</span></div><br>';labJobs=[];return;}
+  addLabLine(`<span style="color:#5dcaa5">[rahul@myserver ~]$</span> <span style="color:#fff">${raw.replace(/</g,'&lt;')}</span>`);
+
+  const r=raw.trim();
+  if(r==='ps aux'||r==='ps aux | head') {
+    addLabLine(`<span style="color:#7fb3f5">USER       PID  %CPU %MEM  STAT  COMMAND</span>`);
+    procs.forEach(p=>addLabLine(`<span style="color:#9e9e9e">${p.user.padEnd(8)} ${String(p.pid).padEnd(6)} ${p.cpu.toFixed(1).padEnd(5)} ${p.mem.toFixed(1).padEnd(5)} ${p.stat.padEnd(5)} ${p.cmd}</span>`));
+  } else if(r.includes('ps aux | grep nginx')||r.includes('ps aux |grep nginx')) {
+    const np=procs.filter(p=>p.cmd.includes('nginx'));
+    if(np.length) np.forEach(p=>addLabLine(`<span style="color:#f5c06e">${p.user.padEnd(8)} ${p.pid}  ${p.cpu.toFixed(1)}  ${p.mem.toFixed(1)}  ${p.stat}  ${p.cmd}</span>`));
+    else addLabLine(`<span style="color:#9e9e9e">(no nginx process found)</span>`);
+  } else if(r==='pidof nginx'||r==='pgrep nginx') {
+    const np=procs.filter(p=>p.cmd.includes('nginx'));
+    addLabLine(`<span style="color:#5dcaa5">${np.map(p=>p.pid).join(' ')}</span>`);
+  } else if(r==='pgrep mysql'||r==='pidof mysql'||r==='pidof mysqld') {
+    const mp=procs.filter(p=>p.cmd.includes('mysql'));
+    addLabLine(`<span style="color:#5dcaa5">${mp.map(p=>p.pid).join(' ')}</span>`);
+  } else if(r.startsWith('kill -9')||r.startsWith('kill -SIGKILL')) {
+    const pid=parseInt(r.match(/\d{2,}/)?.[0]);
+    if(pid===1){addLabLine(`<span style="color:#f07878">bash: kill: (1) - Operation not permitted</span>`);}
+    else if(pid){const p=procs.find(x=>x.pid===pid);if(p){procs=procs.filter(x=>x.pid!==pid);addLabLine(`<span style="color:#f07878">kill -9 ${pid} — Force killed! ${p.cmd.split('/').pop()} khatam.</span>`);renderTop();}else addLabLine(`<span style="color:#f07878">kill: (${pid}) - No such process</span>`);}
+    else addLabLine(`<span style="color:#f07878">kill: usage: kill -9 PID</span>`);
+  } else if(r.startsWith('kill -1')||r.startsWith('kill -SIGHUP')) {
+    const pid=parseInt(r.match(/\d{2,}/)?.[0]);
+    const p=procs.find(x=>x.pid===pid);
+    if(p){addLabLine(`<span style="color:#5dcaa5">SIGHUP sent to ${pid} (${p.cmd.split('/').pop()}) — Config reloaded! No downtime.</span>`);}
+    else addLabLine(`<span style="color:#f07878">kill: (${pid}) - No such process</span>`);
+  } else if(r.startsWith('kill')) {
+    const pid=parseInt(r.match(/\d{2,}/)?.[0]);
+    if(pid===1){addLabLine(`<span style="color:#f07878">bash: kill: (1) - Operation not permitted</span>`);}
+    else if(pid){const p=procs.find(x=>x.pid===pid);if(p){procs=procs.filter(x=>x.pid!==pid);addLabLine(`<span style="color:#5dcaa5">SIGTERM sent to PID ${pid}. ${p.cmd.split('/').pop()} gracefully stopping...</span>`);renderTop();}else addLabLine(`<span style="color:#f07878">kill: (${pid}) - No such process</span>`);}
+    else addLabLine(`<span style="color:#f07878">kill: usage: kill [signal] PID</span>`);
+  } else if(r.startsWith('pkill nginx')||r.startsWith('killall nginx')) {
+    const f=r.includes('-9');const np=procs.filter(p=>p.cmd.includes('nginx'));
+    if(np.length){procs=procs.filter(p=>!p.cmd.includes('nginx'));addLabLine(`<span style="color:${f?'#f07878':'#5dcaa5'}">${f?'SIGKILL':'SIGTERM'} sent to ${np.length} nginx process(es). ${f?'Force killed!':'Gracefully stopping...'}</span>`);renderTop();}
+    else addLabLine(`<span style="color:#9e9e9e">No nginx process found.</span>`);
+  } else if(r==='jobs') {
+    if(labJobs.length===0) addLabLine(`<span style="color:#9e9e9e">(no background jobs)</span>`);
+    else labJobs.forEach((j,i)=>addLabLine(`<span style="color:#f5c06e">[${i+1}]+ ${j.status.padEnd(10)} ${j.cmd}</span>`));
+  } else if(r.endsWith('&')) {
+    const cmd=r.slice(0,-1).trim();
+    const pid=labNextPid++;
+    labJobs.push({pid,cmd,status:'Running'});
+    addLabLine(`<span style="color:#5dcaa5">[${labJobs.length}] ${pid}</span>`);
+    addLabLine(`<span style="color:#9e9e9e">${cmd} background mein chal raha hai (PID=${pid})</span>`);
+  } else if(r.startsWith('fg')) {
+    if(labJobs.length===0){addLabLine(`<span style="color:#f07878">fg: no current job</span>`);}
+    else{const j=labJobs[0];addLabLine(`<span style="color:#5dcaa5">${j.cmd} foreground mein aa gaya!</span>`);}
+  } else if(r==='bg') {
+    addLabLine(`<span style="color:#5dcaa5">Job background mein resume ho gayi!</span>`);
+  } else if(r.startsWith('nohup')) {
+    const pid=labNextPid++;
+    addLabLine(`<span style="color:#9e9e9e">nohup: ignoring input and appending output to 'nohup.out'</span>`);
+    addLabLine(`<span style="color:#5dcaa5">[1] ${pid} — SSH disconnect ke baad bhi chalta rahega!</span>`);
+  } else if(r==='uptime') {
+    addLabLine(`<span style="color:#5dcaa5"> 14:32:01 up 15 days,  3:22,  1 user,  load average: 0.42, 0.38, 0.31</span>`);
+  } else if(r==='free -h') {
+    addLabLine(`<span style="color:#7fb3f5">              total        used        free</span>`);
+    addLabLine(`<span style="color:#9e9e9e">Mem:           7.7G        2.1G        5.6G</span>`);
+    addLabLine(`<span style="color:#9e9e9e">Swap:          2.0G          0B        2.0G</span>`);
+  } else if(r==='clear') {
+    document.getElementById('lab-out').innerHTML=''; return;
+  } else {
+    addLabLine(`<span style="color:#f07878">bash: ${r.replace(/</g,'&lt;')}: command not found (Lab limited commands support karta hai)</span>`);
+  }
+  addLabLine('<br>');
+}
+
+function ans(btn,correct){
+  document.querySelectorAll('.quiz-opt').forEach(o=>{o.disabled=true;if(o.textContent.includes('kill -1'))o.classList.add('correct');});
+  if(!correct)btn.classList.add('wrong');
+  const res=document.getElementById('qres');res.style.display='block';
+  if(correct){
+    res.style.background='#EAF3DE';res.style.color='#27500A';
+    res.innerHTML='<strong>Bilkul sahi!</strong> <code style="background:#C0DD97;padding:1px 5px;border-radius:4px">kill -1</code> = SIGHUP signal = nginx ko config reload karo. Yeh graceful restart hai — active connections disturb nahi hote, sirf config reload hoti hai. <code style="background:#C0DD97;padding:1px 5px;border-radius:4px">$(pidof nginx)</code> se automatically nginx ka PID milta hai — PID dhundna nahi padta!';
+  }else{
+    res.style.background='#FCEBEB';res.style.color='#791F1F';
+    res.innerHTML='<strong>Galat!</strong> Sahi answer <strong>B — kill -1</strong> (SIGHUP) hai. SIGHUP nginx ko batata hai "config reload karo" — bina service band kiye! kill -9 (SIGKILL) force kill hai — active connections toot jaate hain aur yeh "graceful" nahi hai. Production web server pe SIGHUP use karo nginx reload ke liye — zero downtime!';
+  }
+}
+
+renderTop();
+setInterval(()=>{
+  procs.forEach(p=>{
+    if(p.pid!==1&&p.pid!==892&&p.pid!==1205){
+      p.cpu=Math.max(0,p.cpu+(Math.random()-0.5)*0.8);
+      p.cpu=Math.min(p.cpu,50);
+    }
+  });
+  renderTop();
+},3000);
+</script>

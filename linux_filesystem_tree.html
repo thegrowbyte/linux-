@@ -1,0 +1,364 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.wrap{padding:1rem 0}
+.sec-label{font-size:11px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px}
+.intro-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-bottom:1rem}
+.intro-title{font-size:15px;font-weight:500;color:var(--color-text-primary);margin-bottom:5px}
+.intro-body{font-size:13px;color:var(--color-text-secondary);line-height:1.65}
+.eg-box{background:#EEEDFE;border-radius:8px;padding:10px 12px;font-size:13px;color:#3C3489;line-height:1.6;margin-top:8px}
+.eg-lbl{font-size:11px;font-weight:500;color:#534AB7;margin-bottom:3px}
+
+/* Tree explorer */
+.tree-wrap{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;margin-bottom:1rem}
+.tree-header{background:var(--color-background-secondary);padding:10px 14px;font-size:12px;color:var(--color-text-secondary);border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;gap:8px}
+.tree-header span{font-family:var(--font-mono);color:var(--color-text-primary);font-size:12px}
+.tree-body{display:grid;grid-template-columns:1fr 1fr;min-height:340px}
+.tree-panel{padding:12px 6px;border-right:0.5px solid var(--color-border-tertiary)}
+.tree-panel:last-child{border-right:none}
+.tree-node{display:flex;align-items:flex-start;gap:6px;padding:5px 8px;border-radius:7px;cursor:pointer;transition:background .12s;margin-bottom:1px}
+.tree-node:hover{background:var(--color-background-secondary)}
+.tree-node.selected{background:#EEEDFE}
+.tree-node.selected .node-name{color:#3C3489;font-weight:500}
+.node-icon{width:18px;height:18px;flex-shrink:0;margin-top:1px}
+.node-name{font-family:var(--font-mono);font-size:12px;color:var(--color-text-primary);line-height:1.3}
+.node-hint{font-size:11px;color:var(--color-text-secondary);line-height:1.3;margin-top:1px}
+.detail-panel{padding:14px 16px}
+.detail-path{font-family:var(--font-mono);font-size:13px;font-weight:500;color:#3C3489;margin-bottom:8px;background:#EEEDFE;display:inline-block;padding:2px 10px;border-radius:20px}
+.detail-title{font-size:14px;font-weight:500;color:var(--color-text-primary);margin-bottom:5px}
+.detail-body{font-size:13px;color:var(--color-text-secondary);line-height:1.65;margin-bottom:10px}
+.detail-eg{background:#E1F5EE;border-radius:8px;padding:8px 10px;font-size:12px;color:#085041;line-height:1.6}
+.detail-cmd{font-family:var(--font-mono);font-size:12px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:6px;padding:2px 8px;color:var(--color-text-primary)}
+.cmd-block{font-family:var(--font-mono);font-size:12px;background:#1a1a1a;color:#d4d4d4;border-radius:8px;padding:10px 12px;line-height:1.8;margin-top:8px;white-space:pre-wrap}
+.pill{display:inline-block;font-size:10px;padding:1px 7px;border-radius:20px;margin:2px;font-weight:500}
+.p-sys{background:#FAEEDA;color:#633806}
+.p-user{background:#EAF3DE;color:#27500A}
+.p-cfg{background:#E6F1FB;color:#0C447C}
+.p-log{background:#FAECE7;color:#712B13}
+.p-dev{background:#EEEDFE;color:#3C3489}
+
+/* Navigation commands section */
+.cmd-section{margin-top:1rem}
+.cmd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px;margin-bottom:1rem}
+.cmd-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem}
+.cmd-title{font-size:14px;font-weight:500;color:var(--color-text-primary);margin-bottom:6px}
+.cmd-body{font-size:12px;color:var(--color-text-secondary);line-height:1.6}
+.quiz-opt{width:100%;text-align:left;margin-bottom:6px;padding:9px 14px;font-size:13px;cursor:pointer;border-radius:8px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary);font-family:var(--font-sans)}
+.quiz-opt:hover:not(:disabled){background:var(--color-background-primary);border-color:var(--color-border-secondary)}
+.quiz-opt.correct{background:#EAF3DE;border-color:#3B6D11;color:#27500A}
+.quiz-opt.wrong{background:#FCEBEB;border-color:#A32D2D;color:#791F1F}
+.next-btn{width:100%;padding:10px;font-size:14px;border-radius:8px;border:0.5px solid var(--color-border-secondary);background:transparent;color:var(--color-text-primary);cursor:pointer;margin-top:6px}
+.next-btn:hover{background:var(--color-background-secondary)}
+</style>
+
+<div class="wrap">
+
+<div style="margin-bottom:1rem">
+  <div class="sec-label">Topic 03 — Linux File System Structure</div>
+  <div class="intro-card">
+    <div class="intro-title">Linux mein sab kuch ek "tree" hai — root (/) se shuru hota hai</div>
+    <div class="intro-body">
+      Windows mein C:\, D:\ jaise alag-alag drives hote hain. Linux mein aisa nahi — yahan <strong style="color:var(--color-text-primary)">sab kuch ek hi jagah se shuru hota hai: / (slash) — ise "root" kehte hain.</strong><br><br>
+      Root ek bade daraakht ki jaad (root) ki tarah hai. Us jaad se branches nikalti hain — /home, /etc, /var — aur har branch ka apna kaam hota hai.
+    </div>
+    <div class="eg-box">
+      <div class="eg-lbl">Real-Life Analogy — Ghar ki tarah socho!</div>
+      / (root) = Aapka poora ghar ka plot<br>
+      /home = Bedrooms (har family member ka apna room)<br>
+      /etc = Documents room (sab settings aur papers yahan)<br>
+      /var = Store room (log files, temporary data)<br>
+      /bin = Kitchen (tools aur programs jo daily chahiye)<br>
+      /tmp = Dustbin (temporary files — reboot pe saaf ho jaata hai!)
+    </div>
+  </div>
+</div>
+
+<div style="margin-bottom:1rem">
+  <div class="sec-label">Interactive File System Explorer — Folder pe click karo!</div>
+  <div class="tree-wrap">
+    <div class="tree-header">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style="flex-shrink:0"><rect x="1" y="3" width="12" height="9" rx="2" fill="#5DCAA5" opacity=".7"/><path d="M1 6h12" stroke="#085041" stroke-width="0.8"/><rect x="1" y="1" width="5" height="3" rx="1" fill="#5DCAA5"/></svg>
+      <span>/  (Linux Root File System)</span>
+      <span style="margin-left:auto;color:var(--color-text-tertiary)">Click any folder to explore</span>
+    </div>
+    <div class="tree-body">
+      <div class="tree-panel" id="folder-list">
+        <div class="tree-node selected" onclick="showDir('root')" id="node-root">
+          <svg class="node-icon" viewBox="0 0 18 18" fill="none"><rect x="1" y="4" width="16" height="12" rx="2" fill="#EF9F27" opacity=".5"/><path d="M1 8h16" stroke="#BA7517" stroke-width="0.8"/><rect x="1" y="2" width="7" height="4" rx="1" fill="#EF9F27"/></svg>
+          <div><div class="node-name">/</div><div class="node-hint">Root — sab ka baap</div></div>
+        </div>
+        <div class="tree-node" onclick="showDir('home')" id="node-home">
+          <svg class="node-icon" viewBox="0 0 18 18" fill="none"><rect x="1" y="4" width="16" height="12" rx="2" fill="#9FE1CB" opacity=".6"/><path d="M1 8h16" stroke="#0F6E56" stroke-width="0.8"/><rect x="1" y="2" width="7" height="4" rx="1" fill="#9FE1CB"/></svg>
+          <div><div class="node-name">/home</div><div class="node-hint">Users ke folders</div></div>
+        </div>
+        <div class="tree-node" onclick="showDir('etc')" id="node-etc">
+          <svg class="node-icon" viewBox="0 0 18 18" fill="none"><rect x="1" y="4" width="16" height="12" rx="2" fill="#B5D4F4" opacity=".6"/><path d="M1 8h16" stroke="#185FA5" stroke-width="0.8"/><rect x="1" y="2" width="7" height="4" rx="1" fill="#B5D4F4"/></svg>
+          <div><div class="node-name">/etc</div><div class="node-hint">Configuration files</div></div>
+        </div>
+        <div class="tree-node" onclick="showDir('var')" id="node-var">
+          <svg class="node-icon" viewBox="0 0 18 18" fill="none"><rect x="1" y="4" width="16" height="12" rx="2" fill="#F5C4B3" opacity=".6"/><path d="M1 8h16" stroke="#993C1D" stroke-width="0.8"/><rect x="1" y="2" width="7" height="4" rx="1" fill="#F5C4B3"/></svg>
+          <div><div class="node-name">/var</div><div class="node-hint">Variable data, logs</div></div>
+        </div>
+        <div class="tree-node" onclick="showDir('bin')" id="node-bin">
+          <svg class="node-icon" viewBox="0 0 18 18" fill="none"><rect x="1" y="4" width="16" height="12" rx="2" fill="#C0DD97" opacity=".6"/><path d="M1 8h16" stroke="#3B6D11" stroke-width="0.8"/><rect x="1" y="2" width="7" height="4" rx="1" fill="#C0DD97"/></svg>
+          <div><div class="node-name">/bin</div><div class="node-hint">Basic commands</div></div>
+        </div>
+        <div class="tree-node" onclick="showDir('usr')" id="node-usr">
+          <svg class="node-icon" viewBox="0 0 18 18" fill="none"><rect x="1" y="4" width="16" height="12" rx="2" fill="#CECBF6" opacity=".6"/><path d="M1 8h16" stroke="#534AB7" stroke-width="0.8"/><rect x="1" y="2" width="7" height="4" rx="1" fill="#CECBF6"/></svg>
+          <div><div class="node-name">/usr</div><div class="node-hint">Programs & libraries</div></div>
+        </div>
+        <div class="tree-node" onclick="showDir('tmp')" id="node-tmp">
+          <svg class="node-icon" viewBox="0 0 18 18" fill="none"><rect x="1" y="4" width="16" height="12" rx="2" fill="#D3D1C7" opacity=".6"/><path d="M1 8h16" stroke="#5F5E5A" stroke-width="0.8"/><rect x="1" y="2" width="7" height="4" rx="1" fill="#D3D1C7"/></svg>
+          <div><div class="node-name">/tmp</div><div class="node-hint">Temporary files</div></div>
+        </div>
+        <div class="tree-node" onclick="showDir('root2')" id="node-root2">
+          <svg class="node-icon" viewBox="0 0 18 18" fill="none"><rect x="1" y="4" width="16" height="12" rx="2" fill="#FAC775" opacity=".6"/><path d="M1 8h16" stroke="#854F0B" stroke-width="0.8"/><rect x="1" y="2" width="7" height="4" rx="1" fill="#FAC775"/></svg>
+          <div><div class="node-name">/root</div><div class="node-hint">Root user ka home</div></div>
+        </div>
+        <div class="tree-node" onclick="showDir('dev')" id="node-dev">
+          <svg class="node-icon" viewBox="0 0 18 18" fill="none"><rect x="1" y="4" width="16" height="12" rx="2" fill="#F4C0D1" opacity=".6"/><path d="M1 8h16" stroke="#993556" stroke-width="0.8"/><rect x="1" y="2" width="7" height="4" rx="1" fill="#F4C0D1"/></svg>
+          <div><div class="node-name">/dev</div><div class="node-hint">Devices files</div></div>
+        </div>
+        <div class="tree-node" onclick="showDir('proc')" id="node-proc">
+          <svg class="node-icon" viewBox="0 0 18 18" fill="none"><rect x="1" y="4" width="16" height="12" rx="2" fill="#9FE1CB" opacity=".4"/><path d="M1 8h16" stroke="#085041" stroke-width="0.8"/><rect x="1" y="2" width="7" height="4" rx="1" fill="#9FE1CB"/></svg>
+          <div><div class="node-name">/proc</div><div class="node-hint">Running processes info</div></div>
+        </div>
+        <div class="tree-node" onclick="showDir('mnt')" id="node-mnt">
+          <svg class="node-icon" viewBox="0 0 18 18" fill="none"><rect x="1" y="4" width="16" height="12" rx="2" fill="#B5D4F4" opacity=".4"/><path d="M1 8h16" stroke="#185FA5" stroke-width="0.8"/><rect x="1" y="2" width="7" height="4" rx="1" fill="#B5D4F4"/></svg>
+          <div><div class="node-name">/mnt</div><div class="node-hint">Mount point</div></div>
+        </div>
+        <div class="tree-node" onclick="showDir('boot')" id="node-boot">
+          <svg class="node-icon" viewBox="0 0 18 18" fill="none"><rect x="1" y="4" width="16" height="12" rx="2" fill="#FAC775" opacity=".4"/><path d="M1 8h16" stroke="#854F0B" stroke-width="0.8"/><rect x="1" y="2" width="7" height="4" rx="1" fill="#FAC775"/></svg>
+          <div><div class="node-name">/boot</div><div class="node-hint">Boot files, kernel</div></div>
+        </div>
+      </div>
+
+      <div class="detail-panel" id="detail-panel">
+        <div class="detail-path" id="d-path">/</div>
+        <div class="detail-title" id="d-title">Root Directory — Sab kuch yahan se shuru hota hai</div>
+        <div class="detail-body" id="d-body">
+          Linux ka pura file system yahan se shuru hota hai. Jaise ek daraakht ki jaad hoti hai — / ek hi hai aur baaki sab is se nikalte hain. Windows mein C:\ hota hai, Linux mein / hota hai.
+        </div>
+        <div class="detail-eg" id="d-eg">
+          Ghar ki analogy: / = Aapka poora plot/zameen. Is zameen pe ghar bana hai, garden hai, garage hai — sab kuch. Aap kabhi bhi / se chalna start kar sakte ho kisi bhi folder tak pahonchne ke liye.
+        </div>
+        <div style="margin-top:10px">
+          <div id="d-pills"></div>
+          <div class="cmd-block" id="d-cmd">$ ls /
+bin   boot  dev  etc  home  lib
+mnt   opt   proc root run   srv
+sys   tmp   usr  var</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="cmd-section">
+  <div class="sec-label">Navigation Commands — Ek jagah se doosri jagah kaise jaate hain</div>
+  <div class="cmd-grid">
+    <div class="cmd-card">
+      <div class="cmd-title">pwd — "Main kahan hoon?"</div>
+      <div class="cmd-body">Print Working Directory. Jab confuse ho jaao ki aap kahan ho, <span style="font-family:var(--font-mono);font-size:11px;background:var(--color-background-secondary);padding:1px 5px;border-radius:4px">pwd</span> type karo. Aapka poora path dikhta hai.</div>
+      <div class="cmd-block">$ pwd
+/home/rahul</div>
+    </div>
+    <div class="cmd-card">
+      <div class="cmd-title">ls — Folder ke andar kya hai?</div>
+      <div class="cmd-body">List karta hai sab files aur folders. <span style="font-family:var(--font-mono);font-size:11px;background:var(--color-background-secondary);padding:1px 5px;border-radius:4px">ls -la</span> se hidden files bhi dikhti hain with permissions.</div>
+      <div class="cmd-block">$ ls /
+bin  boot  dev  etc  home
+lib  mnt   opt  proc root
+tmp  usr   var
+
+$ ls -la /home
+drwxr-xr-x  rahul
+drwxr-xr-x  priya</div>
+    </div>
+    <div class="cmd-card">
+      <div class="cmd-title">cd — Folder badlo</div>
+      <div class="cmd-body">Change Directory. Jaise File Explorer mein double-click karte ho folder kholne ke liye — yahi kaam cd karta hai terminal mein.</div>
+      <div class="cmd-block">$ cd /etc
+$ pwd
+/etc
+
+$ cd /home/rahul
+$ cd ..        # ek level upar
+$ cd ~         # seedha home folder
+$ cd -         # pichle folder mein wapas</div>
+    </div>
+    <div class="cmd-card">
+      <div class="cmd-title">tree — Poora structure dekho</div>
+      <div class="cmd-body">Directory structure ko ek daraakht ki tarah dikhata hai. CentOS pe install karna padta hai: <span style="font-family:var(--font-mono);font-size:11px;background:var(--color-background-secondary);padding:1px 5px;border-radius:4px">yum install tree</span></div>
+      <div class="cmd-block">$ tree /home/rahul
+/home/rahul
+├── Desktop
+├── Documents
+│   └── notes.txt
+├── Downloads
+└── .bashrc</div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:1rem">
+    <div class="sec-label">Paths — Absolute vs Relative</div>
+    <div class="intro-card">
+      <div class="intro-title">Do tarah ke paths hote hain — yaad rakhna zaroori hai!</div>
+      <div class="intro-body">
+        <strong style="color:var(--color-text-primary)">Absolute Path</strong> — Hamesha / (root) se shuru hota hai. Jaise GPS mein poora address dena — "India, Maharashtra, Mumbai, Andheri, Lane 5". Kahan bhi ho, same result milega.<br>
+        <span style="font-family:var(--font-mono);font-size:12px;background:var(--color-background-secondary);padding:2px 8px;border-radius:5px;display:inline-block;margin:4px 0"> cd /home/rahul/Documents</span><br><br>
+        <strong style="color:var(--color-text-primary)">Relative Path</strong> — Aap jahan ho wahan se relative. Jaise "do gali seedhi jao, phir left". Aap kahan ho usse depend karta hai.<br>
+        <span style="font-family:var(--font-mono);font-size:12px;background:var(--color-background-secondary);padding:2px 8px;border-radius:5px;display:inline-block;margin:4px 0"> cd Documents</span> &nbsp; (agar aap pehle se /home/rahul mein ho)
+      </div>
+      <div class="eg-box">
+        <div class="eg-lbl">Special Path Symbols — Yaad karo!</div>
+        <strong>~</strong> = Aapka home folder (/home/rahul)<br>
+        <strong>.</strong> = Current folder (jahan aap abhi ho)<br>
+        <strong>..</strong> = Ek level upar ka folder (parent)<br>
+        <strong>-</strong> = Pichla folder jahan the (toggle ki tarah!)
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:1rem">
+    <div class="sec-label">Quiz — Test Karo!</div>
+    <div class="intro-card" id="qbox">
+      <div class="intro-title" id="qtxt">Agar aap /home/rahul/Documents mein ho aur /etc mein jaana hai — kaun sa command sahi hai?</div>
+      <div style="margin-top:10px" id="qopts">
+        <button class="quiz-opt" onclick="ans(this,false)">A) cd etc</button>
+        <button class="quiz-opt" onclick="ans(this,true)">B) cd /etc</button>
+        <button class="quiz-opt" onclick="ans(this,false)">C) cd ../etc</button>
+        <button class="quiz-opt" onclick="ans(this,false)">D) cd ~etc</button>
+      </div>
+      <div id="qres" style="display:none;margin-top:10px;font-size:13px;line-height:1.65;border-radius:8px;padding:10px 12px"></div>
+    </div>
+  </div>
+
+  <button class="next-btn" onclick="sendPrompt('Mujhe Topic 04: Basic Commands detail mein sikhao — Hinglish mein, real examples ke saath, CentOS commands ke saath')">Agla Topic: Basic Commands (ls, cd, mkdir, cp, mv, rm) sikhao ↗</button>
+</div>
+
+</div>
+
+<script>
+const dirs = {
+  root: {
+    path:'/', title:'Root Directory — Sab kuch yahan se shuru hota hai',
+    body:'Linux ka pura file system yahan se shuru hota hai. Jaise ek daraakht ki jaad hoti hai — / ek hi hai aur baaki sab is se nikalte hain. Windows mein C:\\ hota hai, Linux mein / hota hai.',
+    eg:'Ghar ki analogy: / = Aapka poora plot/zameen. Is zameen pe ghar bana hai, garden hai, garage hai — sab kuch. Aap kabhi bhi / se chalna start kar sakte ho kisi bhi folder tak pahonchne ke liye.',
+    pills:[],
+    cmd:'$ ls /\nbin   boot  dev  etc  home  lib\nmnt   opt   proc root  run   srv\nsys   tmp   usr  var'
+  },
+  home: {
+    path:'/home', title:'Home Directory — Har user ka apna ghar',
+    body:'Har user ka ek personal folder hota hai /home ke andar. Jaise ek apartment building mein har family ka apna flat — rahul ka /home/rahul, priya ka /home/priya. Sirf aap apna folder freely use kar sakte ho.',
+    eg:'Office analogy: /home = Office building. /home/rahul = Aapki personal cabin. Doosre log bina permission ke andar nahi aa sakte!',
+    pills:['user'],
+    cmd:'$ ls /home\nrahul  priya  guest\n\n$ ls /home/rahul\nDesktop  Documents  Downloads\nMusic    Pictures   .bashrc'
+  },
+  etc: {
+    path:'/etc', title:'/etc — Configuration files ka ghar',
+    body:'/etc mein system ki saari settings aur configuration files hoti hain. Software install hone pe yahan apni config files rakhta hai. Yahan kuch bhi galat badla toh system bigad sakta hai — dhyan se kaam karo!',
+    eg:'Documents room analogy: /etc = Aapka documents folder jahan sab important papers hain — ration card, passport, electricity bills. Sab settings/rules yahan hain. Galat paper nikaal diya toh ghar ka kaam rukk jaata hai!',
+    pills:['cfg'],
+    cmd:'$ ls /etc\nhostname  passwd    shadow\nfstab     hosts     crontab\nnginx/    ssh/      yum.repos.d/\n\n$ cat /etc/hostname\nmyserver'
+  },
+  var: {
+    path:'/var', title:'/var — Variable data aur Log files',
+    body:'/var mein woh data hota hai jo continuously change hota rehta hai — log files, database files, mail queues, print queues. Agar aapka disk bhar raha hai, pehle /var check karo! Log files yahan bahut bade ho jaate hain.',
+    eg:'Store room analogy: /var = Ghar ka store room. Purane newspapers, receipts, delivery boxes — sab yahan jama hota rehta hai. Samay samay pe saaf karna padta hai warna bhar jaata hai!',
+    pills:['log'],
+    cmd:'$ ls /var\nlog  spool  cache  lib  run\n\n$ ls /var/log\nmessages  secure  httpd/\ncron      maillog nginx/\n\n$ tail -f /var/log/messages\n(real-time system logs dikhta hai)'
+  },
+  bin: {
+    path:'/bin', title:'/bin — Basic Commands ka folder',
+    body:'/bin mein woh basic commands hote hain jo system ko chalane ke liye zaroori hain — ls, cp, mv, rm, cat, echo sab yahan hain. Yeh commands tab bhi kaam karte hain jab system rescue mode mein ho.',
+    eg:'Kitchen analogy: /bin = Aapki kitchen ke basic tools — chaaku, karchi, tawa. Bina inke kuch bhi nahi bana sakte. Yeh hamesha available rehte hain chahe kuch bhi ho!',
+    pills:['sys'],
+    cmd:'$ ls /bin\nbash  cat   cp    date\necho  grep  kill  ls\nmkdir mv    pwd   rm\nsed   sh    tar   vi'
+  },
+  usr: {
+    path:'/usr', title:'/usr — User Programs aur Libraries',
+    body:'/usr mein user-level programs, libraries, aur documentation hoti hai. Jab aap yum se koi software install karte ho — woh usually /usr/bin ya /usr/local mein install hota hai.',
+    eg:'Shopping mall analogy: /bin = Local kirana store (basic items), /usr = Bada shopping mall (zyada variety, installed software). Mall mein woh sab milta hai jo kirana store mein nahi hota!',
+    pills:['sys','user'],
+    cmd:'$ ls /usr\nbin  include  lib  lib64\nlocal  sbin  share\n\n$ ls /usr/bin\nnginx  python3  git\nmysql  vim  wget  curl'
+  },
+  tmp: {
+    path:'/tmp', title:'/tmp — Temporary Files ka Dustbin',
+    body:'/tmp mein temporary files hoti hain — programs kaam karte waqt yahan scratch files banate hain. System reboot hone pe /tmp saaf ho jaata hai. Koi bhi user yahan file bana sakta hai. Kabhi important data yahan mat rakho!',
+    eg:'Dustbin analogy: /tmp = Ghar ka dustbin ya notepad. Koi bhi kuch waqti cheez yahan likh deta hai. Raat ko safai waala (reboot) sab saaf kar deta hai! Important cheez? Kabhi nahi!',
+    pills:['user'],
+    cmd:'$ ls /tmp\nkitchen.lock  session_abc\nnginx.pid     mysql.sock\n\n$ df -h /tmp\n(space check karo)\n\n# Reboot ke baad /tmp khali ho jaata hai!'
+  },
+  root2: {
+    path:'/root', title:'/root — Root User ka Personal Ghar',
+    body:'Yeh root user (system administrator) ka home folder hai. /home/root nahi — sirf /root. Sirf root user hi yahan ja sakta hai. Jab aap sudo ya su - karte ho, aap yahan pahonch jaate ho.',
+    eg:'Boss ki cabin analogy: /root = Company ke MD ki private cabin. Normal employees (regular users) andar nahi ja sakte. Sirf MD (root user) ki access hai. Galat kaam yahan kiya toh poora company (system) affect hota hai!',
+    pills:['user','sys'],
+    cmd:'$ whoami\nroot\n\n$ pwd\n/root\n\n$ ls /root\n.bash_history  .ssh/\n.bashrc        scripts/\n\n# Regular user /root access nahi kar sakta!'
+  },
+  dev: {
+    path:'/dev', title:'/dev — Hardware Devices ki Files',
+    body:'/dev mein hardware devices ko files ki tarah represent kiya jaata hai — hard disk, keyboard, mouse, USB sab yahan hain. Linux ka ek special concept: "Everything is a file!" Aapka hard disk /dev/sda hai, CD-ROM /dev/cdrom hai.',
+    eg:'Hardware showroom analogy: /dev = Woh room jahan sab hardware displayed hai as "files". Aap /dev/sda1 mount karo toh woh disk use honi shuru ho jaati hai — jaise showroom se item uthake ghar le aaye!',
+    pills:['dev','sys'],
+    cmd:'$ ls /dev\nsda    sda1   sda2\ntty0   tty1   null\nrandom urandom zero\n\n$ lsblk\n(all block devices dekho)\n\n$ cat /dev/null\n(kuch output nahi aayega!)'
+  },
+  proc: {
+    path:'/proc', title:'/proc — Running Processes ki Virtual Files',
+    body:'/proc ek virtual filesystem hai — yahan koi actual files disk pe nahi hain, sab kuch RAM se aata hai. Running processes aur kernel ki information yahan milti hai. System ki live information ka window!',
+    eg:'Hospital monitor analogy: /proc = ICU ka patient monitor. Real time mein CPU usage, memory, processes sab dikhta hai. Actual files nahi hain — sirf live reading hain. Reboot ke baad sab reset ho jaata hai!',
+    pills:['sys'],
+    cmd:'$ cat /proc/cpuinfo\nprocessor : 0\nmodel name: Intel Core i5\n\n$ cat /proc/meminfo\nMemTotal: 8192000 kB\n\n$ ls /proc\n1  2  3  ... (process IDs)\ncpuinfo  meminfo  version'
+  },
+  mnt: {
+    path:'/mnt', title:'/mnt — External Storage Mount Point',
+    body:'/mnt woh jagah hai jahan external storage (USB drives, network shares, CD-ROMs) ko "mount" kiya jaata hai. Mount karna matlab = storage ko system se attach karna taaki aap use kar sako.',
+    eg:'Bijli connection analogy: /mnt = Ghar ka main switchboard. USB drive lagaao toh /mnt/usb se access hoga, network drive lagaao toh /mnt/network se. Plug in = mount. Plug out = unmount. Simple!',
+    pills:['sys'],
+    cmd:'$ mount /dev/sdb1 /mnt/usb\n(USB drive mount karo)\n\n$ ls /mnt/usb\n(USB ke files dekho)\n\n$ umount /mnt/usb\n(safely remove karo)\n\n$ df -h\n(mounted drives dekho)'
+  },
+  boot: {
+    path:'/boot', title:'/boot — System Boot Files',
+    body:'/boot mein woh files hain jo system start hone ke liye chahiye — Linux kernel, GRUB bootloader, initrd. Yahan kabhi kuch delete mat karo! System start nahi hoga. Bahut sensitive folder hai.',
+    eg:'Car ki engine analogy: /boot = Car ki ignition aur engine start karne ki system. Agar yeh damage ho jaye toh car start hi nahi hogi! Bahut zaroori hai lekin normal use mein touch nahi karte.',
+    pills:['sys'],
+    cmd:'$ ls /boot\ngrub/         initramfs-3.10.0.img\nvmlinuz-3.10.0  config-3.10.0\n\n# WARNING: Yahan kuch bhi delete\n# mat karo — system boot nahi hoga!\n\n$ uname -r\n3.10.0-1160.el7.x86_64\n(current kernel version)'
+  }
+};
+
+const pillLabels = {sys:'System', user:'User data', cfg:'Config', log:'Logs', dev:'Devices'};
+const pillClass = {sys:'p-sys', user:'p-user', cfg:'p-cfg', log:'p-log', dev:'p-dev'};
+
+function showDir(key) {
+  document.querySelectorAll('.tree-node').forEach(n => n.classList.remove('selected'));
+  const node = document.getElementById('node-'+key);
+  if(node) node.classList.add('selected');
+  const d = dirs[key];
+  document.getElementById('d-path').textContent = d.path;
+  document.getElementById('d-title').textContent = d.title;
+  document.getElementById('d-body').textContent = d.body;
+  document.getElementById('d-eg').textContent = d.eg;
+  document.getElementById('d-cmd').textContent = d.cmd;
+  const pillBox = document.getElementById('d-pills');
+  pillBox.innerHTML = d.pills.map(p=>`<span class="pill ${pillClass[p]}">${pillLabels[p]}</span>`).join('');
+}
+
+function ans(btn, correct) {
+  document.querySelectorAll('.quiz-opt').forEach(o=>{
+    o.disabled=true;
+    if(o.textContent.includes('cd /etc')) o.classList.add('correct');
+  });
+  if(!correct) btn.classList.add('wrong');
+  const res = document.getElementById('qres');
+  res.style.display='block';
+  if(correct){
+    res.style.background='#EAF3DE'; res.style.color='#27500A';
+    res.innerHTML='<strong>Bilkul sahi!</strong> <code style="background:#C0DD97;padding:1px 5px;border-radius:4px">cd /etc</code> ek Absolute Path hai — / se shuru hota hai isliye aap kahan bhi ho, yeh /etc le jaayega. Option A galat hai kyunki <code style="background:#C0DD97;padding:1px 5px;border-radius:4px">cd etc</code> relative path hai — Documents ke andar "etc" folder dhundega jo exist nahi karta!';
+  } else {
+    res.style.background='#FCEBEB'; res.style.color='#791F1F';
+    res.innerHTML='<strong>Galat, lekin koi baat nahi!</strong> Sahi answer <strong>B) cd /etc</strong> hai. Kyunki aap /home/rahul/Documents mein ho aur /etc completely alag jagah hai — sirf Absolute Path (/ se shuru) pakka kaam karega. Relative path (cd etc) Documents ke andar "etc" folder dhundega jo nahi hai!';
+  }
+}
+</script>
